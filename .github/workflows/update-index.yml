@@ -1,0 +1,44 @@
+name: Update Awesome Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Validate & check index on PR
+        if: github.event_name == 'pull_request'
+        run: bun run check
+
+      - name: Rebuild README.md and registry.json
+        if: github.event_name == 'push'
+        run: |
+          bun run build:index
+          if [[ -n "$(git status --porcelain README.md registry.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md registry.json
+            git commit -m "chore(index): regenerate awesome README and registry [skip ci]"
+            git push
+          fi

@@ -1,0 +1,13 @@
+{
+  "name": "awesome-distilled-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Awesome curated repository of verified Agent Skills distilled by distill-anything, auto-categorized and cross-linked.",
+  "scripts": {
+    "build:index": "bun run scripts/build-index.ts",
+    "check": "bun run scripts/build-index.ts --check"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
