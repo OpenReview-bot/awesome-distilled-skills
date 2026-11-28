@@ -1,6 +1,38 @@
 {
   "version": "1.0",
-  "totalSkills": 0,
-  "totalPatterns": 0,
-  "skills": []
+  "totalSkills": 1,
+  "totalPatterns": 2,
+  "skills": [
+    {
+      "slug": "cli-anything",
+      "repoName": "CLI-Anything",
+      "source": "https://github.com/HKUDS/CLI-Anything",
+      "commitSha": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "primaryLanguage": "python",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 2,
+      "skillIndexTokens": 583,
+      "analyzedAt": "2026-11-28T11:54:14.699Z",
+      "description": "Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML….",
+      "categories": [
+        "api_boundary",
+        "state_management"
+      ],
+      "patterns": [
+        {
+          "title": "Preserve workflow state locally and project writes to the API schema",
+          "category": "api_boundary",
+          "reference": "references/patterns/01-workflow-local-wire-projections.md"
+        },
+        {
+          "title": "Rebuild XML indexes when restoring a project snapshot",
+          "category": "state_management",
+          "reference": "references/patterns/02-rebind-indexes-on-tree-restore.md"
+        }
+      ],
+      "relatedSkills": [],
+      "path": "skills/cli-anything"
+    }
+  ]
 }

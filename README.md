@@ -2,7 +2,7 @@
 
 > Curated, auto-categorized, and cross-linked repository of verified **Agent Skills** extracted by [`distill-anything`](https://github.com/imMamdouhaboammar/distill-anything).
 
-![Skills](https://img.shields.io/badge/skills-0-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-0-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-0-orange?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-1-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-2-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
 
 Every skill in this repository is:
 - **Token-capped** (`SKILL.md` <= 1,200 tokens, pattern files <= 900 tokens)
@@ -22,11 +22,23 @@ Every skill in this repository is:
 
 ## Browse by Engineering Domain
 
-_No skills published yet. Run `distill-anything <repo>` with auto-publish enabled to publish your first skill!_
+### State Management & Persistence
+
+_Deterministic transitions, atomic updates, caching, and transactional integrity._
+
+- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML….
+
+### API Boundaries & Protocols
+
+_Wire contracts, validation boundaries, serialization, and backward compatibility._
+
+- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML….
 
 ## Browse by Language
 
-_Languages will appear automatically as skills are published._
+### Python
+
+- **[cli-anything](skills/cli-anything/SKILL.md)** — 2 patterns · Domains: `api_boundary`, `state_management`
 
 ## Skill Cross-Link Map
 

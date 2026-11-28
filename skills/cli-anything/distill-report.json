@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "codex",
+  "profile": {
+    "source": "https://github.com/HKUDS/CLI-Anything",
+    "repoName": "CLI-Anything",
+    "skillSlug": "cli-anything",
+    "commitSha": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+    "subpath": ".",
+    "analyzedAt": "2026-11-28T11:54:14.699Z",
+    "primaryLanguage": "python",
+    "languages": [
+      {
+        "language": "python",
+        "fileCount": 1198,
+        "loc": 289881,
+        "sharePercent": 99.3
+      },
+      {
+        "language": "javascript",
+        "fileCount": 8,
+        "loc": 1652,
+        "sharePercent": 0.6
+      },
+      {
+        "language": "typescript",
+        "fileCount": 2,
+        "loc": 473,
+        "sharePercent": 0.2
+      }
+    ],
+    "totalFilesScanned": 1609,
+    "skippedOversizedFiles": [
+      "freecad/agent-harness/cli_anything/freecad/freecad_cli.py"
+    ],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0.22,
+      "experimentalMarkersPerKloc": 0
+    }
+  },
+  "outputPath": "/Users/mamdouhaboammar/Documents/M-Research/REPO-TO-SKILL/.claude/skills/cli-anything",
+  "groundingMode": "verified_disk",
+  "minNovelty": 3,
+  "totalCandidatesExtracted": 7,
+  "groundingFailures": 0,
+  "patternsKept": 2,
+  "patternsDropped": [
+    {
+      "patternId": "single-column-progressive-rendering",
+      "title": "Render single-column catalogs in growing batches",
+      "stage": "novelty_gate",
+      "reason": "Single-column batching, sentinel re-observation, and deep-link catch-up are conventional lazy-loading techniques. The pattern transfers to finite catalogs, and its exclusions cover layout stability, deep-jump latency, and bounded DOM size. The baseline already bounds mounted cards during long scrolls.",
+      "noveltyScore": 2
+    },
+    {
+      "patternId": "guard-layout-by-width",
+      "title": "Ignore height-only resizes for width-dependent masonry",
+      "stage": "novelty_gate",
+      "reason": "Caching window width and debouncing redistribution are standard techniques, and the baseline already gates layout on each grid’s actual width. The explicit exclusions for independently sized containers and height-dependent layouts make the rule transferable within its stated scope.",
+      "noveltyScore": 2
+    },
+    {
+      "patternId": "offscreen-render-size-fallback",
+      "title": "Skip offscreen layout with compatible size placeholders",
+      "stage": "novelty_gate",
+      "reason": "The ordered CSS fallback adds compatibility through a standard cascade idiom. It transfers cleanly and gives concrete exclusions for forced layout and exact scroll offsets, but it leaves DOM residency intact and adds no memory bound beyond the baseline.",
+      "noveltyScore": 2
+    },
+    {
+      "patternId": "optional-collections-for-older-documents",
+      "title": "Accept absent feature collections and validate them when present",
+      "stage": "novelty_gate",
+      "reason": "The baseline already distinguishes absent collections from malformed values. Lazy list creation keeps read-only summaries from changing document shape, but it is a standard idiom with clear exclusions for meaningful absence, data migration, and consumers that require a canonical shape.",
+      "noveltyScore": 2
+    },
+    {
+      "patternId": "reconcile-declared-and-computed-totals",
+      "title": "Keep declared and computed totals in the same form plan",
+      "stage": "novelty_gate",
+      "reason": "The baseline already shares line arithmetic between the rendered lines and the aggregate. The candidate adds standard preview behavior by retaining both totals on mismatch and distinguishing an omitted total from explicit zero, with clear exclusions for final validation gates, unsupported valuation rules, and unbounded streams.",
+      "noveltyScore": 2
+    }
+  ],
+  "partialOverlapPatterns": [
+    {
+      "patternId": "workflow-local-wire-projections",
+      "title": "Preserve workflow state locally and project writes to the API schema",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "rebind-indexes-on-tree-restore",
+      "title": "Rebuild XML indexes when restoring a project snapshot",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    }
+  ],
+  "costs": [
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 103153,
+      "outputTokens": 7320,
+      "costUsd": 0.3310825,
+      "durationMs": 156043
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 37256,
+      "outputTokens": 366,
+      "costUsd": 0.0968,
+      "durationMs": 33795
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 37273,
+      "outputTokens": 416,
+      "costUsd": 0.0973425,
+      "durationMs": 35480
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 78656,
+      "outputTokens": 507,
+      "costUsd": 0.20171,
+      "durationMs": 55037
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38351,
+      "outputTokens": 98,
+      "costUsd": 0.0968575,
+      "durationMs": 23937
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 123858,
+      "outputTokens": 639,
+      "costUsd": 0.316035,
+      "durationMs": 58665
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38439,
+      "outputTokens": 109,
+      "costUsd": 0.0971875,
+      "durationMs": 25473
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38365,
+      "outputTokens": 98,
+      "costUsd": 0.0968925,
+      "durationMs": 31529
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38519,
+      "outputTokens": 104,
+      "costUsd": 0.0973375,
+      "durationMs": 27923
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 37261,
+      "outputTokens": 376,
+      "costUsd": 0.0969125,
+      "durationMs": 32495
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 37262,
+      "outputTokens": 372,
+      "costUsd": 0.09687500000000002,
+      "durationMs": 40854
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38371,
+      "outputTokens": 102,
+      "costUsd": 0.09694749999999999,
+      "durationMs": 24308
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 37275,
+      "outputTokens": 479,
+      "costUsd": 0.09797750000000001,
+      "durationMs": 30365
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38351,
+      "outputTokens": 101,
+      "costUsd": 0.0968875,
+      "durationMs": 18464
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 38529,
+      "outputTokens": 106,
+      "costUsd": 0.09738250000000001,
+      "durationMs": 11936
+    }
+  ],
+  "totalCostUsd": 2.014228,
+  "skillIndexTokens": 583
+}
