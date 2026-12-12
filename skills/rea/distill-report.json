@@ -1,0 +1,228 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "codex",
+  "profile": {
+    "source": "https://github.com/morluto/rea",
+    "sourceKey": "c63538559a1a9186094c1ce6d1f3f7a9b8e188d4b7fadf86adf38172d75a80f5",
+    "repoName": "rea",
+    "skillSlug": "rea",
+    "commitSha": "8baba2f4a47a8c3d7fe1c5c8db1c77981c6eabcb",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-12T12:36:28.376Z",
+    "primaryLanguage": "typescript",
+    "languages": [
+      {
+        "language": "typescript",
+        "fileCount": 8586,
+        "loc": 2382880,
+        "sharePercent": 93.4
+      },
+      {
+        "language": "javascript",
+        "fileCount": 652,
+        "loc": 134723,
+        "sharePercent": 5.3
+      },
+      {
+        "language": "python",
+        "fileCount": 102,
+        "loc": 24933,
+        "sharePercent": 1
+      },
+      {
+        "language": "cpp",
+        "fileCount": 60,
+        "loc": 7820,
+        "sharePercent": 0.3
+      },
+      {
+        "language": "go",
+        "fileCount": 1,
+        "loc": 49,
+        "sharePercent": 0
+      }
+    ],
+    "totalFilesScanned": 9698,
+    "skippedOversizedFiles": [
+      "CHANGELOG.md",
+      "src/oci/OciImageLayoutParser.test.ts",
+      "src/native/AppleDispatchMetadata.test.ts",
+      "src/ghidra/GhidraProvider.behavior.test.ts",
+      "src/dotnet/ManagedMemberInspector.test.ts",
+      "src/artifacts/ReleaseExposureReader.ts",
+      "src/artifacts/ReleaseExposureReader.test.ts",
+      "src/adb/AdbProvider.test.ts",
+      "tests/boundary/providers/GdbSessionManagerCoverage.test.ts",
+      "tests/boundary/gpu/codeObjects.test.ts",
+      "tests/boundary/browser/electronActiveHook.test.ts",
+      "src/domain/javascript/javascriptSemanticMemberMutations.ts",
+      "src/domain/analysisView/EnvironmentStateWriteSimulation.test.ts",
+      "src/application/javascript/JavaScriptArtifactPathResolution.test.ts",
+      "src/application/decompileDirectory/decompileAll.test.ts",
+      "tests/boundary/providers/managed/managedMemberComparisonFromMetadata.test.ts"
+    ],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": true,
+      "testToSourceRatio": 1.1,
+      "experimentalMarkersPerKloc": 0
+    }
+  },
+  "outputPath": "/home/hatch/workspace/projects/distill-pilot/out/rea",
+  "groundingMode": "verified_disk",
+  "minNovelty": 3,
+  "noveltyGateSkipped": false,
+  "totalCandidatesExtracted": 5,
+  "groundingFailures": 0,
+  "patternsKept": 2,
+  "patternsDropped": [
+    {
+      "patternId": "partial-observation-error-attachment",
+      "title": "Partial Observation Preservation on Abort Errors",
+      "stage": "novelty_gate",
+      "reason": "Attaching partial results or checkpoints to an abort error is already standard practice and demonstrated directly in the baseline. Deep-freezing mutable state onto the error is a minor standard idiom, not a novel mechanism.",
+      "noveltyScore": 2
+    },
+    {
+      "patternId": "prescriptive-budget-refusals",
+      "title": "Prescriptive Parameter Budget Refusals",
+      "stage": "novelty_gate",
+      "reason": "Baseline already implements structured bounds reporting (min/max envelopes) on admission failures. Pairing validation schemas with structured rejection payloads is standard API design.",
+      "noveltyScore": 2
+    },
+    {
+      "patternId": "thresholded-zero-alloc-dedup",
+      "title": "Thresholded Zero-Allocation Traversal for Short Collections",
+      "stage": "novelty_gate",
+      "reason": "Small-array linear scans bypassing Set instantiation are a standard micro-optimization idiom in high-throughput JS/TS engines. The blind baseline already implements small-collection tiering.",
+      "noveltyScore": 2
+    }
+  ],
+  "operatingConstraints": [
+    "Tool execution and telemetry must conform to strict Model Context Protocol (MCP) and CLI contract boundaries.",
+    "Must preserve artifact integrity, cryptographic digests, and partial outputs despite unexpected provider timeouts or abort signals.",
+    "File descriptor and sub-process lifecycle tracking must prevent stale handle retries and handle leaks across cancellations."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "sticky-handle-cleanup-retention",
+      "rule": "Track resource teardown through an explicit state machine and bundle prior successful read values inside cleanup failure exceptions."
+    },
+    {
+      "patternId": "byte-bounded-row-pagination",
+      "rule": "Calculate cumulative JSON byte length during row pagination and deliver exactly one oversized item when the first element cannot fit the budget."
+    }
+  ],
+  "costs": [
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 166177,
+      "outputTokens": 3579,
+      "costUsd": 0.4512325,
+      "durationMs": 188562
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3317,
+      "outputTokens": 380,
+      "costUsd": 0.012092499999999999,
+      "durationMs": 17264
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2331,
+      "outputTokens": 83,
+      "costUsd": 0.0066575,
+      "durationMs": 2101
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3298,
+      "outputTokens": 380,
+      "costUsd": 0.012045,
+      "durationMs": 40654
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2390,
+      "outputTokens": 67,
+      "costUsd": 0.006645,
+      "durationMs": 7397
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3151,
+      "outputTokens": 351,
+      "costUsd": 0.011387500000000002,
+      "durationMs": 64858
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3456,
+      "outputTokens": 380,
+      "costUsd": 0.01244,
+      "durationMs": 65919
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2353,
+      "outputTokens": 70,
+      "costUsd": 0.006582500000000001,
+      "durationMs": 2903
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2407,
+      "outputTokens": 82,
+      "costUsd": 0.0068375,
+      "durationMs": 5028
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3345,
+      "outputTokens": 380,
+      "costUsd": 0.0121625,
+      "durationMs": 106148
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2424,
+      "outputTokens": 77,
+      "costUsd": 0.006829999999999999,
+      "durationMs": 46305
+    }
+  ],
+  "totalCostUsd": 0.544913,
+  "skillIndexTokens": 499,
+  "partialOverlapPatterns": [
+    {
+      "patternId": "sticky-handle-cleanup-retention",
+      "title": "Sticky Resource Close State Machine with Observation Retention",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "byte-bounded-row-pagination",
+      "title": "Byte-Bounded Pagination with Single-Row Fallback",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > Curated, auto-categorized, and cross-linked repository of verified **Agent Skills** extracted by [`distill-anything`](https://github.com/imMamdouhaboammar/distill-anything).
 
-![Skills](https://img.shields.io/badge/skills-1-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-2-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-2-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-4-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-2-orange?style=flat-square)
 
 Every skill in this repository is:
 - **Token-capped** (`SKILL.md` <= 1,200 tokens, pattern files <= 900 tokens)
@@ -22,6 +22,18 @@ Every skill in this repository is:
 
 ## Browse by Engineering Domain
 
+### Memory & Performance
+
+_Cache locality, zero-copy pipelines, allocation control, and hot-path optimization._
+
+- <a id="skill-rea"></a>**[rea](skills/rea/SKILL.md)** (`TypeScript` · `production` · 2 patterns · from [rea](https://github.com/morluto/rea)) — Engineering playbook distilled from rea (typescript, production). Use when designing or reviewing error_resilience, memory_performance where Tool execution and telemetry must conform to strict Model Context Protocol (MCP) and CLI contract boundaries..
+
+### Error Resilience & Recovery
+
+_Retries with jitter, circuit breakers, graceful degradation, and fault isolation._
+
+- <a id="skill-rea"></a>**[rea](skills/rea/SKILL.md)** (`TypeScript` · `production` · 2 patterns · from [rea](https://github.com/morluto/rea)) — Engineering playbook distilled from rea (typescript, production). Use when designing or reviewing error_resilience, memory_performance where Tool execution and telemetry must conform to strict Model Context Protocol (MCP) and CLI contract boundaries..
+
 ### State Management & Persistence
 
 _Deterministic transitions, atomic updates, caching, and transactional integrity._
@@ -40,9 +52,16 @@ _Wire contracts, validation boundaries, serialization, and backward compatibilit
 
 - **[cli-anything](skills/cli-anything/SKILL.md)** — 2 patterns · Domains: `api_boundary`, `state_management`
 
+### TypeScript
+
+- **[rea](skills/rea/SKILL.md)** — 2 patterns · Domains: `error_resilience`, `memory_performance`
+
 ## Skill Cross-Link Map
 
-_Cross-links appear automatically once 2 or more skills share engineering domains or languages._
+| Skill | Language | Domains | Related Skills |
+| :--- | :--- | :--- | :--- |
+| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | _None yet_ |
+| [rea](skills/rea/SKILL.md) | TypeScript | `error_resilience`, `memory_performance` | _None yet_ |
 
 ## Using a Skill
 

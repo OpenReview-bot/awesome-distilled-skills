@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 1,
-  "totalPatterns": 2,
+  "totalSkills": 2,
+  "totalPatterns": 4,
   "skills": [
     {
       "slug": "cli-anything",
@@ -33,6 +33,37 @@
       ],
       "relatedSkills": [],
       "path": "skills/cli-anything"
+    },
+    {
+      "slug": "rea",
+      "repoName": "rea",
+      "source": "https://github.com/morluto/rea",
+      "commitSha": "8baba2f4a47a8c3d7fe1c5c8db1c77981c6eabcb",
+      "primaryLanguage": "typescript",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 2,
+      "skillIndexTokens": 499,
+      "analyzedAt": "2026-12-12T12:36:28.376Z",
+      "description": "Engineering playbook distilled from rea (typescript, production). Use when designing or reviewing error_resilience, memory_performance where Tool execution and telemetry must conform to strict Model Context Protocol (MCP) and CLI contract boundaries..",
+      "categories": [
+        "error_resilience",
+        "memory_performance"
+      ],
+      "patterns": [
+        {
+          "title": "Sticky Resource Close State Machine with Observation Retention",
+          "category": "error_resilience",
+          "reference": "references/patterns/01-sticky-handle-cleanup-retention.md"
+        },
+        {
+          "title": "Byte-Bounded Pagination with Single-Row Fallback",
+          "category": "memory_performance",
+          "reference": "references/patterns/02-byte-bounded-row-pagination.md"
+        }
+      ],
+      "relatedSkills": [],
+      "path": "skills/rea"
     }
   ]
 }
