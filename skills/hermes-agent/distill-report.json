@@ -1,0 +1,165 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "instinct-subagent/miner+novelty-audit (no codex CLI)",
+  "profile": {
+    "source": "https://github.com/NousResearch/hermes-agent",
+    "sourceKey": "9d41cdd5e6543d4b8a6d28875173b4942e9494c2fbed1ef4ac544b93cc80395f",
+    "repoName": "hermes-agent",
+    "skillSlug": "hermes-agent",
+    "commitSha": "0d1146454c1f98757ec420f14ab480c29dc8367e",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": "agent",
+    "analyzedAt": "2026-12-12T19:29:32.763Z",
+    "primaryLanguage": "python",
+    "languages": [
+      {
+        "language": "python",
+        "fileCount": 522,
+        "loc": 157422,
+        "sharePercent": 100
+      }
+    ],
+    "totalFilesScanned": 523,
+    "skippedOversizedFiles": [
+      "agent_runtime_helpers.py",
+      "context_compressor.py",
+      "auxiliary_client.py",
+      "chat_completion_helpers.py",
+      "conversation_compression.py"
+    ],
+    "maturity": {
+      "classification": "hybrid",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0,
+      "experimentalMarkersPerKloc": 0.01
+    }
+  },
+  "outputPath": "skills/hermes-agent",
+  "groundingMode": "verified_disk",
+  "minNovelty": 4,
+  "noveltyGateSkipped": false,
+  "semanticGroundingSkipped": true,
+  "totalCandidatesExtracted": 2,
+  "groundingFailures": 0,
+  "patternsKept": 2,
+  "patternsDropped": [],
+  "operatingConstraints": [
+    "Plugins run in-process and must not be able to act on agents they were not given, or hold a finished delegate alive by reference.",
+    "Shell hooks declared in config are arbitrary commands, so they must be consented to per command and per home before any event dispatches to them.",
+    "A long-lived gateway process must behave the same as a freshly started one when config or consent changes."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "capability-signed-plugin-handles",
+      "rule": "When a public API fronts live internal objects, return immutable value contracts with a signed capability bound to the caller's session, and re-verify that capability on every call instead of trusting the reference you handed out."
+    },
+    {
+      "patternId": "per-home-consent-allowlist-for-config-hooks",
+      "rule": "Treat executable config as untrusted input: key each entry by home, event, matcher and command, require an explicit allowlist entry per command before it runs, and give long-lived processes a sync path that re-reads both config and consent."
+    }
+  ],
+  "routingIndex": {
+    "version": 1,
+    "antiTriggers": [
+      "Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store",
+      "Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary",
+      "There is exactly one profile and no reload path, where a startup-only read of config is accurate",
+      "The hooks are shipped inside the application and versioned with it, where consent prompts add friction without changing the trust boundary"
+    ],
+    "antiTriggerSummary": "Pattern exclusions (review per pattern): Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store; when Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary; when There is exactly one profile and no reload path, where a startup-only read of config is accurate; when The hooks are shipped inside the application and versioned with it, where consent prompts add friction without changing the trust boundary",
+    "patterns": [
+      {
+        "patternId": "capability-signed-plugin-handles",
+        "title": "Hand plugins capability-signed handles instead of live agent objects",
+        "reference": "references/patterns/01-capability-signed-plugin-handles.md",
+        "routes": [
+          {
+            "antiTrigger": "Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary.",
+            "clause": "Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store.",
+            "clause": "Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "per-home-consent-allowlist-for-config-hooks",
+        "title": "Gate config-declared shell hooks behind a per-home consent allowlist",
+        "reference": "references/patterns/02-per-home-consent-allowlist-for-config-hooks.md",
+        "routes": [
+          {
+            "antiTrigger": "The hooks are shipped inside the application and versioned with it, where consent prompts add friction without changing the trust boundary.",
+            "clause": "The hooks are shipped inside the application and versioned with it, where consent prompts add friction without changing the trust boundary",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "There is exactly one profile and no reload path, where a startup-only read of config is accurate.",
+            "clause": "There is exactly one profile and no reload path, where a startup-only read of config is accurate",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      }
+    ]
+  },
+  "costs": [],
+  "totalCostUsd": 0,
+  "skillIndexTokens": 603,
+  "pilotAudit": {
+    "costNote": "Provider token and cost metering is not available for this executor: no codex CLI and no metered model API was used. totalCostUsd is zero because nothing was billed to a provider, not because the work was free; input and output token counts for each stage are recorded in tokenUsage.",
+    "executor": "A single Instinct task sub-agent performed the two model stages (pattern mining and the novelty audit) itself. Stages 1-2 (ingest, deterministic signal extraction), the disk grounder and the Stage 5 compiler are distill-anything's own code, unmodified except for the pattern-table column fix noted below.",
+    "scope": "The repository is too large to ingest whole within the run budget (13,835 Python files), so the deterministic stages were pointed at the agent/ package (534 files, 184k lines) via distill-anything's --subpath equivalent. Citations are repository-root relative; the report records subpath 'agent'.",
+    "deviations": [
+      "Semantic grounding (the per-pattern implements/partial/does_not_implement audit) was not run: it is a model call outside the two stages this executor covers. The report records semanticGroundingSkipped.",
+      "The doc-vs-code conflict pass and the test-evidence mining pass were not run.",
+      "Novelty was audited once per pattern against one blind baseline (the CLI's standard mode), not --thorough-novelty.",
+      "No high-signal git commits were available to the miner (the clone used for the run was depth 40 and the keyword miner selected none), so patterns rest on source citations only.",
+      "The compiler was patched locally to emit the 5-column pattern table that this repository's index parser reads."
+    ],
+    "tokenUsage": {
+      "minerInputTokens": 60812,
+      "minerOutputTokens": 2096,
+      "noveltyInputTokens": 2328,
+      "noveltyOutputTokens": 447,
+      "perPattern": [
+        {
+          "patternId": "capability-signed-plugin-handles",
+          "baselinePromptTokens": 215,
+          "baselineOutputTokens": 86,
+          "judgePromptTokens": 972,
+          "judgeOutputTokens": 145
+        },
+        {
+          "patternId": "per-home-consent-allowlist-for-config-hooks",
+          "baselinePromptTokens": 216,
+          "baselineOutputTokens": 61,
+          "judgePromptTokens": 925,
+          "judgeOutputTokens": 155
+        }
+      ]
+    }
+  }
+}

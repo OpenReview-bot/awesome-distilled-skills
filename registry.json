@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 2,
-  "totalPatterns": 3,
+  "totalSkills": 3,
+  "totalPatterns": 5,
   "skills": [
     {
       "slug": "cli-anything",
@@ -33,6 +33,14 @@
       ],
       "relatedSkills": [
         {
+          "slug": "hermes-agent",
+          "sharedCategories": [
+            "api_boundary"
+          ],
+          "sameLanguage": true,
+          "score": 3
+        },
+        {
           "slug": "rusket",
           "sharedCategories": [],
           "sameLanguage": true,
@@ -40,6 +48,52 @@
         }
       ],
       "path": "skills/cli-anything"
+    },
+    {
+      "slug": "hermes-agent",
+      "repoName": "hermes-agent",
+      "source": "https://github.com/NousResearch/hermes-agent",
+      "commitSha": "0d1146454c1f98757ec420f14ab480c29dc8367e",
+      "primaryLanguage": "python",
+      "maturity": "hybrid",
+      "groundingMode": "verified_disk",
+      "patternsKept": 2,
+      "skillIndexTokens": 603,
+      "analyzedAt": "2026-12-12T19:29:32.763Z",
+      "description": "Engineering playbook distilled from hermes-agent (python, hybrid). Use when designing or reviewing api_boundary, error_resilience where Plugins run in-process and must not be able to act on agents they were not given,….",
+      "categories": [
+        "api_boundary",
+        "error_resilience"
+      ],
+      "patterns": [
+        {
+          "title": "Hand plugins capability-signed handles instead of live agent objects",
+          "category": "api_boundary",
+          "reference": "references/patterns/01-capability-signed-plugin-handles.md"
+        },
+        {
+          "title": "Gate config-declared shell hooks behind a per-home consent allowlist",
+          "category": "error_resilience",
+          "reference": "references/patterns/02-per-home-consent-allowlist-for-config-hooks.md"
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [
+            "api_boundary"
+          ],
+          "sameLanguage": true,
+          "score": 3
+        },
+        {
+          "slug": "rusket",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        }
+      ],
+      "path": "skills/hermes-agent"
     },
     {
       "slug": "rusket",
@@ -66,6 +120,12 @@
       "relatedSkills": [
         {
           "slug": "cli-anything",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        },
+        {
+          "slug": "hermes-agent",
           "sharedCategories": [],
           "sameLanguage": true,
           "score": 1
