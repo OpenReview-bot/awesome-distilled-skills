@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "dot-subagent/gpt-6.3-astra",
+  "profile": {
+    "source": "https://github.com/amazon-science/auction-gym",
+    "sourceKey": "3ee5ae7f427cd478c442303eb21c7b81b1dcc97d11ec328ca8ff52e51508d200",
+    "repoName": "auction-gym",
+    "skillSlug": "auction-gym",
+    "commitSha": "d4f65b974c71cb25306a055c018b71e4289a7744",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-12T13:10:42.477Z",
+    "primaryLanguage": "python",
+    "languages": [
+      {
+        "language": "python",
+        "fileCount": 8,
+        "loc": 1549,
+        "sharePercent": 100
+      }
+    ],
+    "totalFilesScanned": 12,
+    "skippedOversizedFiles": [],
+    "maturity": {
+      "classification": "research_prototype",
+      "hasCiWorkflows": false,
+      "hasBenchmarks": false,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0,
+      "experimentalMarkersPerKloc": 0
+    }
+  },
+  "outputPath": "skills/auction-gym",
+  "groundingMode": "verified_disk",
+  "minNovelty": 4,
+  "noveltyGateSkipped": false,
+  "totalCandidatesExtracted": 2,
+  "groundingFailures": 0,
+  "patternsKept": 1,
+  "patternsDropped": [
+    {
+      "patternId": "freeze-choice-reprice",
+      "title": "Freeze the exploratory choice before pricing it",
+      "stage": "novelty_gate",
+      "reason": "The blind baseline already freezes the sampled winner and reprices it deterministically in the same decision. MAP instead of posterior mean is a real estimator choice, not a new procedure. A mode can be unstable or nonunique for sparse posteriors and need not estimate expected clicks well. The exclusions identify when separating selection and pricing is inappropriate, but not when MAP is unsuitable.",
+      "noveltyScore": 2
+    }
+  ],
+  "operatingConstraints": [
+    "The reference driver fixes one ad slot per auction.",
+    "A learner sees a partial context; an oracle can use the full one.",
+    "A response label exists only after an impression is won."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "shadow-value-diagnostics",
+      "rule": "After a policy commits, attach best and chosen latent values to every decision, not just exposures. Report selection loss and signed prediction error separately."
+    }
+  ],
+  "costs": [],
+  "totalCostUsd": 0,
+  "skillIndexTokens": 359,
+  "pilotAudit": {
+    "costNote": "Provider token and cost metering is not available for Dot subagents; zero is the internal ledger value, not actual cost.",
+    "evaluations": {
+      "freeze-choice-reprice": {
+        "baseline": "Use a sampled response estimate to select the creative, then price the selected creative using its pre-auction posterior mean. The winning sample tends to be unusually optimistic precisely because it won. Keep the bidder’s value per click, pacing and bid limits fixed. Replay identical auctions with the same exploration draws, changing only the pricing estimate. Check that creative selections match and compare predicted versus realized click rates on wins. For a cleaner calibration check, use a separate randomized exposure sample because the two pricing rules can win different auctions.",
+        "audit": {
+          "noveltyScore": 2,
+          "transferabilityScore": 4,
+          "antiTriggerQuality": "adequate",
+          "verdict": "drop",
+          "reasoning": "The blind baseline already freezes the sampled winner and reprices it deterministically in the same decision. MAP instead of posterior mean is a real estimator choice, not a new procedure. A mode can be unstable or nonunique for sparse posteriors and need not estimate expected clicks well. The exclusions identify when separating selection and pricing is inappropriate, but not when MAP is unsuitable."
+        }
+      },
+      "shadow-value-diagnostics": {
+        "baseline": "Run all four combinations of old and new ranking and click prediction on identical auction streams. Keep the simulated environment’s true click probabilities fixed, separate from both predictors. Use the same random draw per auction and creative across runs. The evaluator records spend, revenue and wins; each learner receives only its own observable feedback, never a fabricated zero click for a loss. Compare net return per offered auction, not just per win. Estimate each change under both versions of the other component and check for interaction. With few wins, report uncertainty across paired independent runs.",
+        "audit": {
+          "noveltyScore": 4,
+          "transferabilityScore": 3,
+          "antiTriggerQuality": "adequate",
+          "verdict": "keep",
+          "reasoning": "The baseline isolates component changes through paired runs. The candidate adds a distinct per-decision signal: score the chosen action against the best feasible action using hidden expected values, including losses, and measure signed forecast error on that exact choice. This removes click noise and exposure selection from those diagnostics. It requires reliable full-catalogue truth and comparable feasible sets. The exclusions cover those core limits, but signed errors can cancel, prediction can influence ranking, and opportunity loss does not account for price or pacing. Keep the oracle records evaluator-only and use paired interventions to attribute realized return changes."
+        }
+      }
+    }
+  }
+}

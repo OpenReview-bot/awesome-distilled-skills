@@ -1,8 +1,46 @@
 {
   "version": "1.0",
-  "totalSkills": 2,
-  "totalPatterns": 3,
+  "totalSkills": 3,
+  "totalPatterns": 4,
   "skills": [
+    {
+      "slug": "auction-gym",
+      "repoName": "auction-gym",
+      "source": "https://github.com/amazon-science/auction-gym",
+      "commitSha": "d4f65b974c71cb25306a055c018b71e4289a7744",
+      "primaryLanguage": "python",
+      "maturity": "research_prototype",
+      "groundingMode": "verified_disk",
+      "patternsKept": 1,
+      "skillIndexTokens": 359,
+      "analyzedAt": "2026-12-12T13:10:42.477Z",
+      "description": "Engineering playbook distilled from auction-gym (python, research_prototype). Use when designing or reviewing testing_verification where The reference driver fixes one ad slot per auction..",
+      "categories": [
+        "testing_verification"
+      ],
+      "patterns": [
+        {
+          "title": "Separate missed value from forecast error on the same opportunity",
+          "category": "testing_verification",
+          "reference": "references/patterns/01-shadow-value-diagnostics.md"
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        },
+        {
+          "slug": "rusket",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        }
+      ],
+      "path": "skills/auction-gym"
+    },
     {
       "slug": "cli-anything",
       "repoName": "CLI-Anything",
@@ -32,6 +70,12 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "auction-gym",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        },
         {
           "slug": "rusket",
           "sharedCategories": [],
@@ -64,6 +108,12 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "auction-gym",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        },
         {
           "slug": "cli-anything",
           "sharedCategories": [],
