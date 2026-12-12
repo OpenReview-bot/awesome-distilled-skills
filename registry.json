@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 2,
-  "totalPatterns": 3,
+  "totalSkills": 3,
+  "totalPatterns": 6,
   "skills": [
     {
       "slug": "cli-anything",
@@ -33,6 +33,14 @@
       ],
       "relatedSkills": [
         {
+          "slug": "deepseek-harness",
+          "sharedCategories": [
+            "api_boundary"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        },
+        {
           "slug": "rusket",
           "sharedCategories": [],
           "sameLanguage": true,
@@ -40,6 +48,51 @@
         }
       ],
       "path": "skills/cli-anything"
+    },
+    {
+      "slug": "deepseek-harness",
+      "repoName": "deepseek-harness",
+      "source": "https://github.com/deepseek-ai/deepseek-harness",
+      "commitSha": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+      "primaryLanguage": "typescript",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 3,
+      "skillIndexTokens": 806,
+      "analyzedAt": "2026-12-12T19:23:59.080Z",
+      "description": "Engineering playbook distilled from deepseek-harness (typescript, production). Use when designing or reviewing error_resilience, api_boundary where Mods are third-party code loaded into the same process, so a misbehaving hook must be skipped….",
+      "categories": [
+        "api_boundary",
+        "error_resilience"
+      ],
+      "patterns": [
+        {
+          "title": "Pause a hook's deadline while the chain beneath it runs",
+          "category": "error_resilience",
+          "reference": "references/patterns/01-pause-hook-budget-underneath.md"
+        },
+        {
+          "title": "Run the chain beneath once and attribute each failure to its owner",
+          "category": "error_resilience",
+          "reference": "references/patterns/02-single-run-beneath-failure-ownership.md"
+        },
+        {
+          "title": "Gate stream reconnection on the consumer accepting the new baseline",
+          "category": "api_boundary",
+          "reference": "references/patterns/03-generation-acceptance-gated-reconnect.md"
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [
+            "api_boundary"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        }
+      ],
+      "path": "skills/deepseek-harness"
     },
     {
       "slug": "rusket",

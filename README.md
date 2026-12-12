@@ -2,7 +2,7 @@
 
 > Curated, auto-categorized, and cross-linked repository of verified **Agent Skills** extracted by [`distill-anything`](https://github.com/imMamdouhaboammar/distill-anything).
 
-![Skills](https://img.shields.io/badge/skills-2-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-3-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-3-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-6-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-2-orange?style=flat-square)
 
 Every skill in this repository is:
 - **Token-capped** (`SKILL.md` <= 1,200 tokens, pattern files <= 900 tokens)
@@ -28,17 +28,24 @@ _Cache locality, zero-copy pipelines, allocation control, and hot-path optimizat
 
 - <a id="skill-rusket"></a>**[rusket](skills/rusket/SKILL.md)** (`Python` · `research_prototype` · 1 patterns · from [rusket](https://github.com/bmsuisse/rusket)) — Use when an exact bitmap intersection filter rejects many equal-width pairs and accepted masks need independent ownership for later traversal. Skip when rejected masks or counts are needed, or results must live in one contiguous arena. — _Related:_ [`cli-anything`](#skill-cli-anything)
 
+### Error Resilience & Recovery
+
+_Retries with jitter, circuit breakers, graceful degradation, and fault isolation._
+
+- <a id="skill-deepseek-harness"></a>**[deepseek-harness](skills/deepseek-harness/SKILL.md)** (`TypeScript` · `production` · 3 patterns · from [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)) — Engineering playbook distilled from deepseek-harness (typescript, production). Use when designing or reviewing error_resilience, api_boundary where Mods are third-party code loaded into the same process, so a misbehaving hook must be skipped…. — _Related:_ [`cli-anything`](#skill-cli-anything)
+
 ### State Management & Persistence
 
 _Deterministic transitions, atomic updates, caching, and transactional integrity._
 
-- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`rusket`](#skill-rusket)
+- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`deepseek-harness`](#skill-deepseek-harness), [`rusket`](#skill-rusket)
 
 ### API Boundaries & Protocols
 
 _Wire contracts, validation boundaries, serialization, and backward compatibility._
 
-- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`rusket`](#skill-rusket)
+- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`deepseek-harness`](#skill-deepseek-harness), [`rusket`](#skill-rusket)
+- <a id="skill-deepseek-harness"></a>**[deepseek-harness](skills/deepseek-harness/SKILL.md)** (`TypeScript` · `production` · 3 patterns · from [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)) — Engineering playbook distilled from deepseek-harness (typescript, production). Use when designing or reviewing error_resilience, api_boundary where Mods are third-party code loaded into the same process, so a misbehaving hook must be skipped…. — _Related:_ [`cli-anything`](#skill-cli-anything)
 
 ## Browse by Language
 
@@ -47,11 +54,16 @@ _Wire contracts, validation boundaries, serialization, and backward compatibilit
 - **[cli-anything](skills/cli-anything/SKILL.md)** — 2 patterns · Domains: `api_boundary`, `state_management`
 - **[rusket](skills/rusket/SKILL.md)** — 1 patterns · Domains: `memory_performance`
 
+### TypeScript
+
+- **[deepseek-harness](skills/deepseek-harness/SKILL.md)** — 3 patterns · Domains: `api_boundary`, `error_resilience`
+
 ## Skill Cross-Link Map
 
 | Skill | Language | Domains | Related Skills |
 | :--- | :--- | :--- | :--- |
-| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | [rusket](skills/rusket/SKILL.md) (same lang) |
+| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | [deepseek-harness](skills/deepseek-harness/SKILL.md) (api_boundary)<br>[rusket](skills/rusket/SKILL.md) (same lang) |
+| [deepseek-harness](skills/deepseek-harness/SKILL.md) | TypeScript | `api_boundary`, `error_resilience` | [cli-anything](skills/cli-anything/SKILL.md) (api_boundary) |
 | [rusket](skills/rusket/SKILL.md) | Python | `memory_performance` | [cli-anything](skills/cli-anything/SKILL.md) (same lang) |
 
 ## Using a Skill

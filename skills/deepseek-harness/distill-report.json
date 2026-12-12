@@ -1,0 +1,271 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "instinct-subagent/miner+novelty-audit (no codex CLI)",
+  "profile": {
+    "source": "https://github.com/deepseek-ai/deepseek-harness",
+    "sourceKey": "4d3fa96f47c95eedda335dd0d440648e4fd481325b0a73dfdcb784a70dcd64f6",
+    "repoName": "deepseek-harness",
+    "skillSlug": "deepseek-harness",
+    "commitSha": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-12T19:23:59.080Z",
+    "primaryLanguage": "typescript",
+    "languages": [
+      {
+        "language": "typescript",
+        "fileCount": 7886,
+        "loc": 1627369,
+        "sharePercent": 83.9
+      },
+      {
+        "language": "tsx",
+        "fileCount": 1077,
+        "loc": 256355,
+        "sharePercent": 13.2
+      },
+      {
+        "language": "javascript",
+        "fileCount": 330,
+        "loc": 28425,
+        "sharePercent": 1.5
+      },
+      {
+        "language": "python",
+        "fileCount": 88,
+        "loc": 17034,
+        "sharePercent": 0.9
+      },
+      {
+        "language": "cpp",
+        "fileCount": 61,
+        "loc": 11626,
+        "sharePercent": 0.6
+      }
+    ],
+    "totalFilesScanned": 15455,
+    "skippedOversizedFiles": [
+      "docs/persistence-catalog.zh.md",
+      "docs/config-catalog.zh.md",
+      "docs/config-catalog.md",
+      "docs/persistence-catalog.md",
+      "docs/tool-catalog.md",
+      "docs/tool-catalog.zh.md",
+      "scripts/smoke-python-runtime.py",
+      "docs/subsystems/forge.md",
+      "docs/subsystems/forge.zh.md",
+      "docs/persistence-changes/historical-formats/v1.zh.md",
+      "docs/persistence-changes/historical-formats/v3.zh.md",
+      "docs/persistence-changes/historical-formats/v0.zh.md",
+      "docs/persistence-changes/historical-formats/v2.zh.md",
+      "docs/persistence-changes/historical-formats/v2.md",
+      "docs/persistence-changes/historical-formats/v1.md",
+      "docs/persistence-changes/historical-formats/v0.md",
+      "docs/persistence-changes/historical-formats/v3.md",
+      "apps/desktop/tests/main-startup.spec.ts",
+      "apps/web/tests/forge-panel.e2e.ts",
+      "packages/subagent/subagent/tests/continuation.spec.ts",
+      "packages/session/session-persistence-jsonl/tests/jsonl.spec.ts",
+      "packages/core/tool-registry-ptc/tests/ptc.spec.ts",
+      "packages/core/tools/tests/tools.spec.ts",
+      "packages/api/gateway/tests/gateway.client.spec.ts",
+      "packages/client/ui-settings-models/tests/components.client.spec.tsx",
+      "packages/client/ui-chat/tests/chat-view.client.spec.tsx",
+      "packages/client/ui-chat/tests/conversation-node-definitions.client.spec.ts",
+      "packages/client/ui-plugin-manager/tests/components.client.spec.tsx",
+      "packages/typert/generator/src/analyzer.ts",
+      "packages/context/agent-instructions/tests/agent-instructions.spec.ts",
+      "packages/extensions/cordis-host-runner/src/api-catalog.ts",
+      "packages/experimental/liveshare/tests/viewer-fixture.client.ts",
+      "packages/experimental/client-ui-forge/tests/changes-tab.client.spec.tsx",
+      "packages/client/ui-conversation/src/client/locales.ts",
+      "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx",
+      "packages/extensions/cordis-client-runner/src/client/slot-catalog.ts",
+      "packages/experimental/client-ui-forge/src/client/locales.ts"
+    ],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": true,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0.92,
+      "experimentalMarkersPerKloc": 0.04
+    }
+  },
+  "outputPath": "skills/deepseek-harness",
+  "groundingMode": "verified_disk",
+  "minNovelty": 4,
+  "noveltyGateSkipped": false,
+  "semanticGroundingSkipped": true,
+  "totalCandidatesExtracted": 4,
+  "groundingFailures": 0,
+  "patternsKept": 3,
+  "patternsDropped": [
+    {
+      "patternId": "session-scoped-plugin-state-and-timers",
+      "title": "Scope plugin state and timers to the session that started them",
+      "stage": "novelty_gate",
+      "reason": "This is conventional lifecycle hygiene: a per-session map, unref'd timers, caught rejections and a dispose path. The baseline already covers it, including the process-idle detail, and the composite NUL-joined key is a local convention rather than a transferable mechanism. Nothing here solves a failure mode the standard approach misses, so it scores below the repo threshold of 4.",
+      "noveltyScore": 3
+    }
+  ],
+  "operatingConstraints": [
+    "Mods are third-party code loaded into the same process, so a misbehaving hook must be skipped rather than allowed to fail the event.",
+    "The browser client reconnects to a desktop host over a carrier that drops; a logical stream must survive the drop without replaying already-accepted data.",
+    "Everything is a plugin, so state and timers created by one plugin must disappear when that plugin or its session unloads."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "pause-hook-budget-underneath",
+      "rule": "When hooks in a chain delegate downward, meter each hook's budget only while it is running: pause the clock around the call into the rest of the chain and resume when it settles, so nested work is charged once, to the hook that actually ran it."
+    },
+    {
+      "patternId": "single-run-beneath-failure-ownership",
+      "rule": "Make next() single-shot and keep one shared record of what already ran beneath a hook, then attribute a failure by identity: engine errors rethrow, refused rewrites belong to the hook, and a catch handler reuses the recorded beneath run instead of starting another."
+    },
+    {
+      "patternId": "generation-acceptance-gated-reconnect",
+      "rule": "Give each reconnection attempt its own generation with its own abort controller, and let the consumer mark the opening item as accepted: a drop before acceptance is retryable, a drop after it is a real end, and the failed generation is invalidated before waiting for the replacement."
+    }
+  ],
+  "routingIndex": {
+    "version": 1,
+    "antiTriggers": [
+      "The chain is fixed, first-party code with no untrusted hooks, where a single overall deadline is simpler and sufficient",
+      "Hooks are expected to run detached work after returning, where pausing the clock would hide the real cost instead of attributing it",
+      "Hooks are pure transformations with no side effects, where double-running the chain is harmless and the extra bookkeeping is not worth it",
+      "The chain is short and linear with no catch or rewrite semantics, where a plain try/catch per hook is clearer",
+      "The stream is a bounded request whose replay is cheap and idempotent, where restarting from the beginning is simpler and safer"
+    ],
+    "antiTriggerSummary": "Pattern exclusions (review per pattern): The chain is fixed, first-party code with no untrusted hooks, where a single overall deadline is simpler and sufficient; when Hooks are expected to run detached work after returning, where pausing the clock would hide the real cost instead of attributing it; when Hooks are pure transformations with no side effects, where double-running the chain is harmless and the extra bookkeeping is not worth it; when The chain is short and linear with no catch or rewrite semantics, where a plain try/catch per hook is clearer; when The stream is a bounded request whose replay is cheap and idempotent, where restarting from the beginning is simpler and safer",
+    "patterns": [
+      {
+        "patternId": "pause-hook-budget-underneath",
+        "title": "Pause a hook's deadline while the chain beneath it runs",
+        "reference": "references/patterns/01-pause-hook-budget-underneath.md",
+        "routes": [
+          {
+            "antiTrigger": "The chain is fixed, first-party code with no untrusted hooks, where a single overall deadline is simpler and sufficient.",
+            "clause": "The chain is fixed, first-party code with no untrusted hooks, where a single overall deadline is simpler and sufficient",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Hooks are expected to run detached work after returning, where pausing the clock would hide the real cost instead of attributing it.",
+            "clause": "Hooks are expected to run detached work after returning, where pausing the clock would hide the real cost instead of attributing it",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "single-run-beneath-failure-ownership",
+        "title": "Run the chain beneath once and attribute each failure to its owner",
+        "reference": "references/patterns/02-single-run-beneath-failure-ownership.md",
+        "routes": [
+          {
+            "antiTrigger": "Hooks are pure transformations with no side effects, where double-running the chain is harmless and the extra bookkeeping is not worth it.",
+            "clause": "Hooks are pure transformations with no side effects, where double-running the chain is harmless and the extra bookkeeping is not worth it",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "The chain is short and linear with no catch or rewrite semantics, where a plain try/catch per hook is clearer.",
+            "clause": "The chain is short and linear with no catch or rewrite semantics, where a plain try/catch per hook is clearer",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "generation-acceptance-gated-reconnect",
+        "title": "Gate stream reconnection on the consumer accepting the new baseline",
+        "reference": "references/patterns/03-generation-acceptance-gated-reconnect.md",
+        "routes": [
+          {
+            "antiTrigger": "The transport is reliable within a session, where a plain async iterator with one abort signal is enough.",
+            "clause": "The transport is reliable within a session, where a plain async iterator with one abort signal is enough",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "The stream is a bounded request whose replay is cheap and idempotent, where restarting from the beginning is simpler and safer.",
+            "clause": "The stream is a bounded request whose replay is cheap and idempotent, where restarting from the beginning is simpler and safer",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      }
+    ]
+  },
+  "costs": [],
+  "totalCostUsd": 0,
+  "skillIndexTokens": 806,
+  "pilotAudit": {
+    "costNote": "Provider token and cost metering is not available for this executor: no codex CLI and no metered model API was used. totalCostUsd is zero because nothing was billed to a provider, not because the work was free; input and output token counts for each stage are recorded in tokenUsage.",
+    "executor": "A single Instinct task sub-agent performed the two model stages (pattern mining and the novelty audit) itself. Stages 1-2 (ingest, deterministic signal extraction), the disk grounder and the Stage 5 compiler are distill-anything's own code, unmodified except for the pattern-table column fix noted below.",
+    "deviations": [
+      "Semantic grounding (the per-pattern implements/partial/does_not_implement audit) was not run: it is a model call outside the two stages this executor covers. The report records semanticGroundingSkipped.",
+      "The doc-vs-code conflict pass and the test-evidence mining pass were not run, matching their CLI defaults for docConflicts and the staged plan for test mining.",
+      "Novelty was audited once per pattern against one blind baseline (the CLI's standard mode), not --thorough-novelty.",
+      "The compiler was patched locally to emit the 5-column pattern table that this repository's index parser reads, so registry.json gets a real reference for each pattern. The tool's current compiler emits 6 columns and the index parser reads cells[4] as the reference, which produced an empty reference in testing."
+    ],
+    "tokenUsage": {
+      "minerInputTokens": 61086,
+      "minerOutputTokens": 3567,
+      "noveltyInputTokens": 4711,
+      "noveltyOutputTokens": 844,
+      "perPattern": [
+        {
+          "patternId": "pause-hook-budget-underneath",
+          "baselinePromptTokens": 217,
+          "baselineOutputTokens": 113,
+          "judgePromptTokens": 981,
+          "judgeOutputTokens": 110
+        },
+        {
+          "patternId": "single-run-beneath-failure-ownership",
+          "baselinePromptTokens": 227,
+          "baselineOutputTokens": 90,
+          "judgePromptTokens": 974,
+          "judgeOutputTokens": 133
+        },
+        {
+          "patternId": "generation-acceptance-gated-reconnect",
+          "baselinePromptTokens": 210,
+          "baselineOutputTokens": 87,
+          "judgePromptTokens": 979,
+          "judgeOutputTokens": 127
+        },
+        {
+          "patternId": "session-scoped-plugin-state-and-timers",
+          "baselinePromptTokens": 216,
+          "baselineOutputTokens": 76,
+          "judgePromptTokens": 907,
+          "judgeOutputTokens": 108
+        }
+      ]
+    }
+  }
+}
