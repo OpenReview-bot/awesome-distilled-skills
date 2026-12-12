@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "dot-subagent/gpt-6.3-astra",
+  "profile": {
+    "source": "https://github.com/artefactory/choice-learn",
+    "sourceKey": "d82385054d4c552c3df05c38a7199de466afae79c85f9105e01144b86f6acc51",
+    "repoName": "choice-learn",
+    "skillSlug": "choice-learn",
+    "commitSha": "9af332f9eea930d8824e67f3cbf7d194b62f7455",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-12T13:10:41.425Z",
+    "primaryLanguage": "python",
+    "languages": [
+      {
+        "language": "python",
+        "fileCount": 87,
+        "loc": 27498,
+        "sharePercent": 100
+      }
+    ],
+    "totalFilesScanned": 133,
+    "skippedOversizedFiles": [],
+    "maturity": {
+      "classification": "research_prototype",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0.93,
+      "experimentalMarkersPerKloc": 0.33
+    }
+  },
+  "outputPath": "skills/choice-learn",
+  "groundingMode": "verified_disk",
+  "minNovelty": 4,
+  "noveltyGateSkipped": false,
+  "totalCandidatesExtracted": 2,
+  "groundingFailures": 0,
+  "patternsKept": 1,
+  "patternsDropped": [
+    {
+      "patternId": "outside-option-denominator",
+      "title": "Reserve exit probability without adding a product column",
+      "stage": "novelty_gate",
+      "reason": "Algebraically equivalent to appending the outside logit. A maximum that excludes the outside option can also overflow the compensating exponential on very negative scores.",
+      "noveltyScore": 2
+    }
+  ],
+  "operatingConstraints": [
+    "Batch tensors retain observation and item axes.",
+    "Availability masks are binary; item outputs keep their original width."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "splice-by-source-column",
+      "rule": "Splice lookups by source position. Advance by the number of keys consumed, never by the width of their replacement vectors."
+    }
+  ],
+  "costs": [],
+  "totalCostUsd": 0,
+  "skillIndexTokens": 338,
+  "pilotAudit": {
+    "costNote": "Provider token and cost metering is not available for Dot subagents; zero is the internal ledger value, not actual cost.",
+    "evaluations": {
+      "splice-by-source-column": {
+        "baseline": "Store each repeated attribute once in a lookup table keyed by item ID. Keep the observation-to-item ID matrix alongside observation-specific data. In Python, select observations with `ids = item_ids[batch_indices]`, then gather each attribute with `table[ids]`. This preserves the observation and item axes even when indices are shuffled or repeated. Append a trailing singleton dimension to scalar fields, leave vector fields intact, and concatenate along the last axis in explicit schema order. Test against a small, fully materialized reference using shuffled indices, duplicate selections, and a single-observation batch. Check both shape and values, including the exact feature order.",
+        "audit": {
+          "noveltyScore": 4,
+          "transferabilityScore": 4,
+          "antiTriggerQuality": "strict",
+          "verdict": "keep",
+          "reasoning": "The baseline covers lookup, batching and schema order but not immutable source offsets when splicing variable-width lookups into packed blocks. Preserving untouched gaps and checking sentinels on both sides catches coordinate drift."
+        }
+      },
+      "outside-option-denominator": {
+        "baseline": "Give leaving without buying its own score, such as a fixed zero reference logit. In PyTorch, mask unavailable products with `scores.masked_fill(~available, -torch.inf)` before normalization. Append the outside score along the product axis, apply `torch.softmax` over the combined choices, then return only the product columns. Don’t renormalize them: each probability represents the chance of buying that product, and the missing mass represents leaving. Check that removing the highest-scoring product gives it zero probability, that the remaining probabilities match a calculation over available products plus the outside option, and that an empty assortment returns all zeros without NaNs.",
+        "audit": {
+          "noveltyScore": 2,
+          "transferabilityScore": 4,
+          "antiTriggerQuality": "strict",
+          "verdict": "drop",
+          "reasoning": "Algebraically equivalent to appending the outside logit. A maximum that excludes the outside option can also overflow the compensating exponential on very negative scores."
+        }
+      }
+    }
+  }
+}

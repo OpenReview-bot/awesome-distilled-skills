@@ -2,7 +2,7 @@
 
 > Curated, auto-categorized, and cross-linked repository of verified **Agent Skills** extracted by [`distill-anything`](https://github.com/imMamdouhaboammar/distill-anything).
 
-![Skills](https://img.shields.io/badge/skills-2-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-3-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-3-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-4-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
 
 Every skill in this repository is:
 - **Token-capped** (`SKILL.md` <= 1,200 tokens, pattern files <= 900 tokens)
@@ -26,24 +26,26 @@ Every skill in this repository is:
 
 _Cache locality, zero-copy pipelines, allocation control, and hot-path optimization._
 
-- <a id="skill-rusket"></a>**[rusket](skills/rusket/SKILL.md)** (`Python` · `research_prototype` · 1 patterns · from [rusket](https://github.com/bmsuisse/rusket)) — Use when an exact bitmap intersection filter rejects many equal-width pairs and accepted masks need independent ownership for later traversal. Skip when rejected masks or counts are needed, or results must live in one contiguous arena. — _Related:_ [`cli-anything`](#skill-cli-anything)
+- <a id="skill-choice-learn"></a>**[choice-learn](skills/choice-learn/SKILL.md)** (`Python` · `research_prototype` · 1 patterns · from [choice-learn](https://github.com/artefactory/choice-learn)) — Engineering playbook distilled from choice-learn (python, research_prototype). Use when designing or reviewing memory_performance where Batch tensors retain observation and item axes.. — _Related:_ [`rusket`](#skill-rusket), [`cli-anything`](#skill-cli-anything)
+- <a id="skill-rusket"></a>**[rusket](skills/rusket/SKILL.md)** (`Python` · `research_prototype` · 1 patterns · from [rusket](https://github.com/bmsuisse/rusket)) — Use when an exact bitmap intersection filter rejects many equal-width pairs and accepted masks need independent ownership for later traversal. Skip when rejected masks or counts are needed, or results must live in one contiguous arena. — _Related:_ [`choice-learn`](#skill-choice-learn), [`cli-anything`](#skill-cli-anything)
 
 ### State Management & Persistence
 
 _Deterministic transitions, atomic updates, caching, and transactional integrity._
 
-- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`rusket`](#skill-rusket)
+- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`choice-learn`](#skill-choice-learn), [`rusket`](#skill-rusket)
 
 ### API Boundaries & Protocols
 
 _Wire contracts, validation boundaries, serialization, and backward compatibility._
 
-- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`rusket`](#skill-rusket)
+- <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`choice-learn`](#skill-choice-learn), [`rusket`](#skill-rusket)
 
 ## Browse by Language
 
 ### Python
 
+- **[choice-learn](skills/choice-learn/SKILL.md)** — 1 patterns · Domains: `memory_performance`
 - **[cli-anything](skills/cli-anything/SKILL.md)** — 2 patterns · Domains: `api_boundary`, `state_management`
 - **[rusket](skills/rusket/SKILL.md)** — 1 patterns · Domains: `memory_performance`
 
@@ -51,8 +53,9 @@ _Wire contracts, validation boundaries, serialization, and backward compatibilit
 
 | Skill | Language | Domains | Related Skills |
 | :--- | :--- | :--- | :--- |
-| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | [rusket](skills/rusket/SKILL.md) (same lang) |
-| [rusket](skills/rusket/SKILL.md) | Python | `memory_performance` | [cli-anything](skills/cli-anything/SKILL.md) (same lang) |
+| [choice-learn](skills/choice-learn/SKILL.md) | Python | `memory_performance` | [rusket](skills/rusket/SKILL.md) (memory_performance)<br>[cli-anything](skills/cli-anything/SKILL.md) (same lang) |
+| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | [choice-learn](skills/choice-learn/SKILL.md) (same lang)<br>[rusket](skills/rusket/SKILL.md) (same lang) |
+| [rusket](skills/rusket/SKILL.md) | Python | `memory_performance` | [choice-learn](skills/choice-learn/SKILL.md) (memory_performance)<br>[cli-anything](skills/cli-anything/SKILL.md) (same lang) |
 
 ## Using a Skill
 

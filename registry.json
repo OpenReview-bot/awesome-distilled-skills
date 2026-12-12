@@ -1,8 +1,48 @@
 {
   "version": "1.0",
-  "totalSkills": 2,
-  "totalPatterns": 3,
+  "totalSkills": 3,
+  "totalPatterns": 4,
   "skills": [
+    {
+      "slug": "choice-learn",
+      "repoName": "choice-learn",
+      "source": "https://github.com/artefactory/choice-learn",
+      "commitSha": "9af332f9eea930d8824e67f3cbf7d194b62f7455",
+      "primaryLanguage": "python",
+      "maturity": "research_prototype",
+      "groundingMode": "verified_disk",
+      "patternsKept": 1,
+      "skillIndexTokens": 338,
+      "analyzedAt": "2026-12-12T13:10:41.425Z",
+      "description": "Engineering playbook distilled from choice-learn (python, research_prototype). Use when designing or reviewing memory_performance where Batch tensors retain observation and item axes..",
+      "categories": [
+        "memory_performance"
+      ],
+      "patterns": [
+        {
+          "title": "Expand feature IDs by original column, not by output offset",
+          "category": "memory_performance",
+          "reference": "references/patterns/01-splice-by-source-column.md"
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "rusket",
+          "sharedCategories": [
+            "memory_performance"
+          ],
+          "sameLanguage": true,
+          "score": 3
+        },
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        }
+      ],
+      "path": "skills/choice-learn"
+    },
     {
       "slug": "cli-anything",
       "repoName": "CLI-Anything",
@@ -32,6 +72,12 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "choice-learn",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        },
         {
           "slug": "rusket",
           "sharedCategories": [],
@@ -64,6 +110,14 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "choice-learn",
+          "sharedCategories": [
+            "memory_performance"
+          ],
+          "sameLanguage": true,
+          "score": 3
+        },
         {
           "slug": "cli-anything",
           "sharedCategories": [],
