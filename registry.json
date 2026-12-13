@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 1,
-  "totalPatterns": 2,
+  "totalSkills": 2,
+  "totalPatterns": 3,
   "skills": [
     {
       "slug": "cli-anything",
@@ -31,8 +31,47 @@
           "reference": "references/patterns/02-rebind-indexes-on-tree-restore.md"
         }
       ],
-      "relatedSkills": [],
+      "relatedSkills": [
+        {
+          "slug": "rusket",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        }
+      ],
       "path": "skills/cli-anything"
+    },
+    {
+      "slug": "rusket",
+      "repoName": "rusket",
+      "source": "https://github.com/bmsuisse/rusket",
+      "commitSha": "974d6b8c0acd77d03ccf891b0dd67fed18ed2166",
+      "primaryLanguage": "python",
+      "maturity": "research_prototype",
+      "groundingMode": "verified_disk",
+      "patternsKept": 1,
+      "skillIndexTokens": 383,
+      "analyzedAt": "2026-12-13T08:51:21.725Z",
+      "description": "Use when an exact bitmap intersection filter rejects many equal-width pairs and accepted masks need independent ownership for later traversal. Skip when rejected masks or counts are needed, or results must live in one contiguous arena.",
+      "categories": [
+        "memory_performance"
+      ],
+      "patterns": [
+        {
+          "title": "Transfer scratch ownership only for complete accepted intersections",
+          "category": "memory_performance",
+          "reference": "references/patterns/01-threshold-gated-scratch-ownership.md"
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [],
+          "sameLanguage": true,
+          "score": 1
+        }
+      ],
+      "path": "skills/rusket"
     }
   ]
 }
