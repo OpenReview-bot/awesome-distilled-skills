@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 2,
-  "totalPatterns": 3,
+  "totalSkills": 3,
+  "totalPatterns": 27,
   "skills": [
     {
       "slug": "cli-anything",
@@ -33,6 +33,15 @@
       ],
       "relatedSkills": [
         {
+          "slug": "router",
+          "sharedCategories": [
+            "api_boundary",
+            "state_management"
+          ],
+          "sameLanguage": false,
+          "score": 4
+        },
+        {
           "slug": "rusket",
           "sharedCategories": [],
           "sameLanguage": true,
@@ -40,6 +49,170 @@
         }
       ],
       "path": "skills/cli-anything"
+    },
+    {
+      "slug": "router",
+      "repoName": "router",
+      "source": "https://github.com/weave-os/router",
+      "commitSha": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "primaryLanguage": "go",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 24,
+      "skillIndexTokens": 1200,
+      "analyzedAt": "2026-12-15T14:44:30.644Z",
+      "description": "Engineering playbook distilled from router (go, production). Use when designing or reviewing memory_performance, architecture, concurrency where Committed streaming responses must never be replayed.",
+      "categories": [
+        "api_boundary",
+        "architecture",
+        "concurrency",
+        "error_resilience",
+        "memory_performance",
+        "state_management",
+        "testing_verification"
+      ],
+      "patterns": [
+        {
+          "title": "Learn tokenizer ratios from paired large prompts",
+          "category": "memory_performance",
+          "reference": ""
+        },
+        {
+          "title": "Resolve strategy by precedence, report header fate",
+          "category": "architecture",
+          "reference": ""
+        },
+        {
+          "title": "Heartbeat the refresh lease, cancel on loss",
+          "category": "concurrency",
+          "reference": ""
+        },
+        {
+          "title": "Persist rotated tokens past request cancellation",
+          "category": "error_resilience",
+          "reference": ""
+        },
+        {
+          "title": "Adopt newer credentials on terminal refresh error",
+          "category": "error_resilience",
+          "reference": ""
+        },
+        {
+          "title": "Explicit trace headers win over propagation",
+          "category": "api_boundary",
+          "reference": ""
+        },
+        {
+          "title": "Ratio crediting",
+          "category": "testing_verification",
+          "reference": ""
+        },
+        {
+          "title": "Period pooling",
+          "category": "state_management",
+          "reference": ""
+        },
+        {
+          "title": "Trial guards",
+          "category": "testing_verification",
+          "reference": ""
+        },
+        {
+          "title": "Event fetch",
+          "category": "api_boundary",
+          "reference": ""
+        },
+        {
+          "title": "Quality penalty",
+          "category": "testing_verification",
+          "reference": ""
+        },
+        {
+          "title": "Layer exit",
+          "category": "concurrency",
+          "reference": ""
+        },
+        {
+          "title": "Prior fallback",
+          "category": "state_management",
+          "reference": ""
+        },
+        {
+          "title": "Join bounds",
+          "category": "concurrency",
+          "reference": ""
+        },
+        {
+          "title": "Boot registry",
+          "category": "architecture",
+          "reference": ""
+        },
+        {
+          "title": "Geometry parity",
+          "category": "architecture",
+          "reference": ""
+        },
+        {
+          "title": "Admit first",
+          "category": "concurrency",
+          "reference": ""
+        },
+        {
+          "title": "Warmup gate",
+          "category": "testing_verification",
+          "reference": ""
+        },
+        {
+          "title": "Exact inventory",
+          "category": "architecture",
+          "reference": ""
+        },
+        {
+          "title": "Engine lifecycle",
+          "category": "architecture",
+          "reference": ""
+        },
+        {
+          "title": "Purpose failover",
+          "category": "error_resilience",
+          "reference": ""
+        },
+        {
+          "title": "Committed streams",
+          "category": "concurrency",
+          "reference": ""
+        },
+        {
+          "title": "Arm strikes",
+          "category": "state_management",
+          "reference": ""
+        },
+        {
+          "title": "Decoder identity",
+          "category": "api_boundary",
+          "reference": ""
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [
+            "api_boundary",
+            "state_management"
+          ],
+          "sameLanguage": false,
+          "score": 4
+        },
+        {
+          "slug": "rusket",
+          "sharedCategories": [
+            "memory_performance"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        }
+      ],
+      "path": "skills/router"
     },
     {
       "slug": "rusket",
@@ -64,6 +237,14 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "router",
+          "sharedCategories": [
+            "memory_performance"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        },
         {
           "slug": "cli-anything",
           "sharedCategories": [],

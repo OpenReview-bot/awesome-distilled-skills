@@ -1,0 +1,4665 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "codex",
+  "profile": {
+    "source": "https://github.com/weave-os/router",
+    "sourceKey": "f397e3aa3e755bcc7284ecc54f2c758e0762081f1ff8dbc0529141e8061811e4",
+    "repoName": "router",
+    "skillSlug": "router",
+    "commitSha": "eda50461ac439e406779464f4cb55bee8e75f390",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-15T14:44:30.644Z",
+    "primaryLanguage": "go",
+    "languages": [
+      {
+        "language": "go",
+        "fileCount": 2788,
+        "loc": 413399,
+        "sharePercent": 85.9
+      },
+      {
+        "language": "python",
+        "fileCount": 149,
+        "loc": 27794,
+        "sharePercent": 5.8
+      },
+      {
+        "language": "tsx",
+        "fileCount": 130,
+        "loc": 19833,
+        "sharePercent": 4.1
+      },
+      {
+        "language": "typescript",
+        "fileCount": 197,
+        "loc": 16470,
+        "sharePercent": 3.4
+      },
+      {
+        "language": "javascript",
+        "fileCount": 14,
+        "loc": 3705,
+        "sharePercent": 0.8
+      }
+    ],
+    "totalFilesScanned": 3402,
+    "skippedOversizedFiles": [
+      "internal/sqlc/model_router_request_telemetry.sql.go"
+    ],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": true,
+      "hasStrictTyping": true,
+      "testToSourceRatio": 0.95,
+      "experimentalMarkersPerKloc": 0.01
+    }
+  },
+  "outputPath": "/home/hatch/workspace/projects/distill-program/runs/2026-12-15/out-router/router",
+  "groundingMode": "verified_disk",
+  "signalBudgets": {
+    "total": 240000,
+    "commits": 60000,
+    "tests": 40000,
+    "docs": 20000,
+    "maxFiles": 160
+  },
+  "gitHistory": {
+    "depth": 150,
+    "hotspotFiles": [
+      {
+        "path": "sidecars/hmm/hmm_sidecar/embeddings.py",
+        "churn": 2,
+        "complexity": 19.00826446280992
+      },
+      {
+        "path": "scripts/check_docs.py",
+        "churn": 2,
+        "complexity": 18.88412017167382
+      },
+      {
+        "path": "sidecars/hmm/hmm_sidecar/api.py",
+        "churn": 2,
+        "complexity": 8.264462809917356
+      },
+      {
+        "path": "sidecars/hmm/hmm_sidecar/classifier_package/live_sequence.py",
+        "churn": 2,
+        "complexity": 7.894736842105263
+      },
+      {
+        "path": "frontend/src/shared/tools/types/BrandedNumber.ts",
+        "churn": 1,
+        "complexity": 100
+      },
+      {
+        "path": "frontend/src/shared/tools/types/BrandedString.ts",
+        "churn": 1,
+        "complexity": 100
+      },
+      {
+        "path": "frontend/src/shared/tools/types/DeepPartial.ts",
+        "churn": 1,
+        "complexity": 92.3076923076923
+      },
+      {
+        "path": "frontend/src/shared/tools/types/SafeOmit.ts",
+        "churn": 1,
+        "complexity": 83.33333333333334
+      },
+      {
+        "path": "frontend/src/shared/tools/map/map.ts",
+        "churn": 1,
+        "complexity": 60
+      },
+      {
+        "path": "frontend/src/shared/tools/types/Mutable.ts",
+        "churn": 1,
+        "complexity": 50
+      }
+    ]
+  },
+  "minNovelty": 3,
+  "noveltyGateSkipped": false,
+  "semanticGroundingSkipped": false,
+  "breakageProofSkipped": false,
+  "semanticGroundingNotes": [
+    {
+      "patternId": "typed-host-capabilities",
+      "title": "Type missing host features as unavailable values",
+      "justification": "Capability<T> = T | Unavailable with a reason enum and message is implemented, and individuals, requests, subscriptions, and drillDown use it. But the claim that each data-source section is a Capability overstates the excerpt: metrics is a plain MetricsDataSource and settings is a plain SettingsDataSource at this level, so the union applies to selected sections, not every section."
+    }
+  ],
+  "totalCandidatesExtracted": 30,
+  "groundingFailures": 0,
+  "patternsKept": 24,
+  "patternsDropped": [
+    {
+      "patternId": "typed-host-capabilities",
+      "title": "Type missing host features as unavailable values",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism: Capability<T> = T | Unavailable with a reason enum and message is implemented, and individuals, requests, subscriptions, and drillDown use it. But the claim that each data-source section is a Capability overstates the excerpt: metrics is a plain MetricsDataSource and settings is a plain SettingsDataSource at this level, so the union applies to selected sections, not every section."
+    },
+    {
+      "patternId": "ratio-of-sums-bootstrap",
+      "title": "Bootstrap the ratio of sums over shared tasks",
+      "stage": "novelty_gate",
+      "reason": "The baselines reproduce the mechanism: ratio of summed volumes, paired task bootstrap with a fixed seed, minimum task counts, and shared-task pairing. The candidate's residue — infinity on zero served volume and separate input/output ratios — is edge-case detail on a textbook estimator, so novelty is 2 and the pattern drops.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "bench/weave_bench/efficiency/estimates.py",
+            "commits": [
+              {
+                "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+                "date": "2026-12-10",
+                "insertions": 244,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "bench/weave_bench/efficiency/estimates.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+          }
+        ],
+        "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+        "summary": "bench/weave_bench/efficiency/estimates.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+      }
+    },
+    {
+      "patternId": "loadstate-map-priority",
+      "title": "Combine load states by priority, keep stale values",
+      "stage": "novelty_gate",
+      "reason": "The baselines reproduce the mechanism exactly: fixed Error>Loading>NotStarted>Reloading>Loaded priority, stale tuple carried through errors only when every input contributes, partial previous values dropped. The candidate's mutating push into previousValue is an implementation detail of the same semantics, so novelty is 2 and the pattern drops.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "frontend/src/shared/tools/LoadState.ts",
+            "commits": [
+              {
+                "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+                "date": "2026-12-10",
+                "insertions": 278,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "frontend/src/shared/tools/LoadState.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+          }
+        ],
+        "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+        "summary": "frontend/src/shared/tools/LoadState.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+      }
+    },
+    {
+      "patternId": "series-motion-state-machine",
+      "title": "Animate chart exits with stale rows, gate re-reveal",
+      "stage": "novelty_gate",
+      "reason": "The baselines independently produced the same four-phase reducer: exit with stale rows plotted, awaiting-fresh gate blocking ready-but-stale re-reveal, ready-to-ready swaps unanimated, reveal deferred for axis settling, reduced-motion skipping exits. No mechanism remains beyond timer bookkeeping, so novelty is 2 and the pattern drops.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "frontend/src/shared/components/Chart/useSeriesMotion.ts",
+            "commits": [
+              {
+                "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+                "date": "2026-12-10",
+                "insertions": 267,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "frontend/src/shared/components/Chart/useSeriesMotion.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+          }
+        ],
+        "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+        "summary": "frontend/src/shared/components/Chart/useSeriesMotion.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+      }
+    },
+    {
+      "patternId": "companion-series-visibility",
+      "title": "Store base visibility, derive companion series",
+      "stage": "novelty_gate",
+      "reason": "Base-only visibility storage with derived companions, solo-restore-all, and the controlled value/setter pair requirement are all reproduced by the baselines, including derivation through the chart's own key functions. The candidate adds no mechanism beyond the direct fix, so novelty is 2 and the pattern drops.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "frontend/src/shared/components/Chart/useToggleSeriesVisibility.ts",
+            "commits": [
+              {
+                "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+                "date": "2026-12-10",
+                "insertions": 87,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "frontend/src/shared/components/Chart/useToggleSeriesVisibility.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+          }
+        ],
+        "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+        "summary": "frontend/src/shared/components/Chart/useToggleSeriesVisibility.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+      }
+    },
+    {
+      "patternId": "strict-classifier-contract",
+      "title": "Reject release drift and invalid outputs",
+      "stage": "novelty_gate",
+      "reason": "The blind baselines reproduce the candidate: strict literal-version requests with extra=forbid, 409 on release/projection drift, output fullmatch plus token bounds else 503, served release sha echoed. The residue is concrete constants, not mechanism. Novelty 2.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "sidecars/task-domain/app.py",
+            "commits": [
+              {
+                "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+                "date": "2026-12-10",
+                "insertions": 139,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "sidecars/task-domain/app.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+          }
+        ],
+        "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+        "summary": "sidecars/task-domain/app.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+      }
+    }
+  ],
+  "evidenceCounts": {
+    "source": 20,
+    "test": 4,
+    "corroborated": 0
+  },
+  "operatingConstraints": [
+    "Committed streaming responses must never be replayed",
+    "Subscription OAuth tokens rotate and must persist",
+    "Sessions stay pinned for prompt-cache continuity",
+    "Tokenizers differ per provider family",
+    "Benchmarks cost money"
+  ],
+  "transferableRules": [
+    {
+      "patternId": "tokenizer-ratio-calibration",
+      "rule": "Learn ratios only from large, near-simultaneous observations; else use conservative floors."
+    },
+    {
+      "patternId": "strategy-resolution-outcomes",
+      "rule": "Fixed precedence for overrides; typed outcome for every rejection, never silent."
+    },
+    {
+      "patternId": "refresh-lease-heartbeat",
+      "rule": "Heartbeat at TTL/3; cancel with typed cause only on definitive loss; join before returning."
+    },
+    {
+      "patternId": "persist-rotated-tokens",
+      "rule": "Persist rotated credentials WithoutCancel; retry transient failures, never conflicts."
+    },
+    {
+      "patternId": "adopt-newer-credentials",
+      "rule": "Before disabling, reload; adopt newer credentials if lease, version, or token changed."
+    },
+    {
+      "patternId": "explicit-trace-headers-win",
+      "rule": "Inject into a scratch carrier; copy only keys the caller left unset."
+    },
+    {
+      "patternId": "cr",
+      "rule": "Credit upside ratios only at lower bound above 1 with minimum sample; else hold at 1."
+    },
+    {
+      "patternId": "po",
+      "rule": "Pool into a period; reset on identity change or non-overlap, oldest-first."
+    },
+    {
+      "patternId": "te",
+      "rule": "Exclude utility traffic; cap failure share; side-request exemptions collapse past a threshold."
+    },
+    {
+      "patternId": "ev",
+      "rule": "Pad for ingest lag; filter on event time; dedupe by id; attribute by session."
+    },
+    {
+      "patternId": "ab",
+      "rule": "Savings per solved task, divided by an upper-bound pass-rate penalty floored at 1."
+    },
+    {
+      "patternId": "ex",
+      "rule": "Animate the stable ancestor layer, observe for late mounts, and seek joiners to the elapsed animation time."
+    },
+    {
+      "patternId": "pr",
+      "rule": "On deadline reuse only an unexpired same-session prior dated by start; let the overrun finish and store by start time."
+    },
+    {
+      "patternId": "fl",
+      "rule": "Bound singleflight joinability by deadline and loop; superseded owners must not release the current entry."
+    },
+    {
+      "patternId": "bo",
+      "rule": "Verify the full digest-pinned package set at boot and publish each package atomically after verification."
+    },
+    {
+      "patternId": "ac",
+      "rule": "Recompute serializer and feature-layout identity from declared geometry; refuse to serve on mismatch."
+    },
+    {
+      "patternId": "am",
+      "rule": "Check admission before preprocessing; run preprocessing+inference under one deadline/disconnect cancellation, freeing the slot in finally."
+    },
+    {
+      "patternId": "war",
+      "rule": "Warm up solo and batched paths twice; gate serving on the second pass validating every output."
+    },
+    {
+      "patternId": "in",
+      "rule": "Verify manifest digest, exact field set, prompt hash, and directory-equals-manifest inventory with per-file digests before serving."
+    },
+    {
+      "patternId": "en",
+      "rule": "Validate config before slow startup; defer signals during construction, build where measured fastest, shut down in finally."
+    },
+    {
+      "patternId": "str",
+      "rule": "Reject purpose-less dispatch before any attempt; do not fail over schema rejections across bindings that share the grammar."
+    },
+    {
+      "patternId": "co",
+      "rule": "Preserve the original timeout on pool exhaustion; after any committed delta, never replay on another seat or API key."
+    },
+    {
+      "patternId": "de",
+      "rule": "Strike an arm only for committed upstream-owned failures; expire both merged pin rows through the guarded demotion write."
+    },
+    {
+      "patternId": "com",
+      "rule": "Decode any valid encoding to the same semantics; reject unknown fields, future schemas, and trailing values."
+    }
+  ],
+  "costs": [
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 51099,
+      "outputTokens": 4087,
+      "costUsd": 0.16861749999999998,
+      "durationMs": 92
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 894,
+      "outputTokens": 110,
+      "costUsd": 0.0033350000000000003,
+      "durationMs": 56
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 944,
+      "outputTokens": 115,
+      "costUsd": 0.00351,
+      "durationMs": 48
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 860,
+      "outputTokens": 115,
+      "costUsd": 0.0033,
+      "durationMs": 53
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 760,
+      "outputTokens": 107,
+      "costUsd": 0.0029700000000000004,
+      "durationMs": 51
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 783,
+      "outputTokens": 101,
+      "costUsd": 0.0029675,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 632,
+      "outputTokens": 85,
+      "costUsd": 0.00243,
+      "durationMs": 48
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 78550,
+      "outputTokens": 3949,
+      "costUsd": 0.235865,
+      "durationMs": 60
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 743,
+      "outputTokens": 87,
+      "costUsd": 0.0027275,
+      "durationMs": 51
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 815,
+      "outputTokens": 92,
+      "costUsd": 0.0029575,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 757,
+      "outputTokens": 104,
+      "costUsd": 0.0029324999999999998,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 817,
+      "outputTokens": 106,
+      "costUsd": 0.0031025000000000002,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 880,
+      "outputTokens": 91,
+      "costUsd": 0.00311,
+      "durationMs": 49
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 928,
+      "outputTokens": 123,
+      "costUsd": 0.00355,
+      "durationMs": 43
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 82009,
+      "outputTokens": 4045,
+      "costUsd": 0.24547249999999998,
+      "durationMs": 65
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 942,
+      "outputTokens": 100,
+      "costUsd": 0.003355,
+      "durationMs": 51
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1131,
+      "outputTokens": 107,
+      "costUsd": 0.0038975,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 877,
+      "outputTokens": 106,
+      "costUsd": 0.0032525,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 996,
+      "outputTokens": 93,
+      "costUsd": 0.00342,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 893,
+      "outputTokens": 99,
+      "costUsd": 0.0032225,
+      "durationMs": 43
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 107264,
+      "outputTokens": 3960,
+      "costUsd": 0.30776000000000003,
+      "durationMs": 64
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1306,
+      "outputTokens": 107,
+      "costUsd": 0.004335,
+      "durationMs": 51
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1065,
+      "outputTokens": 95,
+      "costUsd": 0.0036125000000000003,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1003,
+      "outputTokens": 100,
+      "costUsd": 0.0035075,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1157,
+      "outputTokens": 105,
+      "costUsd": 0.0039425,
+      "durationMs": 49
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 45383,
+      "outputTokens": 3961,
+      "costUsd": 0.1530675,
+      "durationMs": 68
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1131,
+      "outputTokens": 93,
+      "costUsd": 0.0037575,
+      "durationMs": 51
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 765,
+      "outputTokens": 80,
+      "costUsd": 0.0027125,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 995,
+      "outputTokens": 104,
+      "costUsd": 0.0035275000000000003,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 970,
+      "outputTokens": 99,
+      "costUsd": 0.003415,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 829,
+      "outputTokens": 91,
+      "costUsd": 0.0029825,
+      "durationMs": 52
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 48469,
+      "outputTokens": 3961,
+      "costUsd": 0.1607825,
+      "durationMs": 53
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 875,
+      "outputTokens": 94,
+      "costUsd": 0.0031275,
+      "durationMs": 50
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 922,
+      "outputTokens": 103,
+      "costUsd": 0.0033349999999999994,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1037,
+      "outputTokens": 101,
+      "costUsd": 0.0036025,
+      "durationMs": 52
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 893,
+      "outputTokens": 100,
+      "costUsd": 0.0032325,
+      "durationMs": 50
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 247,
+      "outputTokens": 572,
+      "costUsd": 0.0063375,
+      "durationMs": 76
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 244,
+      "outputTokens": 527,
+      "costUsd": 0.005880000000000001,
+      "durationMs": 81
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 498,
+      "costUsd": 0.0055875000000000005,
+      "durationMs": 84
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 240,
+      "outputTokens": 516,
+      "costUsd": 0.0057599999999999995,
+      "durationMs": 89
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 310,
+      "outputTokens": 260,
+      "costUsd": 0.003375,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 313,
+      "outputTokens": 322,
+      "costUsd": 0.0040025,
+      "durationMs": 109
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 322,
+      "costUsd": 0.0039925,
+      "durationMs": 181
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 306,
+      "outputTokens": 297,
+      "costUsd": 0.003735,
+      "durationMs": 196
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 324,
+      "outputTokens": 450,
+      "costUsd": 0.00531,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 327,
+      "outputTokens": 454,
+      "costUsd": 0.005357499999999999,
+      "durationMs": 263
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 418,
+      "costUsd": 0.004980000000000001,
+      "durationMs": 192
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 390,
+      "costUsd": 0.0047075,
+      "durationMs": 289
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2188,
+      "outputTokens": 227,
+      "costUsd": 0.007739999999999999,
+      "durationMs": 128
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2346,
+      "outputTokens": 211,
+      "costUsd": 0.007975,
+      "durationMs": 117
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2052,
+      "outputTokens": 200,
+      "costUsd": 0.00713,
+      "durationMs": 120
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2118,
+      "outputTokens": 212,
+      "costUsd": 0.007415,
+      "durationMs": 178
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2842,
+      "outputTokens": 126,
+      "costUsd": 0.008365000000000001,
+      "durationMs": 172
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2976,
+      "outputTokens": 120,
+      "costUsd": 0.00864,
+      "durationMs": 116
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2618,
+      "outputTokens": 126,
+      "costUsd": 0.007805,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2842,
+      "outputTokens": 126,
+      "costUsd": 0.008365000000000001,
+      "durationMs": 165
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2697,
+      "outputTokens": 120,
+      "costUsd": 0.0079425,
+      "durationMs": 204
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2976,
+      "outputTokens": 120,
+      "costUsd": 0.00864,
+      "durationMs": 134
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2618,
+      "outputTokens": 126,
+      "costUsd": 0.007805,
+      "durationMs": 184
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2842,
+      "outputTokens": 126,
+      "costUsd": 0.008365000000000001,
+      "durationMs": 118
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2697,
+      "outputTokens": 120,
+      "costUsd": 0.0079425,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2976,
+      "outputTokens": 120,
+      "costUsd": 0.00864,
+      "durationMs": 122
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2697,
+      "outputTokens": 120,
+      "costUsd": 0.0079425,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 390,
+      "costUsd": 0.0045225,
+      "durationMs": 176
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2618,
+      "outputTokens": 126,
+      "costUsd": 0.007805,
+      "durationMs": 186
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 241,
+      "outputTokens": 384,
+      "costUsd": 0.0044425,
+      "durationMs": 175
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 366,
+      "costUsd": 0.0042675000000000005,
+      "durationMs": 124
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 244,
+      "outputTokens": 373,
+      "costUsd": 0.00434,
+      "durationMs": 179
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 238,
+      "costUsd": 0.0031675,
+      "durationMs": 192
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 307,
+      "outputTokens": 200,
+      "costUsd": 0.0027675,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 204,
+      "costUsd": 0.0028125,
+      "durationMs": 171
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 310,
+      "outputTokens": 161,
+      "costUsd": 0.002385,
+      "durationMs": 109
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 409,
+      "costUsd": 0.0049125,
+      "durationMs": 136
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 321,
+      "outputTokens": 386,
+      "costUsd": 0.0046625,
+      "durationMs": 195
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 324,
+      "outputTokens": 313,
+      "costUsd": 0.00394,
+      "durationMs": 121
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 315,
+      "costUsd": 0.0039575,
+      "durationMs": 203
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1877,
+      "outputTokens": 166,
+      "costUsd": 0.0063525,
+      "durationMs": 210
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1653,
+      "outputTokens": 181,
+      "costUsd": 0.0059425,
+      "durationMs": 210
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1713,
+      "outputTokens": 158,
+      "costUsd": 0.0058625,
+      "durationMs": 192
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1668,
+      "outputTokens": 165,
+      "costUsd": 0.0058200000000000005,
+      "durationMs": 173
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2242,
+      "outputTokens": 113,
+      "costUsd": 0.0067350000000000005,
+      "durationMs": 106
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2251,
+      "outputTokens": 113,
+      "costUsd": 0.0067575,
+      "durationMs": 128
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2410,
+      "outputTokens": 117,
+      "costUsd": 0.007194999999999999,
+      "durationMs": 199
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2203,
+      "outputTokens": 123,
+      "costUsd": 0.0067375,
+      "durationMs": 185
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2242,
+      "outputTokens": 113,
+      "costUsd": 0.0067350000000000005,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2251,
+      "outputTokens": 113,
+      "costUsd": 0.0067575,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2410,
+      "outputTokens": 117,
+      "costUsd": 0.007194999999999999,
+      "durationMs": 164
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2203,
+      "outputTokens": 123,
+      "costUsd": 0.0067375,
+      "durationMs": 106
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2242,
+      "outputTokens": 113,
+      "costUsd": 0.0067350000000000005,
+      "durationMs": 171
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2251,
+      "outputTokens": 113,
+      "costUsd": 0.0067575,
+      "durationMs": 119
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2410,
+      "outputTokens": 117,
+      "costUsd": 0.007194999999999999,
+      "durationMs": 117
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 246,
+      "outputTokens": 370,
+      "costUsd": 0.004315,
+      "durationMs": 132
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2203,
+      "outputTokens": 123,
+      "costUsd": 0.0067375,
+      "durationMs": 209
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 347,
+      "costUsd": 0.0040925,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 250,
+      "outputTokens": 470,
+      "costUsd": 0.005325,
+      "durationMs": 179
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 316,
+      "outputTokens": 216,
+      "costUsd": 0.00295,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 373,
+      "costUsd": 0.0043375,
+      "durationMs": 166
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 212,
+      "costUsd": 0.0029075,
+      "durationMs": 166
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 312,
+      "outputTokens": 209,
+      "costUsd": 0.00287,
+      "durationMs": 181
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 330,
+      "outputTokens": 470,
+      "costUsd": 0.005525,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 184,
+      "costUsd": 0.0026125000000000002,
+      "durationMs": 115
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 326,
+      "outputTokens": 364,
+      "costUsd": 0.004455,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 354,
+      "costUsd": 0.0043625,
+      "durationMs": 124
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 354,
+      "costUsd": 0.0043475,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2009,
+      "outputTokens": 174,
+      "costUsd": 0.0067625,
+      "durationMs": 114
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1735,
+      "outputTokens": 166,
+      "costUsd": 0.0059975,
+      "durationMs": 170
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1827,
+      "outputTokens": 149,
+      "costUsd": 0.0060575,
+      "durationMs": 125
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1872,
+      "outputTokens": 166,
+      "costUsd": 0.00634,
+      "durationMs": 170
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2553,
+      "outputTokens": 121,
+      "costUsd": 0.0075925,
+      "durationMs": 128
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2271,
+      "outputTokens": 122,
+      "costUsd": 0.0068975,
+      "durationMs": 186
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2339,
+      "outputTokens": 118,
+      "costUsd": 0.007027500000000001,
+      "durationMs": 122
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2405,
+      "outputTokens": 122,
+      "costUsd": 0.0072325,
+      "durationMs": 124
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2271,
+      "outputTokens": 122,
+      "costUsd": 0.0068975,
+      "durationMs": 116
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2339,
+      "outputTokens": 118,
+      "costUsd": 0.007027500000000001,
+      "durationMs": 172
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2553,
+      "outputTokens": 121,
+      "costUsd": 0.0075925,
+      "durationMs": 217
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2405,
+      "outputTokens": 122,
+      "costUsd": 0.0072325,
+      "durationMs": 131
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2271,
+      "outputTokens": 122,
+      "costUsd": 0.0068975,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2553,
+      "outputTokens": 121,
+      "costUsd": 0.0075925,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2339,
+      "outputTokens": 118,
+      "costUsd": 0.007027500000000001,
+      "durationMs": 127
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2405,
+      "outputTokens": 122,
+      "costUsd": 0.0072325,
+      "durationMs": 123
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 241,
+      "outputTokens": 426,
+      "costUsd": 0.0048625,
+      "durationMs": 155
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 403,
+      "costUsd": 0.004637499999999999,
+      "durationMs": 157
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 246,
+      "outputTokens": 456,
+      "costUsd": 0.005175,
+      "durationMs": 194
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 458,
+      "costUsd": 0.005187499999999999,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 307,
+      "outputTokens": 275,
+      "costUsd": 0.0035175000000000002,
+      "durationMs": 110
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 312,
+      "outputTokens": 252,
+      "costUsd": 0.0033,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 259,
+      "costUsd": 0.0033625,
+      "durationMs": 114
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 288,
+      "costUsd": 0.0036525000000000004,
+      "durationMs": 106
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 321,
+      "outputTokens": 400,
+      "costUsd": 0.0048025,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 326,
+      "outputTokens": 418,
+      "costUsd": 0.004995,
+      "durationMs": 118
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 403,
+      "costUsd": 0.0048375,
+      "durationMs": 190
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 494,
+      "costUsd": 0.0057475,
+      "durationMs": 205
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2272,
+      "outputTokens": 153,
+      "costUsd": 0.00721,
+      "durationMs": 179
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2112,
+      "outputTokens": 159,
+      "costUsd": 0.006869999999999999,
+      "durationMs": 128
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2109,
+      "outputTokens": 142,
+      "costUsd": 0.0066925000000000005,
+      "durationMs": 174
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2167,
+      "outputTokens": 171,
+      "costUsd": 0.0071275,
+      "durationMs": 110
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2803,
+      "outputTokens": 113,
+      "costUsd": 0.008137499999999999,
+      "durationMs": 109
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2639,
+      "outputTokens": 116,
+      "costUsd": 0.007757499999999999,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2633,
+      "outputTokens": 107,
+      "costUsd": 0.0076525,
+      "durationMs": 122
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2716,
+      "outputTokens": 112,
+      "costUsd": 0.00791,
+      "durationMs": 184
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2803,
+      "outputTokens": 113,
+      "costUsd": 0.008137499999999999,
+      "durationMs": 130
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2639,
+      "outputTokens": 116,
+      "costUsd": 0.007757499999999999,
+      "durationMs": 184
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2633,
+      "outputTokens": 107,
+      "costUsd": 0.0076525,
+      "durationMs": 110
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2716,
+      "outputTokens": 112,
+      "costUsd": 0.00791,
+      "durationMs": 171
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2803,
+      "outputTokens": 113,
+      "costUsd": 0.008137499999999999,
+      "durationMs": 121
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2639,
+      "outputTokens": 116,
+      "costUsd": 0.007757499999999999,
+      "durationMs": 111
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2633,
+      "outputTokens": 107,
+      "costUsd": 0.0076525,
+      "durationMs": 183
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 247,
+      "outputTokens": 390,
+      "costUsd": 0.0045175,
+      "durationMs": 100
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2716,
+      "outputTokens": 112,
+      "costUsd": 0.00791,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 240,
+      "outputTokens": 389,
+      "costUsd": 0.00449,
+      "durationMs": 190
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 244,
+      "outputTokens": 381,
+      "costUsd": 0.00442,
+      "durationMs": 179
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 245,
+      "outputTokens": 462,
+      "costUsd": 0.0052325,
+      "durationMs": 173
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 313,
+      "outputTokens": 227,
+      "costUsd": 0.0030524999999999997,
+      "durationMs": 181
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 306,
+      "outputTokens": 281,
+      "costUsd": 0.003575,
+      "durationMs": 116
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 310,
+      "outputTokens": 219,
+      "costUsd": 0.002965,
+      "durationMs": 118
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 311,
+      "outputTokens": 288,
+      "costUsd": 0.0036575,
+      "durationMs": 120
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 327,
+      "outputTokens": 368,
+      "costUsd": 0.0044975,
+      "durationMs": 117
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 443,
+      "costUsd": 0.00523,
+      "durationMs": 185
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 529,
+      "costUsd": 0.006102499999999999,
+      "durationMs": 171
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 324,
+      "outputTokens": 431,
+      "costUsd": 0.00512,
+      "durationMs": 200
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2089,
+      "outputTokens": 157,
+      "costUsd": 0.006792500000000001,
+      "durationMs": 134
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2461,
+      "outputTokens": 175,
+      "costUsd": 0.0079025,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2068,
+      "outputTokens": 173,
+      "costUsd": 0.0069,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2631,
+      "outputTokens": 106,
+      "costUsd": 0.0076375,
+      "durationMs": 114
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3010,
+      "outputTokens": 117,
+      "costUsd": 0.008695000000000001,
+      "durationMs": 112
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2609,
+      "outputTokens": 114,
+      "costUsd": 0.007662500000000001,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2631,
+      "outputTokens": 106,
+      "costUsd": 0.0076375,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3010,
+      "outputTokens": 117,
+      "costUsd": 0.008695000000000001,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2609,
+      "outputTokens": 114,
+      "costUsd": 0.007662500000000001,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2631,
+      "outputTokens": 106,
+      "costUsd": 0.0076375,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3010,
+      "outputTokens": 117,
+      "costUsd": 0.008695000000000001,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2609,
+      "outputTokens": 114,
+      "costUsd": 0.007662500000000001,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 246,
+      "outputTokens": 355,
+      "costUsd": 0.004165,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 246,
+      "outputTokens": 372,
+      "costUsd": 0.004335,
+      "durationMs": 172
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 489,
+      "costUsd": 0.005497499999999999,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 312,
+      "outputTokens": 217,
+      "costUsd": 0.00295,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 326,
+      "outputTokens": 436,
+      "costUsd": 0.005175,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 311,
+      "outputTokens": 267,
+      "costUsd": 0.0034474999999999996,
+      "durationMs": 130
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 299,
+      "costUsd": 0.0037625000000000002,
+      "durationMs": 122
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 525,
+      "costUsd": 0.0060574999999999995,
+      "durationMs": 87
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 326,
+      "outputTokens": 399,
+      "costUsd": 0.004804999999999999,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2188,
+      "outputTokens": 186,
+      "costUsd": 0.007329999999999999,
+      "durationMs": 160
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1849,
+      "outputTokens": 142,
+      "costUsd": 0.0060425,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2788,
+      "outputTokens": 114,
+      "costUsd": 0.008110000000000001,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2405,
+      "outputTokens": 102,
+      "costUsd": 0.0070325000000000006,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2788,
+      "outputTokens": 114,
+      "costUsd": 0.008110000000000001,
+      "durationMs": 129
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2405,
+      "outputTokens": 102,
+      "costUsd": 0.0070325000000000006,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2788,
+      "outputTokens": 114,
+      "costUsd": 0.008110000000000001,
+      "durationMs": 85
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 253,
+      "outputTokens": 349,
+      "costUsd": 0.0041225,
+      "durationMs": 71
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2405,
+      "outputTokens": 102,
+      "costUsd": 0.0070325000000000006,
+      "durationMs": 78
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 246,
+      "outputTokens": 473,
+      "costUsd": 0.005345,
+      "durationMs": 71
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 201,
+      "costUsd": 0.0028075,
+      "durationMs": 76
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 333,
+      "outputTokens": 353,
+      "costUsd": 0.0043625,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 312,
+      "outputTokens": 257,
+      "costUsd": 0.00335,
+      "durationMs": 62
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1926,
+      "outputTokens": 197,
+      "costUsd": 0.006784999999999999,
+      "durationMs": 64
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 326,
+      "outputTokens": 445,
+      "costUsd": 0.005265,
+      "durationMs": 73
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2487,
+      "outputTokens": 127,
+      "costUsd": 0.007487499999999999,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2063,
+      "outputTokens": 151,
+      "costUsd": 0.006667500000000001,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2487,
+      "outputTokens": 127,
+      "costUsd": 0.007487499999999999,
+      "durationMs": 73
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2577,
+      "outputTokens": 95,
+      "costUsd": 0.0073925,
+      "durationMs": 76
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2487,
+      "outputTokens": 127,
+      "costUsd": 0.007487499999999999,
+      "durationMs": 76
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2577,
+      "outputTokens": 95,
+      "costUsd": 0.0073925,
+      "durationMs": 73
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 243,
+      "outputTokens": 342,
+      "costUsd": 0.0040275,
+      "durationMs": 42
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2577,
+      "outputTokens": 95,
+      "costUsd": 0.0073925,
+      "durationMs": 69
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 309,
+      "outputTokens": 171,
+      "costUsd": 0.0024825000000000003,
+      "durationMs": 70
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 245,
+      "outputTokens": 330,
+      "costUsd": 0.0039125,
+      "durationMs": 40
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 323,
+      "outputTokens": 356,
+      "costUsd": 0.0043675,
+      "durationMs": 40
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 311,
+      "outputTokens": 174,
+      "costUsd": 0.0025175,
+      "durationMs": 71
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1982,
+      "outputTokens": 171,
+      "costUsd": 0.006664999999999999,
+      "durationMs": 86
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 316,
+      "costUsd": 0.0039724999999999995,
+      "durationMs": 92
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2471,
+      "outputTokens": 190,
+      "costUsd": 0.008077500000000001,
+      "durationMs": 2123
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2571,
+      "outputTokens": 107,
+      "costUsd": 0.0074975,
+      "durationMs": 46
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1975,
+      "outputTokens": 165,
+      "costUsd": 0.006587500000000001,
+      "durationMs": 83
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2571,
+      "outputTokens": 107,
+      "costUsd": 0.0074975,
+      "durationMs": 86
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2523,
+      "outputTokens": 107,
+      "costUsd": 0.0073775,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2523,
+      "outputTokens": 107,
+      "costUsd": 0.0073775,
+      "durationMs": 42
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2571,
+      "outputTokens": 107,
+      "costUsd": 0.0074975,
+      "durationMs": 90
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2523,
+      "outputTokens": 107,
+      "costUsd": 0.0073775,
+      "durationMs": 79
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 247,
+      "outputTokens": 346,
+      "costUsd": 0.0040774999999999995,
+      "durationMs": 79
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 352,
+      "costUsd": 0.0041424999999999995,
+      "durationMs": 61
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 312,
+      "outputTokens": 195,
+      "costUsd": 0.00273,
+      "durationMs": 78
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 327,
+      "outputTokens": 360,
+      "costUsd": 0.0044175,
+      "durationMs": 71
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 189,
+      "costUsd": 0.0026775,
+      "durationMs": 138
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2175,
+      "outputTokens": 186,
+      "costUsd": 0.007297499999999999,
+      "durationMs": 62
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 359,
+      "costUsd": 0.0044125,
+      "durationMs": 66
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2734,
+      "outputTokens": 99,
+      "costUsd": 0.007825,
+      "durationMs": 65
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2734,
+      "outputTokens": 99,
+      "costUsd": 0.007825,
+      "durationMs": 44
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2357,
+      "outputTokens": 149,
+      "costUsd": 0.0073825,
+      "durationMs": 2096
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2734,
+      "outputTokens": 99,
+      "costUsd": 0.007825,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2034,
+      "outputTokens": 190,
+      "costUsd": 0.006985,
+      "durationMs": 4063
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2873,
+      "outputTokens": 113,
+      "costUsd": 0.0083125,
+      "durationMs": 4044
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2873,
+      "outputTokens": 113,
+      "costUsd": 0.0083125,
+      "durationMs": 48
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2873,
+      "outputTokens": 113,
+      "costUsd": 0.0083125,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3106,
+      "outputTokens": 117,
+      "costUsd": 0.008934999999999998,
+      "durationMs": 6084
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3106,
+      "outputTokens": 117,
+      "costUsd": 0.008934999999999998,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3106,
+      "outputTokens": 117,
+      "costUsd": 0.008934999999999998,
+      "durationMs": 46
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2644,
+      "outputTokens": 116,
+      "costUsd": 0.007770000000000001,
+      "durationMs": 6048
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2644,
+      "outputTokens": 116,
+      "costUsd": 0.007770000000000001,
+      "durationMs": 56
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2644,
+      "outputTokens": 116,
+      "costUsd": 0.007770000000000001,
+      "durationMs": 48
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5503,
+      "outputTokens": 314,
+      "costUsd": 0.0168975,
+      "durationMs": 49
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5661,
+      "outputTokens": 287,
+      "costUsd": 0.0170225,
+      "durationMs": 50
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5434,
+      "outputTokens": 337,
+      "costUsd": 0.016955,
+      "durationMs": 45
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5367,
+      "outputTokens": 347,
+      "costUsd": 0.0168875,
+      "durationMs": 51
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5193,
+      "outputTokens": 323,
+      "costUsd": 0.016212499999999998,
+      "durationMs": 50
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4969,
+      "outputTokens": 351,
+      "costUsd": 0.015932500000000002,
+      "durationMs": 47
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4983,
+      "outputTokens": 312,
+      "costUsd": 0.0155775,
+      "durationMs": 44
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5051,
+      "outputTokens": 348,
+      "costUsd": 0.0161075,
+      "durationMs": 50
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5325,
+      "outputTokens": 345,
+      "costUsd": 0.0167625,
+      "durationMs": 45
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5142,
+      "outputTokens": 338,
+      "costUsd": 0.016235,
+      "durationMs": 43
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5187,
+      "outputTokens": 316,
+      "costUsd": 0.0161275,
+      "durationMs": 44
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5483,
+      "outputTokens": 336,
+      "costUsd": 0.0170675,
+      "durationMs": 53
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5777,
+      "outputTokens": 344,
+      "costUsd": 0.017882500000000003,
+      "durationMs": 45
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5404,
+      "outputTokens": 329,
+      "costUsd": 0.0168,
+      "durationMs": 46
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5383,
+      "outputTokens": 337,
+      "costUsd": 0.0168275,
+      "durationMs": 44
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5787,
+      "outputTokens": 363,
+      "costUsd": 0.0180975,
+      "durationMs": 4045
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5503,
+      "outputTokens": 343,
+      "costUsd": 0.0171875,
+      "durationMs": 50
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5164,
+      "outputTokens": 323,
+      "costUsd": 0.01614,
+      "durationMs": 45
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5673,
+      "outputTokens": 343,
+      "costUsd": 0.0176125,
+      "durationMs": 4106
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5242,
+      "outputTokens": 379,
+      "costUsd": 0.016895,
+      "durationMs": 148
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5298,
+      "outputTokens": 350,
+      "costUsd": 0.016745,
+      "durationMs": 47
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5291,
+      "outputTokens": 351,
+      "costUsd": 0.0167375,
+      "durationMs": 44
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5491,
+      "outputTokens": 365,
+      "costUsd": 0.0173775,
+      "durationMs": 72
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5349,
+      "outputTokens": 358,
+      "costUsd": 0.0169525,
+      "durationMs": 4049
+    }
+  ],
+  "totalCostUsd": 3.00823,
+  "skillIndexTokens": 1200,
+  "partialOverlapPatterns": [
+    {
+      "patternId": "refresh-lease-heartbeat",
+      "title": "Heartbeat the refresh lease, cancel on loss",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "persist-rotated-tokens",
+      "title": "Persist rotated tokens past request cancellation",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "adopt-newer-credentials",
+      "title": "Adopt newer credentials on terminal refresh error",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "explicit-trace-headers-win",
+      "title": "Explicit trace headers win over propagation",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "cr",
+      "title": "Ratio crediting",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "po",
+      "title": "Period pooling",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "te",
+      "title": "Trial guards",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "ev",
+      "title": "Event fetch",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "ab",
+      "title": "Quality penalty",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "ex",
+      "title": "Layer exit",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "pr",
+      "title": "Prior fallback",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "fl",
+      "title": "Join bounds",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "bo",
+      "title": "Boot registry",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "ac",
+      "title": "Geometry parity",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "am",
+      "title": "Admit first",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "war",
+      "title": "Warmup gate",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "in",
+      "title": "Exact inventory",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "str",
+      "title": "Purpose failover",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "co",
+      "title": "Committed streams",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "de",
+      "title": "Arm strikes",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "com",
+      "title": "Decoder identity",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    }
+  ],
+  "routingIndex": {
+    "version": 1,
+    "antiTriggers": [
+      "Leaf services where local context is the only trace source",
+      "Cold-start latency matters more than first-request correctness",
+      "Single-strategy deployments with no override surface",
+      "Internal tools where any caller may pick any strategy",
+      "Single-writer credentials with no concurrent refresh"
+    ],
+    "antiTriggerSummary": "Pattern exclusions (review per pattern): Leaf services where local context is the only trace source; when Cold-start latency matters more than first-request correctness; when Single-strategy deployments with no override surface; when Internal tools where any caller may pick any strategy; when Single-writer credentials with no concurrent refresh",
+    "patterns": [
+      {
+        "patternId": "tokenizer-ratio-calibration",
+        "title": "Learn tokenizer ratios from paired large prompts",
+        "reference": "references/patterns/01-tokenizer-ratio-calibration.md",
+        "routes": [
+          {
+            "antiTrigger": "Single-provider systems sharing one tokenizer",
+            "clause": "Single-provider systems sharing one tokenizer",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Short prompts where ratio noise exceeds the margin",
+            "clause": "Short prompts where ratio noise exceeds the margin",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "strategy-resolution-outcomes",
+        "title": "Resolve strategy by precedence, report header fate",
+        "reference": "references/patterns/02-strategy-resolution-outcomes.md",
+        "routes": [
+          {
+            "antiTrigger": "Single-strategy deployments with no override surface",
+            "clause": "Single-strategy deployments with no override surface",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Internal tools where any caller may pick any strategy",
+            "clause": "Internal tools where any caller may pick any strategy",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "refresh-lease-heartbeat",
+        "title": "Heartbeat the refresh lease, cancel on loss",
+        "reference": "references/patterns/03-refresh-lease-heartbeat.md",
+        "routes": [
+          {
+            "antiTrigger": "Single-process refresh where a mutex suffices",
+            "clause": "Single-process refresh where a mutex suffices",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Operations finishing far inside one short TTL",
+            "clause": "Operations finishing far inside one short TTL",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "persist-rotated-tokens",
+        "title": "Persist rotated tokens past request cancellation",
+        "reference": "references/patterns/04-persist-rotated-tokens.md",
+        "routes": [
+          {
+            "antiTrigger": "Idempotent writes where losing the result costs nothing",
+            "clause": "Idempotent writes where losing the result costs nothing",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Saves the user explicitly cancelled and expects stopped",
+            "clause": "Saves the user explicitly cancelled and expects stopped",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "adopt-newer-credentials",
+        "title": "Adopt newer credentials on terminal refresh error",
+        "reference": "references/patterns/05-adopt-newer-credentials.md",
+        "routes": [
+          {
+            "antiTrigger": "Single-writer credentials with no concurrent refresh",
+            "clause": "Single-writer credentials with no concurrent refresh",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Errors proving the account is revoked for everyone",
+            "clause": "Errors proving the account is revoked for everyone",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "explicit-trace-headers-win",
+        "title": "Explicit trace headers win over propagation",
+        "reference": "references/patterns/06-explicit-trace-headers-win.md",
+        "routes": [
+          {
+            "antiTrigger": "Leaf services where local context is the only trace source",
+            "clause": "Leaf services where local context is the only trace source",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Headers that must always reflect the current span",
+            "clause": "Headers that must always reflect the current span",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "cr",
+        "title": "Ratio crediting",
+        "reference": "references/patterns/07-cr.md",
+        "routes": [
+          {
+            "antiTrigger": "Symmetric errors",
+            "clause": "Symmetric errors",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Ratios charged to the claimant's own budget",
+            "clause": "Ratios charged to the claimant's own budget",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "po",
+        "title": "Period pooling",
+        "reference": "references/patterns/08-po.md",
+        "routes": [
+          {
+            "antiTrigger": "Single measurements",
+            "clause": "Single measurements",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Systems whose identity never changes",
+            "clause": "Systems whose identity never changes",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "te",
+        "title": "Trial guards",
+        "reference": "references/patterns/09-te.md",
+        "routes": [
+          {
+            "antiTrigger": "Direct provider calls",
+            "clause": "Direct provider calls",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Trials where every request is the workload",
+            "clause": "Trials where every request is the workload",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "ev",
+        "title": "Event fetch",
+        "reference": "references/patterns/10-ev.md",
+        "routes": [
+          {
+            "antiTrigger": "Native filtering",
+            "clause": "Native filtering",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Single-tenant telemetry, no attribution ambiguity",
+            "clause": "Single-tenant telemetry, no attribution ambiguity",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "ab",
+        "title": "Quality penalty",
+        "reference": "references/patterns/11-ab.md",
+        "routes": [
+          {
+            "antiTrigger": "Partial scoring",
+            "clause": "Partial scoring",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Comparisons where failure genuinely costs zero",
+            "clause": "Comparisons where failure genuinely costs zero",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "ex",
+        "title": "Layer exit",
+        "reference": "references/patterns/12-ex.md",
+        "routes": [
+          {
+            "antiTrigger": "Static diagrams",
+            "clause": "Static diagrams",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Libraries exposing stable element handles",
+            "clause": "Libraries exposing stable element handles",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "pr",
+        "title": "Prior fallback",
+        "reference": "references/patterns/13-pr.md",
+        "routes": [
+          {
+            "antiTrigger": "Unsafe staleness",
+            "clause": "Unsafe staleness",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Late results cannot be reused by any later call",
+            "clause": "Late results cannot be reused by any later call",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "fl",
+        "title": "Join bounds",
+        "reference": "references/patterns/14-fl.md",
+        "routes": [
+          {
+            "antiTrigger": "Unbounded waiting",
+            "clause": "Unbounded waiting",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Duplicate calls are costlier than inheriting delay",
+            "clause": "Duplicate calls are costlier than inheriting delay",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "bo",
+        "title": "Boot registry",
+        "reference": "references/patterns/15-bo.md",
+        "routes": [
+          {
+            "antiTrigger": "Optional packages",
+            "clause": "Optional packages",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Lazy loading is required for startup time",
+            "clause": "Lazy loading is required for startup time",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "ac",
+        "title": "Geometry parity",
+        "reference": "references/patterns/16-ac.md",
+        "routes": [
+          {
+            "antiTrigger": "No layout contract",
+            "clause": "No layout contract",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "A stronger parity gate already covers load",
+            "clause": "A stronger parity gate already covers load",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "am",
+        "title": "Admit first",
+        "reference": "references/patterns/17-am.md",
+        "routes": [
+          {
+            "antiTrigger": "Negligible costs",
+            "clause": "Negligible costs",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Admission limits would reject bursts the engine can absorb",
+            "clause": "Admission limits would reject bursts the engine can absorb",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "war",
+        "title": "Warmup gate",
+        "reference": "references/patterns/18-war.md",
+        "routes": [
+          {
+            "antiTrigger": "Unstable outputs",
+            "clause": "Unstable outputs",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Cold-start latency matters more than first-request correctness",
+            "clause": "Cold-start latency matters more than first-request correctness",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "in",
+        "title": "Exact inventory",
+        "reference": "references/patterns/19-in.md",
+        "routes": [
+          {
+            "antiTrigger": "Directory caches",
+            "clause": "Directory caches",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Artifacts are fetched from a trusted content-addressed store at load",
+            "clause": "Artifacts are fetched from a trusted content-addressed store at load",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "en",
+        "title": "Engine lifecycle",
+        "reference": "references/patterns/20-en.md",
+        "routes": [
+          {
+            "antiTrigger": "Pure-library engine",
+            "clause": "Pure-library engine",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Construction placement has no measured performance effect",
+            "clause": "Construction placement has no measured performance effect",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "str",
+        "title": "Purpose failover",
+        "reference": "references/patterns/21-str.md",
+        "routes": [
+          {
+            "antiTrigger": "Different grammars",
+            "clause": "Different grammars",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Purpose is implicit and cannot be forgotten by callers",
+            "clause": "Purpose is implicit and cannot be forgotten by callers",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "co",
+        "title": "Committed streams",
+        "reference": "references/patterns/22-co.md",
+        "routes": [
+          {
+            "antiTrigger": "Buffered output",
+            "clause": "Buffered output",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "API fallback is free and quota proof is irrelevant",
+            "clause": "API fallback is free and quota proof is irrelevant",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "de",
+        "title": "Arm strikes",
+        "reference": "references/patterns/23-de.md",
+        "routes": [
+          {
+            "antiTrigger": "Client failures",
+            "clause": "Client failures",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "There is no session state to demote against",
+            "clause": "There is no session state to demote against",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "com",
+        "title": "Decoder identity",
+        "reference": "references/patterns/24-com.md",
+        "routes": [
+          {
+            "antiTrigger": "Bytewise contracts",
+            "clause": "Bytewise contracts",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Forward compatibility requires ignoring unknown fields",
+            "clause": "Forward compatibility requires ignoring unknown fields",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "name": "./misc",
+      "files": 8,
+      "candidates": 6,
+      "grounded": 6,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "bench/weave_bench",
+      "files": 18,
+      "candidates": 6,
+      "grounded": 6,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "frontend/src",
+      "files": 46,
+      "candidates": 5,
+      "grounded": 4,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "sidecars/hmm",
+      "files": 29,
+      "candidates": 4,
+      "grounded": 4,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "sidecars/task-domain",
+      "files": 3,
+      "candidates": 5,
+      "grounded": 5,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    }
+  ],
+  "invariantsDetected": {
+    "count": 4,
+    "kinds": [
+      "state_machine",
+      "validated_newtype"
+    ]
+  },
+  "graveyardScannedDepth": 150,
+  "corridors": [
+    {
+      "entrypoint": "install/pi-router/src/classifier-thread.ts:25 registerClassifierThread",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "install/pi-router/src/classifier-thread.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/classifier-thread.ts:25 registerClassifierThread",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "install/pi-router/src/classifier-thread.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/escalation.ts:78 registerEscalationCompaction",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "install/pi-router/src/escalation.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/classifier-thread.ts:25 registerClassifierThread",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "install/pi-router/src/classifier-thread.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/classifier-thread.ts:25 registerClassifierThread",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "install/pi-router/src/classifier-thread.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/escalation.ts:78 registerEscalationCompaction",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "install/pi-router/src/escalation.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/escalation.ts:78 registerEscalationCompaction",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "install/pi-router/src/escalation.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/escalation.ts:78 registerEscalationCompaction",
+      "via": "integration_test",
+      "hops": 3,
+      "filesTouched": [
+        "install/pi-router/src/escalation.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/escalation.ts:78 registerEscalationCompaction",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "install/pi-router/src/escalation.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/escalation.ts:78 registerEscalationCompaction",
+      "via": "integration_test",
+      "hops": 3,
+      "filesTouched": [
+        "install/pi-router/src/escalation.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/classifier-thread.ts:25 registerClassifierThread",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "install/pi-router/src/classifier-thread.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    },
+    {
+      "entrypoint": "install/pi-router/src/classifier-thread.ts:25 registerClassifierThread",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "install/pi-router/src/classifier-thread.ts",
+        "install/pi-router/src/config.ts"
+      ]
+    }
+  ],
+  "keptNoveltyAudits": [
+    {
+      "patternId": "tokenizer-ratio-calibration",
+      "audit": {
+        "noveltyScore": 4,
+        "transferabilityScore": 3,
+        "antiTriggerQuality": "strict",
+        "verdict": "keep",
+        "reasoning": "Baselines calibrate ratios from provider-reported actuals for the same prompt; the candidate infers ratios from two distinct 30k+ prompts within 2 minutes across families, stores them reciprocally, projects via the newest prompt/estimate, and falls back to hard floors. That paired-observation mechanism is a meaningful delta, transferable to multi-tokenizer gateways with large prompts.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            4,
+            4,
+            4
+          ],
+          "aggregation": "median"
+        },
+        "structuralPrefilter": {
+          "similarity": 0.457,
+          "verdict": "pass"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A session pinned to family A switches to family B. Earlier, a 400-token prompt produced actual/estimated ratio 0.8 on A and a same-sized B response the next hour; the baseline EMA (learning from every response, no size or recency gate) converges near 0.85. A later 120k-token prompt is projected as ~102k against B's 128k window and sent; B's tokenizer actually counts 141k (true ratio 1.18 at scale, where special-token and whitespace effects dominate), so the provider rejects with a context-overflow 400 after the router already committed the switch. The repo mechanism learns no ratio from sub-30k prompts or pairs more than 2 minutes apart, so it falls back to the conservative 1.5 floor, projects 180k, and keeps the session on A instead of sending an overflowing request.",
+          "violatedInvariant": "A prompt projected to fit the target family's window must actually fit; under-projection sends a request the target tokenizer counts as overflowing.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "strategy-resolution-outcomes",
+      "audit": {
+        "noveltyScore": 4,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "strict",
+        "verdict": "keep",
+        "reasoning": "Precedence with provenance is standard, but plan-profile-wins with PlanUnavailable, headers applied last with typed fates (RetiredBeta/Unauthorized/Unselectable/Applied), live-probe-gated beta selectability, and thread-classifying exclusion invert the baselines' header-first erroring design. The typed-outcome resolution transfers to multi-tenant routing generally.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            4,
+            4,
+            4
+          ],
+          "aggregation": "median"
+        },
+        "structuralPrefilter": {
+          "similarity": 0.615,
+          "verdict": "pass"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A managed tenant sends the strategy header naming a beta thread-classifying strategy, without header authorization. The baseline rule (header if present, else config) applies it: the tenant's sessions are routed by an unvetted beta classifier and thread classification runs on traffic that was never opted in, silently changing which provider serves pinned sessions. The repo mechanism evaluates the header last against a resolved base: managed+beta yields HeaderOutcome RetiredBeta, unauthorized yields Unauthorized, and thread-classifying strategies are never Selectable, so the base strategy stands and the rejection is typed and observable.",
+          "violatedInvariant": "A managed tenant's requests must never execute under a beta or thread-classifying strategy, and a header override must never apply without authorization.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "refresh-lease-heartbeat",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Heartbeat-at-TTL/3 with cancel-on-loss is standard and baseline-covered, but the compile-time timeout<TTL assertion, WithoutCancel extension distinguishing transient errors from definitive loss with a typed cause, and joining the heartbeat before return are project invariants an agent would likely miss. Transferable to distributed rotating-credential refresh.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "Two workers share one subscription account. Worker A starts a token refresh whose provider HTTP call takes 45s (slow token endpoint). With a fixed 30s lease TTL and no heartbeat, A's lease expires at t=30s while its call is still in flight; worker B acquires the lease and refreshes with the same refresh token. The provider rotates the token on whichever call lands first and treats the second presentation of the old token as reuse, revoking the token family; both workers then persist competing results and the account is locked out until manual re-auth. The repo mechanism heartbeats at TTL/3 (10s) so A retains exclusivity through the slow call, and if an extension definitively reports not-extended it cancels the refresh with cause errRefreshLeaseLost and discards the result instead of persisting a competing token.",
+          "violatedInvariant": "Subscription OAuth tokens rotate and must persist: at most one refresh per account may be in flight, and a refresh that lost exclusivity must never persist its result.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "persist-rotated-tokens",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "WithoutCancel persistence with retries is baseline-covered, but the candidate's budget formula (retryLimit*releaseTimeout+1s, 2s attempt caps), lease-ID plus token-version carrying, and permanent classification of conflicts/not-found encode store semantics the baselines only approximate with generic version guards and outboxes. Standard primitives plus project invariants: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 4,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A refresh call to the provider succeeds and the provider rotates the credential: the old refresh token is invalidated the moment the new pair is issued. Before the save lands, the triggering request's context is cancelled (client disconnect during a long turn). The baseline saves under the request context, so the persist aborts with context.Canceled; the only copy of the new refresh token is discarded and the stored old token is already dead at the provider, so the subscription account is permanently locked out until a human re-authenticates. The repo mechanism saves under WithoutCancel with a bounded budget (retryLimit*2s+1s, 2s per attempt), so the rotated pair persists despite the cancellation; and it classifies version conflicts as permanent, so when a rival refresh won it stops instead of retrying a doomed write.",
+          "violatedInvariant": "Subscription OAuth tokens rotate and must persist: once the provider issues a rotated pair, the new refresh token must reach durable storage even if the triggering request is cancelled.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "adopt-newer-credentials",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Reload-and-adopt is baseline-covered, but the candidate compares lease ID, token version, and refresh-token bytes against the starting state, adopts only a usable latest credential, and has a takeover worker refuse to disable. That three-way identity check plus takeover rule is a project invariant beyond single-signal version comparison: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "Workers A and B race to refresh the same subscription account. B wins: it rotates the token and persists version 2. A's in-flight refresh, started from version 1, now fails terminally with invalid_grant because the provider already rotated past A's token. The baseline treats any terminal error as account death and marks the account reconnect-required, disabling B's fresh, valid credential; every pinned session on that account starts failing even though a usable credential sits in the store. The repo mechanism reloads the latest credentials on the terminal path, sees lease ID, token version, and refresh-token bytes all differ from A's starting state, verifies the latest is available and usable, and adopts it instead of disabling; a takeover worker likewise refuses to disable.",
+          "violatedInvariant": "Terminal refresh handling must never disable an account whose stored credential is newer than the failing attempt's starting state and still usable.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "explicit-trace-headers-win",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Explicit-wins precedence is standard, but injecting into a throwaway MapCarrier and copying only unset keys works for any propagator's Fields without per-header checks, and copying the http.Client before swapping transport avoids mutating shared clients. Standard primitives plus implementation invariants the baselines miss: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "structuralPrefilter": {
+          "similarity": 0.561,
+          "verdict": "pass"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "The gateway stamps an explicit traceparent from the caller's request (trace id T) onto the outbound provider request so provider-side logs and billing records correlate with the caller's trace. The baseline injects the router's own span context with the default propagator, which sets traceparent unconditionally, overwriting T with the router-local trace id; the provider's records now join to a trace the caller never sees, and end-to-end trace assembly splits into two unrelated traces. Separately, the baseline wraps the shared http.Client by mutating its Transport in place, so a second wrap (or a concurrent reader) observes a half-swapped client and requests can double-wrap or race. The repo mechanism injects into a throwaway MapCarrier and copies only keys the real carrier left empty, so the explicit header wins; and WrapHTTPClient copies the client struct before swapping the transport, leaving the shared client untouched.",
+          "violatedInvariant": "Explicit caller-stamped trace headers must survive propagation unchanged, and wrapping a shared HTTP client must not mutate it.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "cr",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "strict",
+        "verdict": "keep",
+        "reasoning": "Lower-bound crediting with a sample minimum is baseline-covered, but the native/non-native asymmetry (point estimate vs lower bound), holding credit at exactly 1 unless the lower bound exceeds 1 on CREDIT_MIN_TASKS tasks, and the capped min(estimate,1) variant encode claimant-incentive invariants the baselines lack. Novelty 3, broadly transferable to published savings claims.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A non-native benchmark cell runs only 4 tasks and measures a point ratio of 1.40 with a 90% lower bound of 0.90 — the interval includes ratios that reduce savings. The baseline applies the point estimate symmetrically and credits 1.40, publishing a savings claim inflated by up to 40% on four noisy tasks; because benchmark runs spend real money and the claim is published, the inflation is a false public savings figure, not a rounding choice. The repo mechanism credits a savings-raising ratio only at its lower bound and only when that bound exceeds 1 on at least CREDIT_MIN_TASKS=9 tasks; here tasks=4 and lower=0.90, so the ratio is held at exactly 1 and no unearned savings are credited.",
+          "violatedInvariant": "A credited savings ratio above 1 must be supported by a lower confidence bound above 1 measured on at least the minimum task count; unsupported upside must credit exactly 1.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "po",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Identity-segmented pooling is baseline-covered, but replaying history oldest-first into typed periods — HARNESS_CHANGE on identity change (quality adds policy), DRIFT on interval non-overlap, non-measuring runs skipped — encodes period-construction invariants the baselines' tolerance/CUSUM splits lack. Standard primitives plus project invariants: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "Ten weekly benchmark runs measure ratio ~1.20 (interval 1.12-1.28). The harness version then bumps, changing prompt handling; the next three runs measure ~0.90 (interval 0.84-0.96), disjoint from the old regime. The baseline that averages all history pools thirteen runs and reports ~1.13, still crediting savings the current harness no longer delivers — a published figure describing a system that no longer exists. The latest-only baseline avoids that but keeps intervals so wide the ratio is held at 1 indefinitely, discarding real precision. The repo mechanism replays oldest-first: the identity change (harness version) opens a HARNESS_CHANGE period, and even without an identity change the non-overlapping intervals would open a DRIFT period; pooling resumes within the new regime, so the estimate describes only current-regime measurements with pooled precision.",
+          "violatedInvariant": "A pooled benchmark estimate must describe only the current measurement regime; runs from a different harness/model/policy identity or a drifted regime must never be pooled into it.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "te",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Excluding utility traffic and thresholding contamination are baseline-covered, but the candidate excludes utility turn types from both guard and token accounting, flags trials over 50% failed requests, and collapses the Anthropic side-request wrong-model exemption past a 10% share so all rows get checked. The collapsing exemption is a project invariant: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A trial pins model M through the shared gateway, but the pin silently fails for part of the run: 30% of the session's rows are Anthropic side requests served by a different model, and a retry storm leaves 60% of measured rows as failed attempts beside their successes. The baseline trusts every row carrying the trial's session id, so the side traffic's tokens are attributed to M and the failed attempts' tokens inflate M's measured cost; the published ratio describes a mixture of two models plus retry noise, not M. The repo mechanism excludes utility turn types, flags the trial when failed rows exceed 50% of measured rows, and lets Anthropic side requests escape the wrong-model check only up to a 10% share — at 30% the exemption collapses, all rows are checked, and the trial is flagged WRONG_MODEL instead of producing a ratio.",
+          "violatedInvariant": "A trial's measured tokens must describe only the pinned model's successful work; contamination past the failure-share or side-request thresholds must flag the trial rather than yield a ratio.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "ev",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Pad-filter-dedupe-holdback is textbook and baseline-covered, but attributing over-fetched rows to concurrent arms by session_id (avoiding wall-clock double-counting), sleeping out a fixed end+90s holdback, and failing loudly at a 500-page cap instead of truncating are invariants the baselines omit. Novelty 3, transferable to event-time telemetry exports.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A trial runs 11:00-12:00 against the shared gateway while a second arm runs concurrently. The analytics export filters on ingest time, and some rows requested at 11:58 are not ingested until 12:20. The baseline queries the exact window once at 12:05: the late rows vanish from the trial's token totals, understating its cost by the tail of the run; and rows from the concurrent arm that overlap the wall-clock window are counted toward this trial because attribution is by time overlap. The repo mechanism sleeps out the 90s export holdback, over-fetches ±30 minutes to cover ingest lag, keeps only rows whose requested_at falls in the true 11:00-12:00 window, dedupes by row id, and attributes by session_id — so the 11:58 rows are captured, the other arm's rows are excluded, and paging beyond 500 pages fails loudly instead of silently truncating.",
+          "violatedInvariant": "Every row requested inside the trial window must be counted exactly once for that trial, and no row from a concurrent arm may be attributed to it.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "ab",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "strict",
+        "verdict": "keep",
+        "reasoning": "Cost-per-solved-task is baseline-covered, but defining kept_rate as per-solved over per-attempt savings (NaN when undefined), counting ungraded attempts in cost only, and penalizing via a one-sided 95% delta-method upper bound on the pass-rate ratio floored at 1 — None when the router solved nothing — goes beyond the baselines' point-ratio discount. Novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "On a 50-task pass/fail benchmark the router arm costs 30% less per attempt than baseline but solves 60% of tasks versus baseline's 80%. The baseline compares cost per attempt and publishes 30% savings. Per solved task the router costs 0.70C/0.60 = 1.167C against baseline's C/0.80 = 1.25C, so realized savings are only 6.7% — the headline overstates savings more than fourfold, and a buyer switching on it pays for 20 points of lost pass rate. The repo mechanism prices savings per solved task (kept_rate = realized per-solved savings over naive per-attempt savings, NaN when undefined), counts ungraded attempts in cost but as neither pass nor failure, and divides by a one-sided 95% upper-bound pass-rate penalty floored at 1, so the quality gap directly reduces the credited savings instead of hiding inside cheaper failures.",
+          "violatedInvariant": "Published savings must be savings per solved task, penalized for any pass-rate gap; cheaper failures must never inflate a savings claim.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "ex",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Layer-targeted animation with observer and seek is baseline-covered, but the candidate's linear erase front synchronized to evenly spaced domino exits, duration extended by the stagger span, and dashed-layer exclusion encode cross-component timing invariants. Standard primitives combined with project timing constraints: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A chart series begins its 600ms exit erase. At t=300ms a data refresh makes Recharts remount the path element, and a previously hidden series mounts for the first time. The baseline animates strokeDashoffset on the path itself: the remounted path is a fresh element with no animation, so the half-erased line pops back fully drawn, and the newly mounted line appears fully drawn while its siblings are half-erased — both then vanish abruptly at unmount. The repo mechanism animates the stable .recharts-line ancestor layer whose dash properties inherit to whatever path is currently mounted, a MutationObserver catches layers mounting mid-exit, and each joiner's animation.currentTime is set to the elapsed exit time, so remounts and late mounts erase in step with the rest; fill forwards holds lines hidden until unmount.",
+          "violatedInvariant": "During an exit animation, every mounted line's erase progress must equal the elapsed exit progress; no line may pop in fully drawn or restart its erase.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "pr",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Deadline fallback with keep-warming is baseline-covered, but the candidate's weighted-by-embedding-values LRU store, start-time dating with non-newer rejection, prior_age_seconds on degraded results, and finally-decremented overrun gauge encode freshness invariants an agent would likely miss. Standard primitives plus project invariants: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 4,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "An HMM inference for session S takes 2.5s against a 1.5s deadline while S has a prior readout observed 20s ago (inside the 300s max age). The baseline that waits for inference returns at 2.5s, past the router's budget, so the turn fails outright; the baseline that fabricates a default returns invented state and the router routes on a readout no observation supports; the baseline that cancels on timeout throws away 1.5s of native computation, so the next turn starts cold and overruns again. The repo mechanism shields the inference task, returns S's unexpired prior at the deadline labeled degraded with its age, lets the overrun finish and stores its result under the original start time, and put() rejects any write whose observed_at is older than the stored entry — so a slow overrun completing after a fresher readout landed cannot regress the prior.",
+          "violatedInvariant": "A deadline-bound inference call must return by its deadline with a fresh readout or a labeled, unexpired same-session prior, and the stored prior must never regress to an older observation.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "fl",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Age-bounded singleflight is baseline-covered, but same-loop joinability and explicit exception retrieval are asyncio runtime invariants the Go baselines never needed, and owner-only settlement prevents superseded calls evicting replacements. Novelty 3, transferable to coalescing layers over slow providers.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "The owner fetch for document D hangs at the provider for 10s. Over the next five seconds, 50 requests needing D arrive, each with a 1.5s caller deadline. The baseline singleflight joins every one of them to the stalled future indefinitely, so all 50 inherit the owner's hang and miss their deadlines even though a fresh fetch for D would complete in 200ms. The repo mechanism makes a pending future joinable only on the same event loop and while younger than max_inflight_age_seconds; past the bound an arriving request becomes a new owner and fetches fresh, meeting its deadline. When the stalled original finally settles, settlement releases the in-flight entry only if its future is still the current owner, so the superseded owner cannot delete the new owner's entry and strand its waiters.",
+          "violatedInvariant": "A request must never be forced to wait on a coalesced fetch older than its deadline budget when a fresh fetch could meet the deadline, and a superseded owner must not release the current owner's entry.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "bo",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Boot verification with atomic publish is standard, but the candidate ties the registry cap to the readiness window, reuses digest-keyed materializations via a completion marker under lock, and keeps the default always addressable by digest with duplicate shas skipped. Those readiness invariants go beyond generic verify-at-boot: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 4,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "The registry names three digest-selected packages; the third's cached archive is corrupt (sha mismatch) and the second's manifest fails verification. The lazy baseline boots, passes readiness, and serves traffic for the default package; the first request naming the third package fails mid-flight with a digest error, and a request naming the second extracts into the shared cache root while another process reads it, observing a half-extracted tree. The repo mechanism resolves every registry entry at boot: archive sha is checked before materialization, extraction happens under a lock into a per-process temp directory, the manifest is verified there, a .complete marker is written, and the temp tree atomically replaces the root; any entry's failure fails the whole registry, so readiness never reports a partially servable set and no reader ever sees a partial package.",
+          "violatedInvariant": "Readiness must imply every digest-named package is servable, and no request may observe a partially materialized package.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "ac",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Geometry recomputation is baseline-covered, but pinning the legacy contract field-by-field to frozen hashes, requiring reference probes only for openai_compatible packages, and recomputing layout through belief-dynamics plus element-lookback geometry are training-parity invariants generic checks miss. Novelty 3, transferable to ML package serving.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A training-side serializer update changes document field ordering and truncation, producing a package whose manifest still declares the same embedding_dim and feature_dim — every dimension check passes and the weights load cleanly. The baseline trusts the manifest dimensions and serves: feature blocks now land in shifted positions, so predictions are plausible-looking but systematically wrong, and nothing errors for weeks. The repo mechanism rebuilds the serving profile from declared geometry, compares representation, embedding model/dim, and serializer sha256 against the runtime contract, recomputes the feature-layout hash and dimension from states/lookback/embedding_dim and refuses to serve on mismatch; PackageClassifier additionally checks the HMM bundle sha against the classifier metadata and the loaded representation against the declared one, so the drifted package fails closed at load instead of serving wrong predictions.",
+          "violatedInvariant": "A package may serve only when its serializer identity and recomputed feature layout match the geometry it was trained with; dimension agreement alone is not parity.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "am",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Admission-before-tokenize with disconnect cancellation is baseline-covered, but the length-checked budget parsing, reserve-derived 2.9s default, batching-sized 256 cap, and threadpool tokenization inside the cancellable task are operational invariants an agent would likely miss. Novelty 3, transferable to expensive inference behind HTTP.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A burst of 1,000 classify requests arrives against a 256 in-flight cap; half the callers disconnect within 200ms. The baseline tokenizes every request first (burning CPU on 744 requests that will be rejected or abandoned), then enqueues the rest; disconnected callers' classifications keep their engine slots until generation completes, so live requests queue behind dead work and miss their 2.9s budgets, cascading into router-side timeouts. The repo mechanism checks in_flight before tokenization, so busy rejections cost no CPU; admitted work runs as one tokenize+classify task under wait_for(deadline-now) with a disconnect watcher that cancels it — aborting the engine request — the moment http.disconnect arrives, and in_flight decrements in finally, so slots held by departed callers free immediately for live traffic.",
+          "violatedInvariant": "Rejected or abandoned requests must consume no tokenization CPU or engine slots, and a live request's slot must be released the moment its caller disconnects or its deadline passes.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "war",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Verified warmup is standard, but gating serving on the second pass only — first pass absorbing lazy init unchecked — with solo plus gathered batched runs and a long-input case, all fullmatching the output contract, is a precise readiness invariant beyond generic warmup. Novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 4,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "After an engine upgrade, the batched generation path emits outputs with a leading space that solo calls do not, so they no longer fullmatch the five-bit output contract. The baseline starts serving as soon as the model loads: solo smoke checks pass, readiness goes green, and the first real batched requests return contract-invalid outputs that the router must reject as 503s — while also paying multi-second kernel-warmup latency on live traffic. The repo mechanism runs fixed texts alone then together via gather, twice, and gates serving on the second pass: every output must fullmatch the contract regex or startup raises before uvicorn binds. The batched-path defect therefore fails the deploy at boot, and the first real request sees steady-state latency with contract-valid output.",
+          "violatedInvariant": "Serving may begin only after solo and batched paths produce contract-valid output in steady state; a path-specific output defect must fail startup, not live requests.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "in",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Exact-inventory verification is baseline-covered, but treating prompt hash and evidence identities as pinned correctness inputs, requiring the exact manifest field set, and failing on extra directory entries encode release-contract invariants generic checksum verification lacks. Novelty 3, transferable to operator-staged checkpoints.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 4,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "An operator stages release B into a directory that still holds release A's tokenizer_config.json, and one weight file is a symlink to a shared cache copy. The baseline checks that required files exist and the manifest hash matches — both pass — so the engine loads A's tokenizer config alongside B's weights; tokenization now differs from what B was trained and evaluated with, and classifications drift silently with no error anywhere. The repo mechanism requires the directory listing to equal the manifest file set exactly (the extra file fails startup), each entry to be a plain basename, a regular non-symlink file whose sha256 matches its bytes, the manifest field set to be exact, and prompt_sha256 to match the serving system prompt — so the staged directory either is byte-identical to the pinned release or the process refuses to serve.",
+          "violatedInvariant": "The served model directory must be byte-identical to the pinned release inventory; extra, missing, symlinked, or substituted artifacts must fail startup.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "en",
+      "audit": {
+        "noveltyScore": 4,
+        "transferabilityScore": 3,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "The measured fact that in-function/loop engine construction halves concurrent throughput on the pinned stack, plus deferring SIGTERM during construction and switching to an exit-raising handler because the server framework re-raises it past cleanup, is empirical lifecycle knowledge baselines cannot derive. Meaningful delta; transferability is narrower (child-process GPU engines), hence 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            4,
+            4,
+            4
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "During a rolling deploy the orchestrator sends SIGTERM 90 seconds into the engine's roughly three-minute construction, after the engine core child process has already allocated GPU memory. With default SIGTERM handling the baseline process dies immediately; the engine core is orphaned still holding the GPU, so the replacement instance fails startup with CUDA out-of-memory and the deploy wedges until someone kills the orphan by hand. The baseline's in-function construction also serves concurrent requests about 2x slower on this stack, halving throughput under load. The repo mechanism validates the bearer secret before slow startup, defers SIGTERM into a list during module-scope construction, then switches to an exit-raising handler (because uvicorn re-raises SIGTERM after graceful shutdown, which would otherwise kill the process before cleanup), replays any deferred signal as SystemExit, and always calls engine.shutdown() in finally — so the process that holds the GPU is always owned by a shutdown path.",
+          "violatedInvariant": "The engine core child process holding the GPU must always be shut down by its owner, including when SIGTERM arrives during construction.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "str",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Purpose-gating and schema-rejection stops are baseline-covered, but recognizing schema rejections as a typed class at the handler so rescue policy lives in sibling gates, plus zero-call unauthorized dispatch with winner -1 and empty body, encode dispatch-boundary invariants generic retry loops lack. Novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "structuralPrefilter": {
+          "similarity": 0.367,
+          "verdict": "pass"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "Two concrete failures. First, an internal caller builds FailoverInputs without a Purpose: the baseline walks the binding list anyway and spends provider quota on a dispatch nobody authorized. Second, the primary binding returns a buffered 400 schema rejection ('Conflict in schema definitions'): the baseline retries the next same-family binding, which compiles the identical grammar and 400s identically, then a third — burning quota and latency on errors no same-family binding can fix, and surfacing the real error late. The repo mechanism rejects purpose-less dispatch before any attempt (ErrDispatchWithoutPurpose, winner -1, zero provider calls, empty body) and recognizes the 400 as IsUpstreamSchemaRejection with zero fallback calls, leaving cross-family rescue to the sibling gates that own that policy.",
+          "violatedInvariant": "Failover may spend provider quota only on authorized purposes and only on errors another binding can plausibly fix; schema rejections must not fail over across bindings sharing the grammar.",
+          "corroboratingTest": "TestDispatchWithFallback_RejectsMissingPurposeBeforeAnyAttempt",
+          "corroboration": "unverified"
+        }
+      }
+    },
+    {
+      "patternId": "co",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "strict",
+        "verdict": "keep",
+        "reasoning": "Committed-stream finality plus quota-proof gating is baseline-covered in outline, but terminating at the provider timeout, wrapping the original timeout inside pool exhaustion, and never crediting failed attempts as serving winners are precise accounting and latency invariants. Novelty 3, strict anti-triggers.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A subscription seat streams a flushed delta ('committed answer') and then fails with usage_limit_reached. The baseline retries on the next seat or the paid API key with a fresh answer: the client, which already rendered the committed delta, now receives a second, different answer appended to the first, and quota is spent twice for one visible response. In the companion case, a seat hangs past the provider timeout; the baseline falls through to the metered API without quota proof, spending real money because a seat was slow, and waits out a ten-second router deadline instead of terminating at the provider timeout. The repo mechanism returns an error after commit with the committed bytes intact and no [DONE], calls no other seat or key, wraps the original net timeout inside ErrSubscriptionPoolExhausted, terminates at the provider timeout, and leaves winner.Served false so the failed attempt is never credited as served.",
+          "violatedInvariant": "Committed streaming responses must never be replayed",
+          "corroboratingTest": "TestVerificationCommittedSubscriptionStreamNeverReplayed",
+          "corroboration": "unverified"
+        }
+      }
+    },
+    {
+      "patternId": "de",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Failure classification is baseline-covered, but the strategy-guarded demotion write that clears the model and stamps a reason on both pin and history rows, plus striking fresh authoritative picks that die post-commit, encode resurrection-proofing generic breakers lack. Novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A user closes their client mid-stream on a healthy pinned arm; the stream copy ends with context.Canceled after output was committed. The baseline demotes on any stream error, evicting the session pin: the next turn re-pins to a different model, prompt-cache continuity is destroyed, and the session pays full re-prefill — punishment for the client's behavior, repeated across every cancellation and every provider-wide 529 overload until healthy arms churn fleet-wide. The repo mechanism strikes only committed upstream-owned ends (502, buffered 500, transport cut, idle watchdog, output stall); client cancellations, deadlines, 529, 4xx, uncommitted failures, and flag-off leave demotions and upserts empty, and a genuine strike expires both the default and HMM-history pin rows through the guarded ExpireAndDemoteModel write so the arm cannot resurrect on the next merged turn.",
+          "violatedInvariant": "Sessions stay pinned for prompt-cache continuity: an arm's pin may fall only for committed upstream-owned failures, never for client cancellations, overload, or 4xx.",
+          "corroboratingTest": "TestMaybeDemoteArmAfterCommittedStreamFailure_Classification",
+          "corroboration": "unverified"
+        }
+      }
+    },
+    {
+      "patternId": "com",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Strict decoding is baseline-covered, but semantic equality after decode inside a digest-keyed registry — accepting key-order and whitespace drift from non-Go producers while rejecting trailing values, future schemas, and nil profile collections — is a precise cross-language identity invariant generic strict decoding misses. Novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "structuralPrefilter": {
+          "similarity": 0.457,
+          "verdict": "pass"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "Registry objects in the wild were written by a non-Go producer that emits semantically identical JSON with sorted object keys and a trailing newline. The byte-exact baseline rejects these payloads, so valid serving manifests become unloadable and selection sets fail to resolve. The opposite baseline — decode leniently, ignore unknown fields — accepts a payload carrying schema_version future_v2 plus an unknown field, and the router proceeds to serve selection semantics it does not implement. The repo mechanism decodes canonical, sorted-key-drifted, and whitespace-prefixed encodings to the identical manifest (equality is semantic after decode), while rejecting unknown fields, future schema versions, trailing JSON values after the first document, and nil profile collections — encoding freedom without semantic drift.",
+          "violatedInvariant": "Manifest identity is semantic: any valid encoding of the same manifest must decode identically, and any semantic drift (unknown fields, future schema, trailing values, nil profiles) must fail closed.",
+          "corroboratingTest": "TestServingDecoderAcceptsAnyValidEncodingButNotSemanticDrift",
+          "corroboration": "unverified"
+        }
+      }
+    }
+  ],
+  "patternEvolution": [
+    {
+      "patternId": "tokenizer-ratio-calibration",
+      "files": [
+        {
+          "filePath": "internal/router/sessionpin/tokenizer_calibration.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 148,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/router/sessionpin/tokenizer_calibration.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/router/sessionpin/tokenizer_calibration.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "strategy-resolution-outcomes",
+      "files": [
+        {
+          "filePath": "internal/router/strategy_selection.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 137,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/router/strategy_selection.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/router/strategy_selection.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "refresh-lease-heartbeat",
+      "files": [
+        {
+          "filePath": "internal/subscriptions/runtime.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 525,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/subscriptions/runtime.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/subscriptions/runtime.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "persist-rotated-tokens",
+      "files": [
+        {
+          "filePath": "internal/subscriptions/runtime.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 525,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/subscriptions/runtime.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/subscriptions/runtime.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "adopt-newer-credentials",
+      "files": [
+        {
+          "filePath": "internal/subscriptions/runtime.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 525,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/subscriptions/runtime.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/subscriptions/runtime.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "explicit-trace-headers-win",
+      "files": [
+        {
+          "filePath": "internal/observability/transport.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 43,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/observability/transport.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/observability/transport.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "cr",
+      "files": [
+        {
+          "filePath": "bench/weave_bench/efficiency/estimates.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 244,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "bench/weave_bench/efficiency/estimates.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "bench/weave_bench/efficiency/estimates.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "po",
+      "files": [
+        {
+          "filePath": "bench/weave_bench/efficiency/pooling.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 156,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "bench/weave_bench/efficiency/pooling.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "bench/weave_bench/efficiency/pooling.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "te",
+      "files": [
+        {
+          "filePath": "bench/weave_bench/efficiency/estimates.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 244,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "bench/weave_bench/efficiency/estimates.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "bench/weave_bench/efficiency/estimates.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "ev",
+      "files": [
+        {
+          "filePath": "bench/weave_bench/analytics.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 175,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "bench/weave_bench/analytics.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "bench/weave_bench/analytics.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "ab",
+      "files": [
+        {
+          "filePath": "bench/weave_bench/efficiency/quality.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 174,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "bench/weave_bench/efficiency/quality.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "bench/weave_bench/efficiency/quality.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "ex",
+      "files": [
+        {
+          "filePath": "frontend/src/shared/components/Chart/useSeriesMotion.ts",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 267,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "frontend/src/shared/components/Chart/useSeriesMotion.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "frontend/src/shared/components/Chart/useSeriesMotion.ts: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "pr",
+      "files": [
+        {
+          "filePath": "sidecars/hmm/hmm_sidecar/inference_deadline.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 261,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/hmm/hmm_sidecar/inference_deadline.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/hmm/hmm_sidecar/inference_deadline.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "fl",
+      "files": [
+        {
+          "filePath": "sidecars/hmm/hmm_sidecar/classifier_package/embedding_singleflight.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 150,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/hmm/hmm_sidecar/classifier_package/embedding_singleflight.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/hmm/hmm_sidecar/classifier_package/embedding_singleflight.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "bo",
+      "files": [
+        {
+          "filePath": "sidecars/hmm/hmm_sidecar/artifacts.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 285,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/hmm/hmm_sidecar/artifacts.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/hmm/hmm_sidecar/artifacts.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "ac",
+      "files": [
+        {
+          "filePath": "sidecars/hmm/hmm_sidecar/classifier_package/runtime_contract.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 298,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/hmm/hmm_sidecar/classifier_package/runtime_contract.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        },
+        {
+          "filePath": "sidecars/hmm/hmm_sidecar/classifier_package/serving.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 434,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/hmm/hmm_sidecar/classifier_package/serving.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/hmm/hmm_sidecar/classifier_package/runtime_contract.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10); sidecars/hmm/hmm_sidecar/classifier_package/serving.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "am",
+      "files": [
+        {
+          "filePath": "sidecars/task-domain/app.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 139,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/task-domain/app.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        },
+        {
+          "filePath": "sidecars/task-domain/server.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 98,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/task-domain/server.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/task-domain/app.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10); sidecars/task-domain/server.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "war",
+      "files": [
+        {
+          "filePath": "sidecars/task-domain/app.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 139,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/task-domain/app.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        },
+        {
+          "filePath": "sidecars/task-domain/server.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 98,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/task-domain/server.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/task-domain/app.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10); sidecars/task-domain/server.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "in",
+      "files": [
+        {
+          "filePath": "sidecars/task-domain/contract.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 58,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/task-domain/contract.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/task-domain/contract.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "en",
+      "files": [
+        {
+          "filePath": "sidecars/task-domain/server.py",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 98,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "sidecars/task-domain/server.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "sidecars/task-domain/server.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "str",
+      "files": [
+        {
+          "filePath": "internal/proxy/fallback_test.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 1205,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/proxy/fallback_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/proxy/fallback_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "co",
+      "files": [
+        {
+          "filePath": "internal/proxy/timeout_stream_subscription_verification_test.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 330,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/proxy/timeout_stream_subscription_verification_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/proxy/timeout_stream_subscription_verification_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "de",
+      "files": [
+        {
+          "filePath": "internal/proxy/arm_demotion_internal_test.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 939,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/proxy/arm_demotion_internal_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/proxy/arm_demotion_internal_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    },
+    {
+      "patternId": "com",
+      "files": [
+        {
+          "filePath": "internal/policyregistry/serving_test.go",
+          "commits": [
+            {
+              "sha": "c0e4b4f678af9594fa20b02cbdad99d055d4730b",
+              "date": "2026-12-10",
+              "insertions": 1089,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "internal/policyregistry/serving_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+        }
+      ],
+      "snapshot": "eda50461ac439e406779464f4cb55bee8e75f390",
+      "summary": "internal/policyregistry/serving_test.go: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-12-10)"
+    }
+  ]
+}
