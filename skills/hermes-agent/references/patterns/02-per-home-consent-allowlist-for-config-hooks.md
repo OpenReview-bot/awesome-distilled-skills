@@ -3,7 +3,7 @@
 - **Category**: `error_resilience`
 - **Maturity**: `production_proven`
 - **Evidence**: `seen_explicit`
-- **Novelty Audit**: `4/5` (Transferability: `4/5`)
+- **Novelty Audit**: `3/5` (Transferability: `4/5`)
 
 ## Problem
 Hooks declared in a config file are arbitrary shell commands that run on every matching tool event; a config copied into a repository, a second profile, or a reload must not be able to execute a command the user never approved.

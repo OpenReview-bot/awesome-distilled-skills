@@ -14,7 +14,6 @@ Load a pattern file from `references/patterns/` ONLY when the trigger condition 
 
 | Pattern | Category | Load When (Trigger) | Skip When (Anti-Trigger) | Reference |
 | :--- | :--- | :--- | :--- | :--- |
-| Hand plugins capability-signed handles instead of live agent objects | `api_boundary` | Third-party plugins call into a runtime that owns live, stateful objects they must not mutate or keep alive. | Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary. | [`01-capability-signed-plugin-handles.md`](references/patterns/01-capability-signed-plugin-handles.md) |
 | Gate config-declared shell hooks behind a per-home consent allowlist | `error_resilience` | Configuration files can declare executable commands that run automatically on events. | The hooks are shipped inside the application and versioned with it, where consent prompts add friction without changing the trust boundary. | [`02-per-home-consent-allowlist-for-config-hooks.md`](references/patterns/02-per-home-consent-allowlist-for-config-hooks.md) |
 
 ## Quick Transferable Rules

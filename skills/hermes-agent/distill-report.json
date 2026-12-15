@@ -46,8 +46,14 @@
   "semanticGroundingSkipped": true,
   "totalCandidatesExtracted": 2,
   "groundingFailures": 0,
-  "patternsKept": 2,
-  "patternsDropped": [],
+  "patternsKept": 1,
+  "patternsDropped": [
+    {
+      "title": "Hand plugins capability-signed handles instead of live agent objects",
+      "noveltyScore": 2,
+      "reason": "Thorough-novelty re-judge 2026-12-13 scored 2/5, below the novelty threshold of 3; removed from the skill 2026-12-15."
+    }
+  ],
   "operatingConstraints": [
     "Plugins run in-process and must not be able to act on agents they were not given, or hold a finished delegate alive by reference.",
     "Shell hooks declared in config are arbitrary commands, so they must be consented to per command and per home before any event dispatches to them.",
@@ -73,31 +79,6 @@
     ],
     "antiTriggerSummary": "Pattern exclusions (review per pattern): Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store; when Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary; when There is exactly one profile and no reload path, where a startup-only read of config is accurate; when The hooks are shipped inside the application and versioned with it, where consent prompts add friction without changing the trust boundary",
     "patterns": [
-      {
-        "patternId": "capability-signed-plugin-handles",
-        "title": "Hand plugins capability-signed handles instead of live agent objects",
-        "reference": "references/patterns/01-capability-signed-plugin-handles.md",
-        "routes": [
-          {
-            "antiTrigger": "Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary.",
-            "clause": "Callers are first-party code in the same package where the live object is the natural interface and there is no untrusted boundary",
-            "insteadUsePatternId": null,
-            "insteadUseTitle": null,
-            "insteadUseReference": null,
-            "score": null,
-            "reason": "unlinked"
-          },
-          {
-            "antiTrigger": "Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store.",
-            "clause": "Handles are passed between processes, where a signed token without a shared secret and a revocation story is worse than an opaque id looked up in a store",
-            "insteadUsePatternId": null,
-            "insteadUseTitle": null,
-            "insteadUseReference": null,
-            "score": null,
-            "reason": "unlinked"
-          }
-        ]
-      },
       {
         "patternId": "per-home-consent-allowlist-for-config-hooks",
         "title": "Gate config-declared shell hooks behind a per-home consent allowlist",
@@ -161,5 +142,11 @@
         }
       ]
     }
-  }
+  },
+  "scoreCorrections": [
+    {
+      "date": "2026-12-15",
+      "note": "Pattern 01 removed (corrected to 2/5, below threshold); pattern 02 corrected to 3/5. patternsKept 2 -> 1."
+    }
+  ]
 }
