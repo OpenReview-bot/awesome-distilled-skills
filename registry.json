@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 3,
-  "totalPatterns": 27,
+  "totalSkills": 4,
+  "totalPatterns": 31,
   "skills": [
     {
       "slug": "cli-anything",
@@ -49,6 +49,67 @@
         }
       ],
       "path": "skills/cli-anything"
+    },
+    {
+      "slug": "openbot",
+      "repoName": "OpenBot",
+      "source": "https://github.com/CopilotKit/OpenBot",
+      "commitSha": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+      "primaryLanguage": "typescript",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 4,
+      "skillIndexTokens": 837,
+      "analyzedAt": "2026-12-15T11:44:11.031Z",
+      "description": "Engineering playbook distilled from OpenBot (typescript, production). Use when designing or reviewing error_resilience, memory_performance, architecture where The Recorder runs as a Chrome MV3 extension whose service worker can restart at any time,….",
+      "categories": [
+        "architecture",
+        "error_resilience",
+        "memory_performance"
+      ],
+      "patterns": [
+        {
+          "title": "Signed version floor halts work, keeps data",
+          "category": "error_resilience",
+          "reference": ""
+        },
+        {
+          "title": "Gate downloads on total disk room",
+          "category": "memory_performance",
+          "reference": ""
+        },
+        {
+          "title": "Prefetch bytes before asking consent",
+          "category": "architecture",
+          "reference": ""
+        },
+        {
+          "title": "Verify the copy before deleting the source",
+          "category": "error_resilience",
+          "reference": ""
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "router",
+          "sharedCategories": [
+            "architecture",
+            "error_resilience",
+            "memory_performance"
+          ],
+          "sameLanguage": false,
+          "score": 6
+        },
+        {
+          "slug": "rusket",
+          "sharedCategories": [
+            "memory_performance"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        }
+      ],
+      "path": "skills/openbot"
     },
     {
       "slug": "router",
@@ -195,6 +256,16 @@
       ],
       "relatedSkills": [
         {
+          "slug": "openbot",
+          "sharedCategories": [
+            "architecture",
+            "error_resilience",
+            "memory_performance"
+          ],
+          "sameLanguage": false,
+          "score": 6
+        },
+        {
           "slug": "cli-anything",
           "sharedCategories": [
             "api_boundary",
@@ -237,6 +308,14 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "openbot",
+          "sharedCategories": [
+            "memory_performance"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        },
         {
           "slug": "router",
           "sharedCategories": [

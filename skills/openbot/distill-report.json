@@ -1,0 +1,2048 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "codex",
+  "profile": {
+    "source": "https://github.com/CopilotKit/OpenBot",
+    "sourceKey": "abfb154fb0fde3e1afe39830724fcfe9510480e2e07e4b0cb2c4f6881bb70445",
+    "repoName": "OpenBot",
+    "skillSlug": "openbot",
+    "commitSha": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-15T11:44:11.031Z",
+    "primaryLanguage": "typescript",
+    "languages": [
+      {
+        "language": "typescript",
+        "fileCount": 6193,
+        "loc": 774454,
+        "sharePercent": 47
+      },
+      {
+        "language": "tsx",
+        "fileCount": 2427,
+        "loc": 706719,
+        "sharePercent": 42.9
+      },
+      {
+        "language": "rust",
+        "fileCount": 151,
+        "loc": 110720,
+        "sharePercent": 6.7
+      },
+      {
+        "language": "python",
+        "fileCount": 215,
+        "loc": 51591,
+        "sharePercent": 3.1
+      },
+      {
+        "language": "go",
+        "fileCount": 8,
+        "loc": 2385,
+        "sharePercent": 0.1
+      },
+      {
+        "language": "javascript",
+        "fileCount": 18,
+        "loc": 2037,
+        "sharePercent": 0.1
+      },
+      {
+        "language": "cpp",
+        "fileCount": 2,
+        "loc": 111,
+        "sharePercent": 0
+      }
+    ],
+    "totalFilesScanned": 9215,
+    "skippedOversizedFiles": [
+      "CHANGELOG.md",
+      "scripts/ci-changes.test.ts",
+      "extension/tests/recording.test.ts",
+      "desktop/src/setupLayout.browser.test.ts",
+      "desktop/src/LocalIntelligence.test.tsx",
+      "desktop/src/App.test.tsx",
+      "app/tests/connect-your-ai.test.tsx",
+      "app/tests/brokered-account-row.test.tsx",
+      "app/src/routeTree.gen.ts",
+      "mobile/src/shared-copy/tool-name.js",
+      "extension/src/background/recording.ts",
+      "desktop/src-tauri/src/windows.rs",
+      "desktop/src-tauri/src/telemetry.rs",
+      "desktop/src-tauri/src/stack.rs",
+      "desktop/src-tauri/src/main.rs",
+      "desktop/src-tauri/src/local_images.rs",
+      "desktop/src-tauri/src/local_eval.rs",
+      "desktop/src-tauri/src/host_access.rs",
+      "desktop/src-tauri/src/env.rs",
+      "desktop/src-tauri/src/desktop_telemetry.rs",
+      "desktop/src-tauri/src/acquire.rs",
+      "desktop/src-tauri/src/move_to_cloud/tests.rs",
+      "app/src/components/channels/chat-transcript.tsx",
+      "app/src/components/channels/channel-chat.tsx",
+      ".claude/skills/impeccable/scripts/live-browser.js",
+      "app/src/lib/api/generated/people/people.ts",
+      "app/src/lib/api/generated/organization-settings/organization-settings.ts",
+      "app/src/lib/api/generated/organizations/organizations.ts",
+      "app/src/lib/api/generated/models/models.zod.ts",
+      "app/src/lib/api/generated/models/models.ts",
+      "app/src/lib/api/generated/learning/learning.ts",
+      "app/src/lib/api/generated/goals/goals.zod.ts",
+      "app/src/lib/api/generated/goals/goals.ts",
+      "app/src/lib/api/generated/conversations/conversations.ts",
+      "app/src/lib/api/generated/connections/connections.ts",
+      "app/src/lib/api/generated/chief-of-staff/chief-of-staff.ts",
+      "app/src/lib/api/generated/components/components.ts",
+      "app/src/lib/api/generated/computers/computers.ts",
+      "app/src/lib/api/generated/browsers/browsers.ts",
+      "app/src/lib/api/generated/bot-grants/bot-grants.ts",
+      "app/src/lib/api/generated/bots/bots.zod.ts",
+      "app/src/lib/api/generated/bots/bots.ts",
+      "app/src/lib/api/generated/artifact-sharing/artifact-sharing.zod.ts",
+      "app/src/lib/api/generated/artifacts/artifacts.zod.ts",
+      "app/src/lib/api/generated/artifacts/artifacts.ts",
+      "app/src/lib/api/generated/approvals/approvals.ts",
+      "app/src/lib/api/generated/check-ins/check-ins.ts"
+    ],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0.4,
+      "experimentalMarkersPerKloc": 0
+    }
+  },
+  "outputPath": "/home/hatch/workspace/projects/distill-program/runs/2026-12-15/out-openbot/openbot",
+  "groundingMode": "verified_disk",
+  "signalBudgets": {
+    "total": 240000,
+    "commits": 60000,
+    "tests": 40000,
+    "docs": 20000,
+    "maxFiles": 160
+  },
+  "gitHistory": {
+    "depth": 146,
+    "hotspotFiles": []
+  },
+  "minNovelty": 3,
+  "noveltyGateSkipped": false,
+  "semanticGroundingSkipped": false,
+  "breakageProofSkipped": false,
+  "semanticGroundingNotes": [
+    {
+      "patternId": "named-error-codes-across-boundary",
+      "title": "Only named errors carry codes to callers",
+      "justification": "The excerpt shows the CapabilityError type carrying an explicit code and its comment stating that the code reaches the page while any other error is failed, but the dispatch code that actually performs that collapse (in protocol.ts) is not among the cited excerpts, so only the opt-in half of the mechanism is shown."
+    },
+    {
+      "patternId": "resumable-import-upload",
+      "title": "Upload only the parts the server lacks",
+      "justification": "The excerpts show the core skip logic (parts already in received_parts are skipped, with part geometry from the create response) and the patience-deadline outcome that reports still-importing with jittered polling, but the create handshake, the up-front size-cap check, the part PUT itself, and the 429 daily-limit mapping are outside the cited excerpts, so the full claimed flow is only partly shown."
+    },
+    {
+      "patternId": "classify-failures-by-remedy",
+      "title": "Classify failures by remedy, not status",
+      "justification": "The excerpts pin three decision dimensions of the table: IDENTITY_REQUIRED 401 is held and never signed-out, the could-not-connect sentence forces a retry whatever the status while the same code with another sentence falls back to status rules, and rejected requests retry on 5xx/408/429 but hold on other 4xx. However the Retry-After conversion, the 429/408-retry-whatever-the-body rule, the explicit signed-out code row, and the never-throws totality for non-text messages are claimed but not among the cited excerpts."
+    }
+  ],
+  "totalCandidatesExtracted": 17,
+  "groundingFailures": 0,
+  "patternsKept": 4,
+  "patternsDropped": [
+    {
+      "patternId": "named-error-codes-across-boundary",
+      "title": "Only named errors carry codes to callers",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism: The excerpt shows the CapabilityError type carrying an explicit code and its comment stating that the code reaches the page while any other error is failed, but the dispatch code that actually performs that collapse (in protocol.ts) is not among the cited excerpts, so only the opt-in half of the mechanism is shown."
+    },
+    {
+      "patternId": "resumable-import-upload",
+      "title": "Upload only the parts the server lacks",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism: The excerpts show the core skip logic (parts already in received_parts are skipped, with part geometry from the create response) and the patience-deadline outcome that reports still-importing with jittered polling, but the create handshake, the up-front size-cap check, the part PUT itself, and the 429 daily-limit mapping are outside the cited excerpts, so the full claimed flow is only partly shown."
+    },
+    {
+      "patternId": "classify-failures-by-remedy",
+      "title": "Classify failures by remedy, not status",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism: The excerpts pin three decision dimensions of the table: IDENTITY_REQUIRED 401 is held and never signed-out, the could-not-connect sentence forces a retry whatever the status while the same code with another sentence falls back to status rules, and rejected requests retry on 5xx/408/429 but hold on other 4xx. However the Retry-After conversion, the 429/408-retry-whatever-the-body rule, the explicit signed-out code row, and the never-throws totality for non-text messages are claimed but not among the cited excerpts."
+    },
+    {
+      "patternId": "per-origin-install-id-digest",
+      "title": "Per-origin install id from a local secret",
+      "stage": "novelty_gate",
+      "reason": "The candidate is the standard pairwise-identifier construction: Baseline 3 derives SHA-256(secret + newline + origin) truncated to 32 hex chars with single-flight secret creation, identical to the repo code, and Baseline 1 uses the equivalent HMAC form. No project-specific invariant remains beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 1,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "extension/src/shared/storage.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 357,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "extension/src/shared/storage.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "extension/src/shared/storage.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "validate-persisted-state-on-read",
+      "title": "Validate stored state on read, drop bad rows",
+      "stage": "novelty_gate",
+      "reason": "All three baselines implement the same checked-read gate: schema or guard validation per key, collections filtered entry-by-entry, invalid singletons read as absent. The candidate's checked() and isDrainRecord are a routine instance of validating untrusted persisted data at the boundary.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "extension/src/shared/storage.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 357,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "extension/src/shared/storage.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "extension/src/shared/storage.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "cowrite-coupled-resume-state",
+      "title": "Co-write coupled resume state in one write",
+      "stage": "novelty_gate",
+      "reason": "Baselines 1 and 3 reproduce the mechanism exactly: one fused record written atomically per change, validated on read, invalid treated as absent. Single-write atomicity for coupled state is textbook practice; the candidate adds no invariant beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.491,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "extension/src/shared/storage.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 357,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "extension/src/shared/storage.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "extension/src/shared/storage.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "own-property-method-dispatch",
+      "title": "Own-property dispatch for untrusted callers",
+      "stage": "novelty_gate",
+      "reason": "Prototype-safe dispatch is a standard idiom and the baselines cover both forms: Map-based tables where inherited names never resolve, and the Object.hasOwn guard the candidate uses, plus per-method schema checks and an abortable call context in Baseline 3. No project-specific rule remains beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.477,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/src/lib/artifacts/bridge/capabilities.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 79,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "app/src/lib/artifacts/bridge/capabilities.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "app/src/lib/artifacts/bridge/capabilities.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "identity-checked-unregister",
+      "title": "Identity-checked unregister on replace",
+      "stage": "novelty_gate",
+      "reason": "Baselines 1 and 3 reproduce the identity-checked disposer exactly, including replace-on-register semantics; Baseline 2 covers it with generation tokens. This is the textbook stale-disposer guard from subscription registries, with no project-specific invariant added.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/src/lib/artifacts/bridge/capabilities.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 79,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "app/src/lib/artifacts/bridge/capabilities.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "app/src/lib/artifacts/bridge/capabilities.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "pinned-resumable-download",
+      "title": "Pinned resumable downloads via .partial",
+      "stage": "novelty_gate",
+      "reason": "Baselines 1 and 3 cover the mechanism: .partial staging, hashing existing bytes before a Range resume, restart on a whole-file answer or final-hash mismatch, digest-gated promotion, and a per-file lock. This is the standard resumable-download pattern; the candidate adds no invariant beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "cursor-cycle-terminates-pagination",
+      "title": "Repeated cursor terminates pagination",
+      "stage": "novelty_gate",
+      "reason": "All baselines implement the seen-cursor guard in both pagination styles, including non-string cursor termination. This is a standard defensive idiom for cursor walks; the candidate adds no invariant beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 1,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "mobile/src/api/index.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 146,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "mobile/src/api/index.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          },
+          {
+            "filePath": "mobile/src/load-pages.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 89,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "mobile/src/load-pages.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "mobile/src/api/index.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12); mobile/src/load-pages.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "newest-page-merge-keeps-pushed-down",
+      "title": "Merge newest page without losing items",
+      "stage": "novelty_gate",
+      "reason": "Baselines 1 and 3 implement both halves of the merge: id-based dedupe with the newest page winning, and explicit retention of items evicted from the newest page via the before/now id diff. The candidate names the two operations cleanly but adds no mechanism beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 1,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "mobile/src/load-pages.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 89,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "mobile/src/load-pages.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "mobile/src/load-pages.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "forget-drain-only-after-ack",
+      "title": "Forget recovered work only after ack",
+      "stage": "novelty_gate",
+      "reason": "The baselines reproduce the contract: drain kept until the document's done acknowledgement, signed-out recovery parked for the owner to resume by reconnecting, and the recover payload carrying pinned addresses or null. Acknowledge-then-forget is standard outbox discipline; the candidate adds no invariant beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "extension/tests/recovery.test.ts",
+            "commits": [
+              {
+                "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+                "date": "2026-12-12",
+                "insertions": 602,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 0,
+            "summary": "extension/tests/recovery.test.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+          }
+        ],
+        "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+        "summary": "extension/tests/recovery.test.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+      }
+    },
+    {
+      "patternId": "exhaustive-plain-failure-sentences",
+      "title": "Every failure has a plain sentence",
+      "stage": "novelty_gate",
+      "reason": "The baselines pin the same contract: exhaustive per-reason sentences that are non-empty, free of exclamation, vendor names, and the reason's own name, a list-match drift guard, and probe-over-CLI precedence. Exhaustive wording tests are a known technique; the candidate's specifics are enumerated by the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.8,
+        "verdict": "pass"
+      }
+    }
+  ],
+  "evidenceCounts": {
+    "source": 4,
+    "test": 0,
+    "corroborated": 0
+  },
+  "operatingConstraints": [
+    "The Recorder runs as a Chrome MV3 extension whose service worker can restart at any time, so live state must be resumable from storage.",
+    "Recordings exist only in the user's browser until sent; halting capture must never delete locally kept events.",
+    "The same extension connects to vendor cloud, desktop-local, and self-hosted servers, and vendor kill-switches must not bind self-hosted deployments.",
+    "Artifact pages are untrusted callers: every method name and argument they supply is attacker-controlled.",
+    "Capabilities register and unregister dynamically as artifact pages load and go away."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "signed-version-floor-halt-not-delete",
+      "rule": "Gate sensitive client work on a signed minimum-version floor scoped to vendor-operated origins; on hold, stop through the normal policy path, keep local data for post-update drain, and let the last verified floor stand while offline."
+    },
+    {
+      "patternId": "disk-room-gate-before-download",
+      "rule": "Require free space for downloads plus the runtime footprint before starting; if short, start nothing, show the numbers, re-check periodically, and treat a room-hold as resumable, not failure."
+    },
+    {
+      "patternId": "prefetch-before-consent",
+      "rule": "In a consent-gated setup, start all credential-free downloads into a verified cache when the first screen shows, and keep every privileged action behind the explicit go-ahead."
+    },
+    {
+      "patternId": "verify-before-delete-migration",
+      "rule": "Gate source deletion on destination verification (match verdict plus per-kind counts: found + deliberately-excluded >= exported), commit the move record before removing, and make re-runs add only what is missing."
+    }
+  ],
+  "costs": [
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 48223,
+      "outputTokens": 4039,
+      "costUsd": 0.16094750000000002,
+      "durationMs": 874
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1260,
+      "outputTokens": 121,
+      "costUsd": 0.00436,
+      "durationMs": 28579
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 841,
+      "outputTokens": 91,
+      "costUsd": 0.0030124999999999996,
+      "durationMs": 615
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 892,
+      "outputTokens": 94,
+      "costUsd": 0.00317,
+      "durationMs": 31095
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1095,
+      "outputTokens": 114,
+      "costUsd": 0.0038775000000000003,
+      "durationMs": 37984
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 150661,
+      "outputTokens": 2316,
+      "costUsd": 0.39981249999999996,
+      "durationMs": 1501
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 844,
+      "outputTokens": 87,
+      "costUsd": 0.00298,
+      "durationMs": 1103
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 804,
+      "outputTokens": 70,
+      "costUsd": 0.0027099999999999997,
+      "durationMs": 1081
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 720,
+      "outputTokens": 89,
+      "costUsd": 0.00269,
+      "durationMs": 1185
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 51075,
+      "outputTokens": 4069,
+      "costUsd": 0.1683775,
+      "durationMs": 598
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 912,
+      "outputTokens": 105,
+      "costUsd": 0.00333,
+      "durationMs": 71005
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 748,
+      "outputTokens": 99,
+      "costUsd": 0.0028599999999999997,
+      "durationMs": 26675
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 811,
+      "outputTokens": 103,
+      "costUsd": 0.0030574999999999995,
+      "durationMs": 25286
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 818,
+      "outputTokens": 111,
+      "costUsd": 0.003155,
+      "durationMs": 38416
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 984,
+      "outputTokens": 119,
+      "costUsd": 0.0036500000000000005,
+      "durationMs": 28589
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 97033,
+      "outputTokens": 1819,
+      "costUsd": 0.26077249999999996,
+      "durationMs": 54993
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 932,
+      "outputTokens": 90,
+      "costUsd": 0.0032300000000000002,
+      "durationMs": 30292
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 889,
+      "outputTokens": 97,
+      "costUsd": 0.0031925,
+      "durationMs": 22481
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 52345,
+      "outputTokens": 3078,
+      "costUsd": 0.1616425,
+      "durationMs": 90508
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 887,
+      "outputTokens": 140,
+      "costUsd": 0.0036174999999999996,
+      "durationMs": 32277
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 845,
+      "outputTokens": 106,
+      "costUsd": 0.0031725,
+      "durationMs": 28117
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 737,
+      "outputTokens": 108,
+      "costUsd": 0.0029224999999999998,
+      "durationMs": 24045
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 294,
+      "outputTokens": 403,
+      "costUsd": 0.004765,
+      "durationMs": 56051
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 270,
+      "outputTokens": 352,
+      "costUsd": 0.004195,
+      "durationMs": 56053
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 277,
+      "outputTokens": 449,
+      "costUsd": 0.0051825,
+      "durationMs": 56061
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 276,
+      "outputTokens": 335,
+      "costUsd": 0.00404,
+      "durationMs": 56058
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 336,
+      "outputTokens": 433,
+      "costUsd": 0.00517,
+      "durationMs": 56072
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 360,
+      "outputTokens": 312,
+      "costUsd": 0.00402,
+      "durationMs": 56080
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 343,
+      "outputTokens": 431,
+      "costUsd": 0.0051675,
+      "durationMs": 56076
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 342,
+      "outputTokens": 344,
+      "costUsd": 0.004295,
+      "durationMs": 56077
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 350,
+      "outputTokens": 368,
+      "costUsd": 0.004555,
+      "durationMs": 52097
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 357,
+      "outputTokens": 433,
+      "costUsd": 0.005222500000000001,
+      "durationMs": 52119
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 374,
+      "outputTokens": 345,
+      "costUsd": 0.004385,
+      "durationMs": 52149
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 356,
+      "outputTokens": 313,
+      "costUsd": 0.00402,
+      "durationMs": 52181
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2170,
+      "outputTokens": 173,
+      "costUsd": 0.007155,
+      "durationMs": 56072
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2719,
+      "outputTokens": 230,
+      "costUsd": 0.0090975,
+      "durationMs": 56138
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2043,
+      "outputTokens": 173,
+      "costUsd": 0.0068375,
+      "durationMs": 56117
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2203,
+      "outputTokens": 218,
+      "costUsd": 0.0076875,
+      "durationMs": 56112
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2710,
+      "outputTokens": 101,
+      "costUsd": 0.007785,
+      "durationMs": 52077
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2710,
+      "outputTokens": 101,
+      "costUsd": 0.007785,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3321,
+      "outputTokens": 151,
+      "costUsd": 0.009812500000000002,
+      "durationMs": 52100
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2710,
+      "outputTokens": 101,
+      "costUsd": 0.007785,
+      "durationMs": 59
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2633,
+      "outputTokens": 108,
+      "costUsd": 0.0076625,
+      "durationMs": 52110
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3321,
+      "outputTokens": 151,
+      "costUsd": 0.009812500000000002,
+      "durationMs": 68
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2837,
+      "outputTokens": 95,
+      "costUsd": 0.0080425,
+      "durationMs": 52112
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2633,
+      "outputTokens": 108,
+      "costUsd": 0.0076625,
+      "durationMs": 78
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3321,
+      "outputTokens": 151,
+      "costUsd": 0.009812500000000002,
+      "durationMs": 87
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2837,
+      "outputTokens": 95,
+      "costUsd": 0.0080425,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2633,
+      "outputTokens": 108,
+      "costUsd": 0.0076625,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2837,
+      "outputTokens": 95,
+      "costUsd": 0.0080425,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 295,
+      "outputTokens": 331,
+      "costUsd": 0.004047500000000001,
+      "durationMs": 60075
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 289,
+      "outputTokens": 251,
+      "costUsd": 0.0032324999999999997,
+      "durationMs": 60108
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 270,
+      "outputTokens": 374,
+      "costUsd": 0.004415,
+      "durationMs": 60049
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 264,
+      "outputTokens": 341,
+      "costUsd": 0.00407,
+      "durationMs": 60071
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 361,
+      "outputTokens": 283,
+      "costUsd": 0.0037325,
+      "durationMs": 50056
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 355,
+      "outputTokens": 274,
+      "costUsd": 0.0036274999999999996,
+      "durationMs": 50073
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 335,
+      "outputTokens": 309,
+      "costUsd": 0.0039275,
+      "durationMs": 50049
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 266,
+      "costUsd": 0.0034825,
+      "durationMs": 50051
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 375,
+      "outputTokens": 371,
+      "costUsd": 0.004647500000000001,
+      "durationMs": 52085
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 350,
+      "outputTokens": 348,
+      "costUsd": 0.004355,
+      "durationMs": 52051
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 369,
+      "outputTokens": 301,
+      "costUsd": 0.0039325,
+      "durationMs": 52083
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 344,
+      "outputTokens": 307,
+      "costUsd": 0.0039299999999999995,
+      "durationMs": 52071
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1979,
+      "outputTokens": 150,
+      "costUsd": 0.006447499999999999,
+      "durationMs": 52063
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2073,
+      "outputTokens": 168,
+      "costUsd": 0.0068625000000000005,
+      "durationMs": 52052
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1778,
+      "outputTokens": 135,
+      "costUsd": 0.005795,
+      "durationMs": 52052
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1791,
+      "outputTokens": 159,
+      "costUsd": 0.0060675,
+      "durationMs": 52059
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2552,
+      "outputTokens": 107,
+      "costUsd": 0.00745,
+      "durationMs": 50062
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2552,
+      "outputTokens": 107,
+      "costUsd": 0.00745,
+      "durationMs": 55
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2552,
+      "outputTokens": 107,
+      "costUsd": 0.00745,
+      "durationMs": 41
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2510,
+      "outputTokens": 106,
+      "costUsd": 0.007335,
+      "durationMs": 50050
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2285,
+      "outputTokens": 96,
+      "costUsd": 0.0066725000000000005,
+      "durationMs": 50055
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2510,
+      "outputTokens": 106,
+      "costUsd": 0.007335,
+      "durationMs": 41
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2285,
+      "outputTokens": 96,
+      "costUsd": 0.0066725000000000005,
+      "durationMs": 50
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2216,
+      "outputTokens": 151,
+      "costUsd": 0.00705,
+      "durationMs": 50083
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2510,
+      "outputTokens": 106,
+      "costUsd": 0.007335,
+      "durationMs": 84
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2285,
+      "outputTokens": 96,
+      "costUsd": 0.0066725000000000005,
+      "durationMs": 102
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2216,
+      "outputTokens": 151,
+      "costUsd": 0.00705,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2216,
+      "outputTokens": 151,
+      "costUsd": 0.00705,
+      "durationMs": 80
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 279,
+      "outputTokens": 322,
+      "costUsd": 0.0039175,
+      "durationMs": 70058
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 273,
+      "outputTokens": 362,
+      "costUsd": 0.0043025,
+      "durationMs": 70100
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 292,
+      "outputTokens": 303,
+      "costUsd": 0.0037599999999999995,
+      "durationMs": 70058
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 305,
+      "outputTokens": 300,
+      "costUsd": 0.0037624999999999994,
+      "durationMs": 70051
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 224,
+      "costUsd": 0.0030875,
+      "durationMs": 46058
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 357,
+      "outputTokens": 210,
+      "costUsd": 0.0029925000000000004,
+      "durationMs": 46046
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 370,
+      "outputTokens": 227,
+      "costUsd": 0.003195,
+      "durationMs": 46055
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 345,
+      "outputTokens": 203,
+      "costUsd": 0.0028925,
+      "durationMs": 48055
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 359,
+      "outputTokens": 317,
+      "costUsd": 0.0040675,
+      "durationMs": 56062
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 353,
+      "outputTokens": 311,
+      "costUsd": 0.0039925,
+      "durationMs": 58053
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 372,
+      "outputTokens": 294,
+      "costUsd": 0.0038699999999999997,
+      "durationMs": 58088
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 385,
+      "outputTokens": 316,
+      "costUsd": 0.004122499999999999,
+      "durationMs": 58097
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1758,
+      "outputTokens": 179,
+      "costUsd": 0.0061849999999999995,
+      "durationMs": 52113
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2003,
+      "outputTokens": 181,
+      "costUsd": 0.0068175,
+      "durationMs": 52145
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1867,
+      "outputTokens": 139,
+      "costUsd": 0.0060574999999999995,
+      "durationMs": 52178
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1863,
+      "outputTokens": 162,
+      "costUsd": 0.0062775,
+      "durationMs": 52128
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2450,
+      "outputTokens": 154,
+      "costUsd": 0.007665,
+      "durationMs": 48051
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2450,
+      "outputTokens": 154,
+      "costUsd": 0.007665,
+      "durationMs": 46
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2468,
+      "outputTokens": 84,
+      "costUsd": 0.00701,
+      "durationMs": 48054
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2450,
+      "outputTokens": 154,
+      "costUsd": 0.007665,
+      "durationMs": 46
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2436,
+      "outputTokens": 99,
+      "costUsd": 0.0070799999999999995,
+      "durationMs": 48049
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2468,
+      "outputTokens": 84,
+      "costUsd": 0.00701,
+      "durationMs": 57
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2436,
+      "outputTokens": 99,
+      "costUsd": 0.0070799999999999995,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2468,
+      "outputTokens": 84,
+      "costUsd": 0.00701,
+      "durationMs": 44
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2436,
+      "outputTokens": 99,
+      "costUsd": 0.0070799999999999995,
+      "durationMs": 78
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2206,
+      "outputTokens": 158,
+      "costUsd": 0.007095,
+      "durationMs": 50051
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2206,
+      "outputTokens": 158,
+      "costUsd": 0.007095,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2206,
+      "outputTokens": 158,
+      "costUsd": 0.007095,
+      "durationMs": 42
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 291,
+      "outputTokens": 324,
+      "costUsd": 0.0039675000000000005,
+      "durationMs": 48083
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 290,
+      "outputTokens": 405,
+      "costUsd": 0.004775,
+      "durationMs": 48090
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 357,
+      "outputTokens": 257,
+      "costUsd": 0.0034625000000000003,
+      "durationMs": 42070
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 356,
+      "outputTokens": 259,
+      "costUsd": 0.0034800000000000005,
+      "durationMs": 42051
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 371,
+      "outputTokens": 295,
+      "costUsd": 0.0038775000000000003,
+      "durationMs": 40160
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 370,
+      "outputTokens": 289,
+      "costUsd": 0.003815,
+      "durationMs": 40125
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2058,
+      "outputTokens": 155,
+      "costUsd": 0.006695,
+      "durationMs": 44261
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2035,
+      "outputTokens": 147,
+      "costUsd": 0.0065575,
+      "durationMs": 44183
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2577,
+      "outputTokens": 111,
+      "costUsd": 0.007552499999999999,
+      "durationMs": 42119
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2503,
+      "outputTokens": 108,
+      "costUsd": 0.0073375,
+      "durationMs": 42105
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2577,
+      "outputTokens": 111,
+      "costUsd": 0.007552499999999999,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2503,
+      "outputTokens": 108,
+      "costUsd": 0.0073375,
+      "durationMs": 60
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2577,
+      "outputTokens": 111,
+      "costUsd": 0.007552499999999999,
+      "durationMs": 61
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2503,
+      "outputTokens": 108,
+      "costUsd": 0.0073375,
+      "durationMs": 45
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 6123,
+      "outputTokens": 401,
+      "costUsd": 0.0193175,
+      "durationMs": 44059
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5194,
+      "outputTokens": 377,
+      "costUsd": 0.016755,
+      "durationMs": 50056
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5162,
+      "outputTokens": 359,
+      "costUsd": 0.016495,
+      "durationMs": 44064
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5406,
+      "outputTokens": 389,
+      "costUsd": 0.017405,
+      "durationMs": 38224
+    }
+  ],
+  "totalCostUsd": 1.85746,
+  "skillIndexTokens": 837,
+  "partialOverlapPatterns": [
+    {
+      "patternId": "signed-version-floor-halt-not-delete",
+      "title": "Signed version floor halts work, keeps data",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "disk-room-gate-before-download",
+      "title": "Gate downloads on total disk room",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "prefetch-before-consent",
+      "title": "Prefetch bytes before asking consent",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "verify-before-delete-migration",
+      "title": "Verify the copy before deleting the source",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    }
+  ],
+  "routingIndex": {
+    "version": 1,
+    "antiTriggers": [
+      "The server can simply reject old clients with no in-flight local work to protect",
+      "Nothing is resumable, so a hold state adds complexity without saving work",
+      "All deployments are vendor-operated, making scoped applicability dead weight",
+      "The source is kept indefinitely, so no destructive step needs gating",
+      "Local state is disposable, so a plain forced upgrade loses nothing"
+    ],
+    "antiTriggerSummary": "Pattern exclusions (review per pattern): The server can simply reject old clients with no in-flight local work to protect; when Nothing is resumable, so a hold state adds complexity without saving work; when All deployments are vendor-operated, making scoped applicability dead weight; when The source is kept indefinitely, so no destructive step needs gating; when Local state is disposable, so a plain forced upgrade loses nothing",
+    "patterns": [
+      {
+        "patternId": "signed-version-floor-halt-not-delete",
+        "title": "Signed version floor halts work, keeps data",
+        "reference": "references/patterns/01-signed-version-floor-halt-not-delete.md",
+        "routes": [
+          {
+            "antiTrigger": "The server can simply reject old clients with no in-flight local work to protect.",
+            "clause": "The server can simply reject old clients with no in-flight local work to protect",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Local state is disposable, so a plain forced upgrade loses nothing.",
+            "clause": "Local state is disposable, so a plain forced upgrade loses nothing",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "All deployments are vendor-operated, making scoped applicability dead weight.",
+            "clause": "All deployments are vendor-operated, making scoped applicability dead weight",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "disk-room-gate-before-download",
+        "title": "Gate downloads on total disk room",
+        "reference": "references/patterns/02-disk-room-gate-before-download.md",
+        "routes": [
+          {
+            "antiTrigger": "The runtime footprint is negligible next to the downloads themselves.",
+            "clause": "The runtime footprint is negligible next to the downloads themselves",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "The platform enforces quotas or sparse growth that make pre-checks meaningless.",
+            "clause": "The platform enforces quotas or sparse growth that make pre-checks meaningless",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Nothing is resumable, so a hold state adds complexity without saving work.",
+            "clause": "Nothing is resumable, so a hold state adds complexity without saving work",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "prefetch-before-consent",
+        "title": "Prefetch bytes before asking consent",
+        "reference": "references/patterns/03-prefetch-before-consent.md",
+        "routes": [
+          {
+            "antiTrigger": "Downloads themselves are metered, huge, and unlikely to be used (low conversion).",
+            "clause": "Downloads themselves are metered, huge, and unlikely to be used (low conversion)",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Fetching requires the very credentials consent would grant.",
+            "clause": "Fetching requires the very credentials consent would grant",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Artifacts change so fast that early copies are usually stale.",
+            "clause": "Artifacts change so fast that early copies are usually stale",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "verify-before-delete-migration",
+        "title": "Verify the copy before deleting the source",
+        "reference": "references/patterns/04-verify-before-delete-migration.md",
+        "routes": [
+          {
+            "antiTrigger": "The source is kept indefinitely, so no destructive step needs gating.",
+            "clause": "The source is kept indefinitely, so no destructive step needs gating",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Data is trivially re-derivable, making loss cheap and verification wasteful.",
+            "clause": "Data is trivially re-derivable, making loss cheap and verification wasteful",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "No trustworthy counts exist on either side to verify against.",
+            "clause": "No trustworthy counts exist on either side to verify against",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "name": "./misc",
+      "files": 2,
+      "candidates": 4,
+      "grounded": 4,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "app/src",
+      "files": 36,
+      "candidates": 3,
+      "grounded": 2,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "desktop/src-tauri",
+      "files": 3,
+      "candidates": 5,
+      "grounded": 4,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "mobile/src",
+      "files": 19,
+      "candidates": 2,
+      "grounded": 2,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    }
+  ],
+  "invariantsDetected": {
+    "count": 1,
+    "kinds": [
+      "validated_newtype"
+    ]
+  },
+  "graveyardScannedDepth": 150,
+  "corridors": [
+    {
+      "entrypoint": "agent-langgraph-ts/src/context-room.ts:544 roomFor",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "agent-langgraph-ts/src/context-room.ts",
+        "shared/context-room.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/context-room.ts:544 roomFor",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "agent-langgraph-ts/src/context-room.ts",
+        "shared/context-room.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/context-room.ts:544 roomFor",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "agent-langgraph-ts/src/context-room.ts",
+        "shared/context-room.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/context-room.ts:544 roomFor",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "agent-langgraph-ts/src/context-room.ts",
+        "shared/context-room.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/context-room.ts:544 roomFor",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "agent-langgraph-ts/src/context-room.ts",
+        "shared/context-room.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/context-room.ts:544 roomFor",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "agent-langgraph-ts/src/context-room.ts",
+        "shared/context-room.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/server.ts:99 createEngine",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "agent-langgraph-ts/src/server.ts",
+        "agent-langgraph-ts/src/run.ts",
+        "agent-langgraph-ts/src/history.ts"
+      ]
+    },
+    {
+      "entrypoint": "app/src/components/channels/chat-messages.ts:508 toVisibleChatItems",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "app/src/components/channels/chat-messages.ts",
+        "app/src/components/channels/drawn-answers.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/server.ts:99 createEngine",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "agent-langgraph-ts/src/server.ts",
+        "agent-langgraph-ts/src/run.ts",
+        "agent-langgraph-ts/src/errors.ts",
+        "shared/model-call-policy.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/server.ts:99 createEngine",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "agent-langgraph-ts/src/server.ts",
+        "agent-langgraph-ts/src/run.ts",
+        "agent-langgraph-ts/src/history.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/server.ts:99 createEngine",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "agent-langgraph-ts/src/server.ts",
+        "agent-langgraph-ts/src/run.ts",
+        "agent-langgraph-ts/src/errors.ts",
+        "shared/model-retry.ts"
+      ]
+    },
+    {
+      "entrypoint": "agent-langgraph-ts/src/server.ts:99 createEngine",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "agent-langgraph-ts/src/server.ts",
+        "agent-langgraph-ts/src/run.ts",
+        "agent-langgraph-ts/src/history.ts",
+        "agent-langgraph-ts/src/reasoning.ts"
+      ]
+    }
+  ],
+  "keptNoveltyAudits": [
+    {
+      "patternId": "signed-version-floor-halt-not-delete",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Baselines cover the generic signed kill switch, but the candidate adds project invariants an agent would otherwise break: applicability scoped through connection containment (cloud list or native-host-confirmed desktop only, never self-hosted), the live recording stopped specifically through the policy connection-loss path with kept events queued for post-update recovery, and a fixed refusal sentence while held. Standard primitives combined with non-obvious domain rules: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A user starts a recording at 10:00 on Recorder 1.4. At 10:05 the vendor raises the security floor to 1.5 for a capture flaw. The session-layer baseline evaluated the floor only when the connection was made, so the in-flight recording keeps capturing and sending events from the vulnerable version until the user reconnects or restarts the browser — potentially hours. A baseline that re-checks without serialized decide/act has the mirror failure: the six-hour alarm refresh and a storage-change re-evaluation race, both observe the new hold, and both stop the recording, queueing duplicate failed outcomes. The repo mechanism re-evaluates on alarm, install, and connection change, serializes decide-and-act through one queue so the recording is stopped exactly once via the policy connection-loss path, refuses new record/restart/learning/voice messages while held, and keeps the already-captured events in the browser for delivery after update.",
+          "violatedInvariant": "Recordings exist only in the user's browser until sent; halting capture must never delete locally kept events — and a below-floor copy must stop sensitive work immediately, not at next reconnect.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "disk-room-gate-before-download",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Baselines cover the generic free-space preflight, but the candidate adds domain rules an agent would otherwise break: room is measured where the engine's virtual disk grows on the host (not inside the VM, not on the download volume), the requirement is back-end minimum plus downloads together with nothing starting when short, and a room-hold is a distinct resumable outcome carrying kept bytes rather than a failure. Standard primitives plus non-obvious boundary conditions: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 4,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A Windows laptop has 60 GiB free on C: (where the app and download cache live) but the Podman machine's virtual disk sits on D:, which has 12 GiB free. A baseline that measures free space on the download/app volume (or, worse, inside the VM, where k3s's 5%-free eviction line is measured) sees room, downloads roughly 2 GB of artifacts, and only fails when the engine disk cannot grow toward its 40 GiB need — after the user waited through the downloads. A baseline that treats insufficient room as an ordinary failure additionally discards the partial progress. The repo mechanism resolves where the engine's virtual disk lives, measures free space there, requires the back end's 40 GiB plus the downloads together before anything starts, shows the numbers and re-checks every few seconds, and models a room-stop as Failed::Held carrying its kept bytes so downloads resume instead of restarting.",
+          "violatedInvariant": "Downloads must not start unless free space where the engine's virtual disk grows covers the back end's need and the downloads together; measuring the wrong volume starts work that cannot finish.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "prefetch-before-consent",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Baselines cover generic prefetch-during-decision-time, but the candidate adds project rules an agent would otherwise break: the engine machine image is fetched directly with progress rather than letting the engine tool pull it silently, container images download into cache when no engine answers yet and load later, and downloads are shared with Install through the same verified cache while every privileged step stays behind the explained consent. Standard primitives plus non-obvious domain routing: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "On a new Mac, the user spends three minutes on the Welcome and setup screens, then clicks Install and enters their password. A generic prefetch baseline fetched the small installer packages early but left the 937 MB engine machine image to Podman's own `machine init`, which pulls it from quay.io only after the password step, silently and serially, followed by 1.1 GB of container images that also wait because no engine is answering yet. The user therefore still waits through roughly 2 GB of post-consent transfer with no progress on the largest artifact. The repo mechanism downloads the machine image itself at Welcome with progress and builds the machine from the local file, and when no engine answers it downloads the images into the cache for Install to load later, so at consent time every byte that needed no consent is already verified on disk.",
+          "violatedInvariant": "No artifact whose bytes need no engine, password, sign-in, or licence to download may remain behind the consent gate; only privileged actions wait for the go-ahead.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "verify-before-delete-migration",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Baselines cover verify-then-delete in outline, but the candidate's accounting rule is the non-obvious invariant: per kind, destination-found plus deliberately-left-out must be at least exported, with nothing removed unless verification passed, the move committed (answer recorded, app switched) before removal so an interrupted removal never re-offers it, and post-commit leftovers reported plainly rather than as failure. Standard primitives combined with project-specific boundary rules: novelty 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "An export counts 40 conversations and 6 connected apps; 2 of the apps were signed in through third parties and must deliberately not move. The destination import silently drops 3 conversations but reports success. A baseline that checks transfer success deletes the local install and loses the 3 conversations permanently. A baseline that checks found >= exported per kind false-alarms forever on the apps kind (4 found < 6 exported) and can never complete the move. A third failure: the process dies after verification but before recording the outcome, and the baseline re-offers the destructive move on next launch. The repo mechanism requires a matches verdict plus found + deliberately-left-out >= exported per kind (4 + 2 >= 6 passes, 37 + 0 < 40 blocks), removes nothing unless verification passed, records the move and switches the app before removal so an interrupted removal never re-offers it, and makes re-runs add only what is missing.",
+          "violatedInvariant": "Nothing is removed unless verification passed: for every kind the export counted, what the destination found plus what it left out on purpose must be at least what the export held.",
+          "corroboration": "none"
+        }
+      }
+    }
+  ],
+  "patternEvolution": [
+    {
+      "patternId": "signed-version-floor-halt-not-delete",
+      "files": [
+        {
+          "filePath": "extension/src/background/security-floor.ts",
+          "commits": [
+            {
+              "sha": "4975efd01c5cd07606658df55f5db72a16b75176",
+              "date": "2026-12-12",
+              "insertions": 260,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 0,
+          "summary": "extension/src/background/security-floor.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+        }
+      ],
+      "snapshot": "79f95e5a64262dea8df47e4b81c53f9f8e669b0e",
+      "summary": "extension/src/background/security-floor.ts: 1 touches, 0 fix-subject commits in last 1 touches (latest 2026-12-12)"
+    }
+  ]
+}
