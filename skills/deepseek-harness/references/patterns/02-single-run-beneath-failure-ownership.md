@@ -3,7 +3,7 @@
 - **Category**: `error_resilience`
 - **Maturity**: `production_proven`
 - **Evidence**: `inferred_from_code`
-- **Novelty Audit**: `4/5` (Transferability: `4/5`)
+- **Novelty Audit**: `3/5` (Transferability: `4/5`)
 
 ## Problem
 A middleware chain where hooks may skip, retry or answer in place of the rest of the chain will run the same downstream work twice, or blame a hook for an error the engine beneath it raised, unless the chain tracks who started what and who owns the failure.

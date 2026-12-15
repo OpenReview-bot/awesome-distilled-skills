@@ -3,7 +3,7 @@
 - **Category**: `error_resilience`
 - **Maturity**: `production_proven`
 - **Evidence**: `inferred_from_code`
-- **Novelty Audit**: `4/5` (Transferability: `4/5`)
+- **Novelty Audit**: `3/5` (Transferability: `4/5`)
 
 ## Problem
 A middleware chain that gives every hook a wall-clock budget must not charge a hook for time spent inside the hooks it delegates to, or a deep chain fails the outer hook while the inner work is still legitimately running.

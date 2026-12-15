@@ -267,5 +267,11 @@
         }
       ]
     }
-  }
+  },
+  "scoreCorrections": [
+    {
+      "date": "2026-12-15",
+      "note": "Thorough-novelty re-judge (2026-12-13) corrected scores to 3/3/4; pattern files and this report updated to match. Patterns remain above the novelty threshold of 3."
+    }
+  ]
 }
