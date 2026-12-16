@@ -2,7 +2,7 @@
 
 > Curated, auto-categorized, and cross-linked repository of verified **Agent Skills** extracted by [`distill-anything`](https://github.com/imMamdouhaboammar/distill-anything).
 
-![Skills](https://img.shields.io/badge/skills-3-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-5-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-3-blue?style=flat-square) ![Patterns](https://img.shields.io/badge/verified%20patterns-4-brightgreen?style=flat-square) ![Languages](https://img.shields.io/badge/languages-1-orange?style=flat-square)
 
 Every skill in this repository is:
 - **Token-capped** (`SKILL.md` <= 1,200 tokens, pattern files <= 900 tokens)
@@ -32,7 +32,7 @@ _Cache locality, zero-copy pipelines, allocation control, and hot-path optimizat
 
 _Retries with jitter, circuit breakers, graceful degradation, and fault isolation._
 
-- <a id="skill-hermes-agent"></a>**[hermes-agent](skills/hermes-agent/SKILL.md)** (`Python` · `hybrid` · 2 patterns · from [hermes-agent](https://github.com/NousResearch/hermes-agent)) — Engineering playbook distilled from hermes-agent (python, hybrid). Use when designing or reviewing api_boundary, error_resilience where Plugins run in-process and must not be able to act on agents they were not given,…. — _Related:_ [`cli-anything`](#skill-cli-anything), [`rusket`](#skill-rusket)
+- <a id="skill-hermes-agent"></a>**[hermes-agent](skills/hermes-agent/SKILL.md)** (`Python` · `hybrid` · 1 patterns · from [hermes-agent](https://github.com/NousResearch/hermes-agent)) — Engineering playbook distilled from hermes-agent (python, hybrid). Use when designing or reviewing api_boundary, error_resilience where Plugins run in-process and must not be able to act on agents they were not given,…. — _Related:_ [`cli-anything`](#skill-cli-anything), [`rusket`](#skill-rusket)
 
 ### State Management & Persistence
 
@@ -45,22 +45,21 @@ _Deterministic transitions, atomic updates, caching, and transactional integrity
 _Wire contracts, validation boundaries, serialization, and backward compatibility._
 
 - <a id="skill-cli-anything"></a>**[cli-anything](skills/cli-anything/SKILL.md)** (`Python` · `production` · 2 patterns · from [CLI-Anything](https://github.com/HKUDS/CLI-Anything)) — Engineering playbook distilled from CLI-Anything (python, production). Use when designing or reviewing api_boundary, state_management where Shotcut documents one editing session per process. Its REPL replaces the active project, and its XML…. — _Related:_ [`hermes-agent`](#skill-hermes-agent), [`rusket`](#skill-rusket)
-- <a id="skill-hermes-agent"></a>**[hermes-agent](skills/hermes-agent/SKILL.md)** (`Python` · `hybrid` · 2 patterns · from [hermes-agent](https://github.com/NousResearch/hermes-agent)) — Engineering playbook distilled from hermes-agent (python, hybrid). Use when designing or reviewing api_boundary, error_resilience where Plugins run in-process and must not be able to act on agents they were not given,…. — _Related:_ [`cli-anything`](#skill-cli-anything), [`rusket`](#skill-rusket)
 
 ## Browse by Language
 
 ### Python
 
 - **[cli-anything](skills/cli-anything/SKILL.md)** — 2 patterns · Domains: `api_boundary`, `state_management`
-- **[hermes-agent](skills/hermes-agent/SKILL.md)** — 2 patterns · Domains: `api_boundary`, `error_resilience`
+- **[hermes-agent](skills/hermes-agent/SKILL.md)** — 1 patterns · Domains: `error_resilience`
 - **[rusket](skills/rusket/SKILL.md)** — 1 patterns · Domains: `memory_performance`
 
 ## Skill Cross-Link Map
 
 | Skill | Language | Domains | Related Skills |
 | :--- | :--- | :--- | :--- |
-| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | [hermes-agent](skills/hermes-agent/SKILL.md) (api_boundary)<br>[rusket](skills/rusket/SKILL.md) (same lang) |
-| [hermes-agent](skills/hermes-agent/SKILL.md) | Python | `api_boundary`, `error_resilience` | [cli-anything](skills/cli-anything/SKILL.md) (api_boundary)<br>[rusket](skills/rusket/SKILL.md) (same lang) |
+| [cli-anything](skills/cli-anything/SKILL.md) | Python | `api_boundary`, `state_management` | [hermes-agent](skills/hermes-agent/SKILL.md) (same lang)<br>[rusket](skills/rusket/SKILL.md) (same lang) |
+| [hermes-agent](skills/hermes-agent/SKILL.md) | Python | `error_resilience` | [cli-anything](skills/cli-anything/SKILL.md) (same lang)<br>[rusket](skills/rusket/SKILL.md) (same lang) |
 | [rusket](skills/rusket/SKILL.md) | Python | `memory_performance` | [cli-anything](skills/cli-anything/SKILL.md) (same lang)<br>[hermes-agent](skills/hermes-agent/SKILL.md) (same lang) |
 
 ## Using a Skill
