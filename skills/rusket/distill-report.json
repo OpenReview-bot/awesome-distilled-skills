@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "dot-subagent/gpt-6.3-astra",
+  "profile": {
+    "source": "https://github.com/bmsuisse/rusket",
+    "sourceKey": "fda39d1a803269920d3a0b6a37f21ef98e72d702cc4a33fd54b6d7ce6d383be1",
+    "repoName": "rusket",
+    "skillSlug": "rusket",
+    "commitSha": "974d6b8c0acd77d03ccf891b0dd67fed18ed2166",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-13T08:51:21.725Z",
+    "primaryLanguage": "python",
+    "languages": [
+      {
+        "language": "python",
+        "fileCount": 199,
+        "loc": 38414,
+        "sharePercent": 72.5
+      },
+      {
+        "language": "rust",
+        "fileCount": 41,
+        "loc": 14598,
+        "sharePercent": 27.5
+      }
+    ],
+    "totalFilesScanned": 281,
+    "skippedOversizedFiles": [],
+    "maturity": {
+      "classification": "research_prototype",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": true,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0.53,
+      "experimentalMarkersPerKloc": 0
+    }
+  },
+  "outputPath": "skills/rusket",
+  "groundingMode": "verified_disk",
+  "minNovelty": 4,
+  "noveltyGateSkipped": false,
+  "totalCandidatesExtracted": 1,
+  "groundingFailures": 0,
+  "patternsKept": 1,
+  "patternsDropped": [],
+  "operatingConstraints": [
+    "Bitmap intersections use equal-length packed words, and accepted masks must outlive the next iteration",
+    "Callers apply an inclusive cardinality threshold and discard rejected masks without observing scratch"
+  ],
+  "transferableRules": [
+    {
+      "patternId": "threshold-gated-scratch-ownership",
+      "rule": "With a reusable intersection buffer, reject only when observed plus remaining capacity is strictly below K; never expose rejected scratch, and move the fully written allocation only on acceptance."
+    }
+  ],
+  "costs": [],
+  "totalCostUsd": 0,
+  "skillIndexTokens": 383,
+  "pilotAudit": {
+    "costNote": "Provider token and cost metering is not available for Dot subagents; zero is the internal ledger value, not actual cost.",
+    "evaluations": {
+      "threshold-gated-scratch-ownership": {
+        "baseline": "Use Python integers for a reference implementation and Rust &[u64] slices for the production kernel. Validate matching logical bit lengths and mask unused high bits in the last word. Store the input popcounts once; reject pairs when min(count_a, count_b) < K.\n\nFor each remaining pair, compute popcount(a[i] & b[i]) into a running count without allocating an output bitmap. Reject early if count + remaining_valid_bits < K. A tighter bound uses the smaller remaining input popcount, if available cheaply. Never stop counting when the threshold is reached: qualifying pairs still need their exact cardinality.\n\nFor survivors, reserve one contiguous range in an output arena and make a second pass writing every intersection word. Store (pair_id, offset, word_count, cardinality) for deferred traversal. Use offsets rather than references that arena growth might invalidate. Parallel workers can maintain separate arenas and merge descriptors afterward.\n\nHandle K = 0 by retaining even empty intersections; reject K > bit_length. Avoid overflowing upper-bound arithmetic by comparing remaining capacity with K - count only while count < K.\n\nDifferential-test random inputs against Python x & y and .bit_count(). Cover lengths 0, 1, 63, 64, 65; dirty padding; identical, disjoint and sparse inputs; and thresholds immediately below, equal to and above actual counts. Verify reconstructed bitmap contents and traversal after arena reallocation.",
+        "audit": {
+          "noveltyScore": 4,
+          "transferabilityScore": 4,
+          "antiTriggerQuality": "adequate",
+          "verdict": "keep",
+          "reasoning": "The meaningful delta is replacing a count-then-materialize arena with speculative single-pass writes and whole-buffer ownership transfer. Rejections leave an explicitly invalid suffix; acceptance guarantees complete initialization before transfer. The bound itself is unchanged, and buffer swapping is familiar, so 5 is unwarranted. Useful for independently retained variable-lifetime results, less attractive when contiguous output is required or rejected writes and per-survivor allocations dominate. No performance advantage is established."
+        }
+      }
+    }
+  }
+}
