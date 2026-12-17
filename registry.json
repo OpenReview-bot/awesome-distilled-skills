@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "totalSkills": 2,
-  "totalPatterns": 3,
+  "totalSkills": 3,
+  "totalPatterns": 5,
   "skills": [
     {
       "slug": "cli-anything",
@@ -72,6 +72,37 @@
         }
       ],
       "path": "skills/rusket"
+    },
+    {
+      "slug": "whatomate",
+      "repoName": "whatomate",
+      "source": "https://github.com/shridarpatil/whatomate",
+      "commitSha": "cbbd8977e766a5c0b3d0ed7f9daf17002b00e472",
+      "primaryLanguage": "go",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 2,
+      "skillIndexTokens": 537,
+      "analyzedAt": "2026-12-17T07:39:43.637Z",
+      "description": "Engineering playbook distilled from whatomate (go, production). Use when designing or reviewing error_resilience, testing_verification where Redis queues must survive worker crashes without losing or duplicating customer messages..",
+      "categories": [
+        "error_resilience",
+        "testing_verification"
+      ],
+      "patterns": [
+        {
+          "title": "Ordered locator fallback ending in positional invariant",
+          "category": "error_resilience",
+          "reference": ""
+        },
+        {
+          "title": "Register waitForResponse before goto, not networkidle",
+          "category": "testing_verification",
+          "reference": ""
+        }
+      ],
+      "relatedSkills": [],
+      "path": "skills/whatomate"
     }
   ]
 }

@@ -1,0 +1,4229 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "codex",
+  "profile": {
+    "source": "https://github.com/shridarpatil/whatomate",
+    "sourceKey": "05e7bc08916dbc53db5c631ad8073d6779c3274e9ec2a2ed92ff0c48b000c5c4",
+    "repoName": "whatomate",
+    "skillSlug": "whatomate",
+    "commitSha": "cbbd8977e766a5c0b3d0ed7f9daf17002b00e472",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-17T07:39:43.637Z",
+    "primaryLanguage": "go",
+    "languages": [
+      {
+        "language": "go",
+        "fileCount": 205,
+        "loc": 93431,
+        "sharePercent": 76.9
+      },
+      {
+        "language": "typescript",
+        "fileCount": 166,
+        "loc": 27980,
+        "sharePercent": 23
+      },
+      {
+        "language": "javascript",
+        "fileCount": 2,
+        "loc": 118,
+        "sharePercent": 0.1
+      }
+    ],
+    "totalFilesScanned": 381,
+    "skippedOversizedFiles": [
+      "internal/handlers/chatbot_test.go"
+    ],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": true,
+      "testToSourceRatio": 0.84,
+      "experimentalMarkersPerKloc": 0.01
+    }
+  },
+  "outputPath": "/home/hatch/workspace/projects/distill-program/runs/2026-12-17/out-whatomate/whatomate",
+  "groundingMode": "verified_disk",
+  "signalBudgets": {
+    "total": 240000,
+    "commits": 60000,
+    "tests": 40000,
+    "docs": 20000,
+    "maxFiles": 160
+  },
+  "gitHistory": {
+    "depth": 150,
+    "hotspotFiles": [
+      {
+        "path": "internal/calling/transfer.go",
+        "churn": 5,
+        "complexity": 2.2972972972972974
+      },
+      {
+        "path": "frontend/src/services/websocket.ts",
+        "churn": 5,
+        "complexity": 0.6983240223463687
+      },
+      {
+        "path": "frontend/src/stores/contacts.ts",
+        "churn": 3,
+        "complexity": 2.178649237472767
+      },
+      {
+        "path": "internal/handlers/webhook.go",
+        "churn": 3,
+        "complexity": 0.8974358974358974
+      },
+      {
+        "path": "internal/calling/bridge.go",
+        "churn": 2,
+        "complexity": 4.184100418410042
+      },
+      {
+        "path": "frontend/src/composables/useFlowGraphSimulation.ts",
+        "churn": 2,
+        "complexity": 3.669724770642202
+      },
+      {
+        "path": "frontend/src/services/api.ts",
+        "churn": 2,
+        "complexity": 3.1300160513643664
+      },
+      {
+        "path": "internal/calling/webrtc.go",
+        "churn": 2,
+        "complexity": 2.3419203747072603
+      },
+      {
+        "path": "internal/calling/session.go",
+        "churn": 2,
+        "complexity": 2.275960170697013
+      },
+      {
+        "path": "frontend/src/stores/auth.ts",
+        "churn": 2,
+        "complexity": 2.262443438914027
+      }
+    ]
+  },
+  "minNovelty": 3,
+  "noveltyGateSkipped": false,
+  "semanticGroundingSkipped": false,
+  "breakageProofSkipped": false,
+  "semanticGroundingNotes": [
+    {
+      "patternId": "ssrf-check-at-dial-time",
+      "title": "Check SSRF at dial time, not URL parse time",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full mechanism: Dialer.Control parses the actually-dialed address with netip.ParseAddrPort, fails closed with ErrBlocked on parse error, and refuses Blocked IPs; NewClient sets Transport.Proxy to nil with the comment that a proxy would dial past the check, routes DialContext through that dialer so redirect hops re-run the check, and caps redirects via CheckRedirect."
+    },
+    {
+      "patternId": "reclaim-unacked-stream-work",
+      "title": "Leave failures unacked; reclaim idle pending",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the whole mechanism: Consume calls claimPendingMessages before the read loop, which selects pending entries idle beyond ClaimMinIdleTime via XPendingExt and reclaims them with XClaim; in the loop, XAck runs only after processMessage succeeds, and on handler error it logs and continues without acking, leaving the entry pending for reclaim."
+    },
+    {
+      "patternId": "race-safe-consumer-group-bootstrap",
+      "title": "Race-safe consumer bootstrap: BUSYGROUP ok",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full bootstrap: consumerID is worker-<hostname>-<pid> with no coordination, then XGroupCreateMkStream with start '0' creates stream+group if absent, and the error is treated as fatal only when it is not exactly the BUSYGROUP already-exists error, so racing replicas all proceed."
+    },
+    {
+      "patternId": "fail-open-fixed-window-limiter",
+      "title": "Fail-open fixed-window limiter, TTL on first hit",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows every claimed element: enforce runs INCR under a 2-second context timeout, fails open with a log on INCR error, sets EXPIRE only when count==1 to anchor the fixed window, and on count>Max reads the key TTL (falling back to the window) to set Retry-After on the 429 response."
+    },
+    {
+      "patternId": "get-or-create-refetch-restore",
+      "title": "Get-or-create: refetch on race, restore soft-deleted",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full mechanism: leading + is stripped, Unscoped lookups try both normalized and +-prefixed forms, a found soft-deleted row is restored by clearing deleted_at and syncing the in-memory flag with profile-name update, and on Create failure it refetches Unscoped by the canonical key and returns the winner as not-created."
+    },
+    {
+      "patternId": "execution-time-revalidation-retry-split",
+      "title": "Revalidate State At Execution, Split Retry Errors",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full split: the campaign is reloaded at execution time; Paused/Cancelled returns nil as a skip; account-not-found, contact-creation failure, and marketing opt-out each record the recipient as failed, increment failed_count, and return nil (no retry); only the campaign load failure returns a wrapped error for retry."
+    },
+    {
+      "patternId": "atomic-counters-guarded-completion",
+      "title": "Atomic Counters With Guarded Completion Transition",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows both halves: incrementCampaignCount uses a single gorm.Expr(column+\" + 1\") update, and checkCampaignCompletion counts Pending recipients, proceeds only when pendingCount==0, then loads the campaign and returns unless its status is still Processing before marking completion."
+    },
+    {
+      "patternId": "prefix-namespaced-test-data-presweep",
+      "title": "Namespace test data by prefix, sweep before suite",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpts show the full mechanism: createTestScope derives E2E-<spec>-<runId base36> and every name/email (@e2e.test)/phone flows from it, while global cleanup deletes only rows matching E2E name/email predicates with child tables (messages, notes, transfers, memberships) ordered before parents for FK safety, each statement best-effort so failures log and the sweep continues without touching stable seeded rows."
+    },
+    {
+      "patternId": "retry-safe-split-test-identity",
+      "title": "Randomize retry identity, keep readable labels",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the split exactly: roleName keeps the readable slug via scope.name(`${userSlug}-role`) so callers sharing one scope stay distinct, while email is always scope.email() with no suffix so randomSuffix() makes each retry attempt unique, with the comment naming the fixed-runId retry collision it dodges."
+    },
+    {
+      "patternId": "blank-page-before-cookie-clear",
+      "title": "Leave app before clearing session cookies",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full teardown sequence in loginAs: localStorage.clear() inside try/catch ignoring about:blank errors, then goto('about:blank') to unmount the app, clearCookies(), goto('/login'), credential fill and submit, and waitForURL until the pathname leaves /login."
+    },
+    {
+      "patternId": "poll-async-audit-side-effect-with-diagnostics",
+      "title": "Poll for async audit entries, fail with last-seen state",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full polling mechanism: verifyAuditLogged loops until a caller-tunable deadline (default 3000ms), sleeping 100ms between GET /api/audit-logs calls, matches the full (resource_type, resource_id, action) triple, asserts expected fields via a Set of recorded change fields, and fails with the last response body and last-seen entries embedded in the message."
+    },
+    {
+      "patternId": "ordered-locator-fallback-positional-invariant",
+      "title": "Ordered locator fallback ending in positional invariant",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows all four strategies in strict order with count-guarded early returns: Strategy 0 Edit link in the last cell, Strategy 1 button[aria-haspopup=menu] opening a menuitem filtered by action text, Strategy 2 button filtered by action text, and Strategy 3 positional fallback in the last column (edit as second-to-last button)."
+    },
+    {
+      "patternId": "dual-native-combobox-select-normalized-labels",
+      "title": "One select API over native and combobox, normalized labels",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full fillSelect: native detection via getByLabel(...).and(locator('select')), option resolution exact then parenthetical-stripped case-insensitive then raw, the combobox branch via button[aria-haspopup=listbox] narrowed by label, and a thrown error naming the label when neither control exists."
+    },
+    {
+      "patternId": "precedence-ladder-fail-closed-evaluator",
+      "title": "Precedence-ladder parser with fail-closed evaluation",
+      "justification": "The widened excerpts fully show the precedence ladder (parseOr -> parseAnd -> parseNot -> parseComparison -> parseStringOp), typed OPERATOR tokens, string-operator evaluation, and fail-closed evaluation returning false on any error. The claimed tokenizer normalization of word aliases (and/or/not) and {{variable}} references is not present in the shown excerpts, which begin mid-tokenizer."
+    },
+    {
+      "patternId": "bounded-snapshot-history-redo-truncation",
+      "title": "Bounded snapshot history with redo-branch truncation",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full mechanism: saveSnapshot stores {...variables} and messages.map(m => ({...m})) with stepIndex metadata and a timestamp, truncates the redo branch via slice(0, index+1) when not at the end, pushes the snapshot, caps history at MAX_HISTORY_SIZE (50) with slice(-MAX), and resets the index to the last entry."
+    },
+    {
+      "patternId": "bounded-yielding-graph-walker",
+      "title": "Bounded yielding graph walker with pre-step snapshots",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the complete walker: an iterative loop bounded by safety=100 decremented each iteration, a pre-step snapshot before execute(), explicit '__yield__' return and '__end__' handling, and on budget exhaustion (safety<=0) an abort message diagnosing too many non-blocking nodes (cycle?)."
+    },
+    {
+      "patternId": "deferred-route-guard-confirm",
+      "title": "Stash blocked route, confirm via guard teardown",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the whole composable: the beforeEach guard stashes to.fullPath, opens the dialog, and cancels via next(false); cleanup() removes the guard exactly once via the guardRemoved flag and is also bound to onBeforeUnmount; confirmLeave clears hasChanges, runs cleanup, then replays the stashed target."
+    },
+    {
+      "patternId": "websocket-single-flight-connect-guard",
+      "title": "Single-flight guard across async token fetch",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full guard: isConnecting is checked with readyState and set synchronously before the awaited getTokenFn() call, with the comment naming the token-fetch window it covers; a rejecting token fetch is caught so the flag cannot stick true forever, the no-token path clears the flag and manually schedules reconnect, and the flag is cleared again once the socket path completes."
+    },
+    {
+      "patternId": "two-phase-image-compression-never-worse",
+      "title": "Quality-then-dimensions compression, never worse",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows every passthrough default returning the original file (non-images, GIFs because canvas flattens animation, already-small jpeg/png, undecodable files via catch, null toBlob), followed by the two-phase quality-then-dimensions loop and the never-adopt-a-bigger-result guard."
+    },
+    {
+      "patternId": "rtp-seq-continuity-across-source-switch",
+      "title": "Seed RTP seq/ts so source switches stay monotonic",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpts show the continuity mechanism: AudioPlayer keeps cumulative sequenceNumber/timestamp fields across PlayFile calls (commented as preventing receivers dropping packets as duplicates), SetSequence resumes at seq+1/ts+960 and a getter exposes the current mark, while AudioBridge captures the agent stream's base seq/ts and rewrites packets past seqOffset/tsOffset, recording lastCallerSeq/lastCallerTS as the shared high-water mark."
+    },
+    {
+      "patternId": "waitgroup-slot-reservation-for-late-legs",
+      "title": "Reserve a WaitGroup slot for late-arriving goroutines",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the complete reservation scheme: Start performs every wg.Add before wg.Wait, parking a slot goroutine on stop versus the buffered callerSlot channel when the caller leg is missing; AttachCaller never touches the WaitGroup, instead taking the mutex, no-oping when stopped or already attached, setting callerAttached, and sending the leg on the cap-1 channel so the send never blocks."
+    },
+    {
+      "patternId": "barge-in-stop-wait-reset-before-reuse",
+      "title": "Barge-in: stop, wait for exit, then reset the player",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full barge-in protocol: playback runs in a goroutine that closes playDone on exit, the select races playDone against the DTMF buffer, and on a digit the handler calls Stop() (safeClose on the stop channel), blocks on <-playDone until the PlayFile goroutine has exited, then ResetAfterInterrupt recreates the stop channel for reuse."
+    },
+    {
+      "patternId": "reuse-rtp-player-sequence-continuity",
+      "title": "Reuse RTP player to preserve sequence continuity",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt completes the mechanism: under session.mu, initiateTransfer reuses session.IVRPlayer when it exists and is not stopped (falling back to NewAudioPlayer only otherwise) and assigns it as session.HoldPlayer, with the comment stating the invariant that RTP sequence numbers must continue from where the IVR left off or the receiver drops packets as old."
+    },
+    {
+      "patternId": "attach-late-track-to-live-bridge",
+      "title": "Attach late media tracks to the live bridge",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the complete OnTrack flow: the caller track is stored under session.mu while snapshotting Bridge and AgentAudioTrack; if a bridge is live it calls AttachCaller and returns making the bridge sole reader; otherwise it starts consumeAudioWithDTMF, which drains the track and exits when BridgeStarted closes so exactly one reader owns the track at a time."
+    },
+    {
+      "patternId": "claim-before-slow-setup-defer-teardown",
+      "title": "Claim contested work before slow setup begins",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the complete claim sequence: under session.mu it verifies Waiting, flips to Connected, safe-closes TransferAccepted to stop the rotation goroutine, and immediately broadcasts TypeCallTransferConnected so other agents' UIs drop the transfer — all before the WebRTC setup, with the teardown handler registered only after the peer connection is committed to the session."
+    },
+    {
+      "patternId": "single-input-consumption-flag-per-run",
+      "title": "Consume one inbound input exactly once per graph run",
+      "justification": "The widened excerpt shows the chatNodeCtx struct carrying consumed beside the payload fields and one executor (flow response) checking !ctx.consumed before claiming and setting it true. The claimed identical checks in the other blocking executors (buttons claiming buttonID, prompts claiming userInput) are mentioned only in comments and are not present as code in the shown excerpts."
+    },
+    {
+      "patternId": "bound-non-blocking-chains-with-runaway-error",
+      "title": "Cap non-blocking node chains per inbound message",
+      "justification": "The widened excerpt still shows only the declaration of maxChatGraphIterations=100 and the errChatGraphRunaway sentinel with its explanatory comment. No runner loop counting non-blocking executions or returning the sentinel at the cap appears in the shown excerpts, so the enforcement half of the mechanism is not evidenced."
+    },
+    {
+      "patternId": "nil-nil-legacy-fallback-with-strict-graph-validation",
+      "title": "Return (nil, nil) for absent config, error for malformed",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full separation: nil raw returns (nil,nil) as the legacy-fallback signal, while a present blob is re-marshalled and unmarshalled into the typed graph and must pass distinct errors for unsupported version, missing entry_node, and entry_node not found in nodes after BuildMaps."
+    },
+    {
+      "patternId": "sequential-dispatch-order-sensitive-events",
+      "title": "Sequential dispatch only for order-sensitive events",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the per-field ordering split: the calls branch invokes processCallWebhook and processCallStatusWebhook directly in the request loop (no goroutine) to preserve ringing/connect order, while independent types — template status updates, marketing preferences, contact sync, incoming messages, and status updates — are dispatched with go statements."
+    },
+    {
+      "patternId": "sticky-route-no-fallback-when-unreachable",
+      "title": "Sticky route blocks fallback when agent unreachable",
+      "justification": "The widened excerpt shows the stickyRoute contract (an ineligible route is still theirs alone, never offered to the team), resolution from button payload then Redis pending-call key, and the Eligible flag set from isStickyAgentReachable. The reachability checks themselves (active, available, online) and the caller's enforcement of the no-fallback rule are not present in the shown excerpts."
+    },
+    {
+      "patternId": "synthesize-record-from-out-of-band-callback",
+      "title": "Synthesize missing record from out-of-band callback",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the complete flow: the load distinguishes gorm.ErrRecordNotFound from real errors (only not-found proceeds), synthesizes a pending permission flagged isNewPermission, applies the reply outcome (Accepted/Declined status), and persists the synthesized record via DB.Create so the grant/decline is captured instead of dropped."
+    },
+    {
+      "patternId": "customer-anchored-sla-escalation",
+      "title": "Escalate on customer waiting, not agent silence",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the complete tick: candidates are active transfers past sla_escalation_at with escalation_level<2; each is re-anchored at customerLastSpokeAt (MAX created_at over incoming messages); agentRespondedSince checks for an outgoing message from the assigned agent after that anchor and extends the deadline when one exists, otherwise the transfer escalates with level and escalated_at updated."
+    },
+    {
+      "patternId": "pre-auth-quarantine-late-registration",
+      "title": "Pre-Auth Quarantine: Deadline First Message, Register Late",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows the full quarantine: unauthenticated clients face a 5s authTimeout read deadline and a single ReadMessage that must validate as an auth message; failure writes a ClosePolicyViolation close frame ('authentication failed') and returns, while success sets authenticated and only then registers the client with the hub."
+    },
+    {
+      "patternId": "focus-scoped-broadcast-unset-passes",
+      "title": "Focus-Scoped Broadcast: Unset Focus Receives All",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt completes the mechanism: clients set focus via TypeSetContact messages handled by handleSetContact (parsing the UUID into currentContact, or clearing it to nil on empty), and the hub skips a client only when the message carries a contact ID, the client's focus is non-nil, and the focus differs — so unset focus stays unfiltered."
+    },
+    {
+      "patternId": "redis-stream-ack-only-on-handler-success",
+      "title": "ACK Redis Stream messages only after handler success",
+      "justification": "The widened excerpt asserts the negative half twice — handler error and malformed messages stay pending (pendingCount >= 1) and malformed input never reaches the handler. No cited assertion covers the success half of the claim (a nil handler result ACKs and drops the pending count to 0), so the contract as stated remains only partly supported."
+    },
+    {
+      "patternId": "poison-messages-stay-pending-not-dropped",
+      "title": "Quarantine poison messages un-ACKed instead of dropping them",
+      "justification": "The widened excerpt fully asserts two of the three poison cases — missing type and unknown job type both leave the handler uninvoked and the message pending. The non-JSON payload test is cut off before its assertions, so that case and any valid-message processing are not supported by the cited code as shown."
+    },
+    {
+      "patternId": "background-task-drain-barrier",
+      "title": "Expose a drain barrier for fire-and-forget background work",
+      "justification": "The widened excerpt asserts the immediate-return-at-zero behavior, but the DispatchWebhook test is cut off at setup before any assertion that WaitForBackgroundTasks blocks until delivery completes. The blocking half of the claimed drain barrier is not supported by the cited code as shown."
+    },
+    {
+      "patternId": "adaptive-interactive-format-by-count",
+      "title": "Switch interactive payload format by option count with hard bounds",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened table asserts every claimed boundary: 3 options yield interactive type \"button\", 4 and 10 yield \"list\", empty options error with \"at least one button\", and more than 10 options error. The asserted contract matches the claimed count-based format selection with hard bounds."
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "title": "Register waitForResponse before goto, not networkidle",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The widened excerpt shows gotoTransfersAndWaitLoad creating page.waitForResponse with the URL, GET-method, and ok predicate (15s timeout) before page.goto('/chatbot/transfers'), then awaiting that promise — exactly the claimed register-before-navigate mechanism, with the comment stating why networkidle races."
+    },
+    {
+      "patternId": "sql-seed-unreachable-states",
+      "title": "Seed API-unreachable states directly in SQL, act via UI",
+      "justification": "Cited excerpt shows execSQL with pg Client and seedQueuedTransfer inserting agent_transfers via gen_random_uuid() with RETURNING id, plus a UI navigation helper. It does not show messages inserts, UPDATE contacts timestamp pinning, or any UI act/assert test body, so only part of the claimed split is evidenced."
+    }
+  ],
+  "totalCandidatesExtracted": 65,
+  "groundingFailures": 12,
+  "patternsKept": 2,
+  "patternsDropped": [
+    {
+      "patternId": "background-task-drain-barrier",
+      "title": "Expose a drain barrier for fire-and-forget background work",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "adaptive-interactive-format-by-count",
+      "title": "Switch interactive payload format by option count with hard bounds",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "gorm-zero-bool-explicit-update",
+      "title": "Persist false booleans past ORM zero-value skipping via explicit UPDATE",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "title": "Register waitForResponse before goto, not networkidle",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "background-task-drain-barrier",
+      "title": "Expose a drain barrier for fire-and-forget background work",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "adaptive-interactive-format-by-count",
+      "title": "Switch interactive payload format by option count with hard bounds",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "gorm-zero-bool-explicit-update",
+      "title": "Persist false booleans past ORM zero-value skipping via explicit UPDATE",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "title": "Register waitForResponse before goto, not networkidle",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "background-task-drain-barrier",
+      "title": "Expose a drain barrier for fire-and-forget background work",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "adaptive-interactive-format-by-count",
+      "title": "Switch interactive payload format by option count with hard bounds",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "gorm-zero-bool-explicit-update",
+      "title": "Persist false booleans past ORM zero-value skipping via explicit UPDATE",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "title": "Register waitForResponse before goto, not networkidle",
+      "stage": "grounder",
+      "reason": "No valid citation points to implementation source; at least one primary source/implementation citation is required (test and documentation files do not count)."
+    },
+    {
+      "patternId": "ephemeral-hmac-turn-credentials",
+      "title": "Ephemeral HMAC TURN credentials from a shared secret",
+      "stage": "semantic_grounding",
+      "reason": "Cited code does not implement the claimed mechanism: The cited excerpt contains only import declarations (crypto/hmac, crypto/sha1, encoding/base64). No credential resolution, expiry username construction, TTL handling, or HMAC signing code appears in the excerpt, so the claimed mechanism is absent from the cited code."
+    },
+    {
+      "patternId": "precedence-ladder-fail-closed-evaluator",
+      "title": "Precedence-ladder parser with fail-closed evaluation",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpts fully show the precedence ladder (parseOr -> parseAnd -> parseNot -> parseComparison -> parseStringOp), typed OPERATOR tokens, string-operator evaluation, and fail-closed evaluation returning false on any error. The claimed tokenizer normalization of word aliases (and/or/not) and {{variable}} references is not present in the shown excerpts, which begin mid-tokenizer."
+    },
+    {
+      "patternId": "single-input-consumption-flag-per-run",
+      "title": "Consume one inbound input exactly once per graph run",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpt shows the chatNodeCtx struct carrying consumed beside the payload fields and one executor (flow response) checking !ctx.consumed before claiming and setting it true. The claimed identical checks in the other blocking executors (buttons claiming buttonID, prompts claiming userInput) are mentioned only in comments and are not present as code in the shown excerpts."
+    },
+    {
+      "patternId": "bound-non-blocking-chains-with-runaway-error",
+      "title": "Cap non-blocking node chains per inbound message",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpt still shows only the declaration of maxChatGraphIterations=100 and the errChatGraphRunaway sentinel with its explanatory comment. No runner loop counting non-blocking executions or returning the sentinel at the cap appears in the shown excerpts, so the enforcement half of the mechanism is not evidenced."
+    },
+    {
+      "patternId": "sticky-route-no-fallback-when-unreachable",
+      "title": "Sticky route blocks fallback when agent unreachable",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpt shows the stickyRoute contract (an ineligible route is still theirs alone, never offered to the team), resolution from button payload then Redis pending-call key, and the Eligible flag set from isStickyAgentReachable. The reachability checks themselves (active, available, online) and the caller's enforcement of the no-fallback rule are not present in the shown excerpts."
+    },
+    {
+      "patternId": "redis-stream-ack-only-on-handler-success",
+      "title": "ACK Redis Stream messages only after handler success",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpt asserts the negative half twice — handler error and malformed messages stay pending (pendingCount >= 1) and malformed input never reaches the handler. No cited assertion covers the success half of the claim (a nil handler result ACKs and drops the pending count to 0), so the contract as stated remains only partly supported."
+    },
+    {
+      "patternId": "poison-messages-stay-pending-not-dropped",
+      "title": "Quarantine poison messages un-ACKed instead of dropping them",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpt fully asserts two of the three poison cases — missing type and unknown job type both leave the handler uninvoked and the message pending. The non-JSON payload test is cut off before its assertions, so that case and any valid-message processing are not supported by the cited code as shown."
+    },
+    {
+      "patternId": "background-task-drain-barrier",
+      "title": "Expose a drain barrier for fire-and-forget background work",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The widened excerpt asserts the immediate-return-at-zero behavior, but the DispatchWebhook test is cut off at setup before any assertion that WaitForBackgroundTasks blocks until delivery completes. The blocking half of the claimed drain barrier is not supported by the cited code as shown."
+    },
+    {
+      "patternId": "sql-seed-unreachable-states",
+      "title": "Seed API-unreachable states directly in SQL, act via UI",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): Cited excerpt shows execSQL with pg Client and seedQueuedTransfer inserting agent_transfers via gen_random_uuid() with RETURNING id, plus a UI navigation helper. It does not show messages inserts, UPDATE contacts timestamp pinning, or any UI act/assert test body, so only part of the claimed split is evidenced."
+    },
+    {
+      "patternId": "ssrf-check-at-dial-time",
+      "title": "Check SSRF at dial time, not URL parse time",
+      "stage": "novelty_gate",
+      "reason": "Dial-time SSRF validation is the textbook DNS-rebinding defense and all three baselines implement it by pinning the validated IP in DialContext, with fail-closed parsing, blocked-range checks, proxy disabling, and redirect re-validation. The candidate's net.Dialer.Control hook is Go's canonical site for the same post-resolution check — an API-surface variant of the baselines' mechanism, not a mechanism beyond them.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "reclaim-unacked-stream-work",
+      "title": "Leave failures unacked; reclaim idle pending",
+      "stage": "novelty_gate",
+      "reason": "Textbook Redis Streams PEL at-least-once delivery: Baselines 2 and 3 implement XACK-only-on-success plus idle-entry reclaim (XAUTOCLAIM) verbatim, and Baseline 1 states the same lease principle. The candidate adds no mechanism beyond them and is weaker (startup-only reclaim, no idempotency key, delivery cap, or DLQ), so it earns no novelty beyond standard practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.385,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "internal/queue/redis.go",
+            "commits": [
+              {
+                "sha": "62b5e9d5f42d8f37fd027a29a537306704590721",
+                "date": "2026-04-13",
+                "insertions": 279,
+                "deletions": 0
+              },
+              {
+                "sha": "2c02933b509691c1f94adf98ac4864378036d7c6",
+                "date": "2026-04-09",
+                "insertions": 279,
+                "deletions": 0
+              },
+              {
+                "sha": "528845d663a1c6c29eccce998d92a5b239f5deb5",
+                "date": "2026-04-08",
+                "insertions": 279,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 2,
+            "summary": "internal/queue/redis.go: 3 touches, 2 fix-subject commits in last 3 touches (latest 2026-04-13)"
+          }
+        ],
+        "snapshot": "cbbd8977e766a5c0b3d0ed7f9daf17002b00e472",
+        "summary": "internal/queue/redis.go: 3 touches, 2 fix-subject commits in last 3 touches (latest 2026-04-13)"
+      }
+    },
+    {
+      "patternId": "race-safe-consumer-group-bootstrap",
+      "title": "Race-safe consumer bootstrap: BUSYGROUP ok",
+      "stage": "novelty_gate",
+      "reason": "Textbook idempotent Redis Streams bootstrap: all three baselines prescribe XGROUP CREATE with MKSTREAM and BUSYGROUP-as-success, Baseline 1 and 3 add error classification, backoff, and NOGROUP re-ensure beyond the candidate, and the hostname+pid consumer ID is the standard coordination-free unique-name idiom the baselines already name. Nothing beyond standard practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.268,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "internal/queue/redis.go",
+            "commits": [
+              {
+                "sha": "62b5e9d5f42d8f37fd027a29a537306704590721",
+                "date": "2026-04-13",
+                "insertions": 279,
+                "deletions": 0
+              },
+              {
+                "sha": "2c02933b509691c1f94adf98ac4864378036d7c6",
+                "date": "2026-04-09",
+                "insertions": 279,
+                "deletions": 0
+              },
+              {
+                "sha": "528845d663a1c6c29eccce998d92a5b239f5deb5",
+                "date": "2026-04-08",
+                "insertions": 279,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 2,
+            "summary": "internal/queue/redis.go: 3 touches, 2 fix-subject commits in last 3 touches (latest 2026-04-13)"
+          }
+        ],
+        "snapshot": "cbbd8977e766a5c0b3d0ed7f9daf17002b00e472",
+        "summary": "internal/queue/redis.go: 3 touches, 2 fix-subject commits in last 3 touches (latest 2026-04-13)"
+      }
+    },
+    {
+      "patternId": "fail-open-fixed-window-limiter",
+      "title": "Fail-open fixed-window limiter, TTL on first hit",
+      "stage": "novelty_gate",
+      "reason": "Textbook Redis fixed-window limiter: all three baselines prescribe INCR with EXPIRE only at count==1, fail-open on Redis error, and TTL-derived Retry-After, and they strengthen it with atomic Lua INCR+EXPIRE and shorter timeouts than the candidate's separate commands and 2s budget. The candidate adds no mechanism beyond standard practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.342,
+        "verdict": "pass"
+      }
+    },
+    {
+      "patternId": "get-or-create-refetch-restore",
+      "title": "Get-or-create: refetch on race, restore soft-deleted",
+      "stage": "novelty_gate",
+      "reason": "Baselines solve get-or-create plus soft-delete resurrection more atomically with a non-partial unique index and ON CONFLICT DO UPDATE; candidate refetch-on-failure and dual-form phone probing are a less atomic spelling of the same idiom.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "internal/contactutil/contactutil.go",
+            "commits": [
+              {
+                "sha": "436accf69bf0b70da517692c04dfc82aa95f4f34",
+                "date": "2026-06-15",
+                "insertions": 19,
+                "deletions": 0
+              },
+              {
+                "sha": "62b5e9d5f42d8f37fd027a29a537306704590721",
+                "date": "2026-04-13",
+                "insertions": 73,
+                "deletions": 0
+              },
+              {
+                "sha": "2c02933b509691c1f94adf98ac4864378036d7c6",
+                "date": "2026-04-09",
+                "insertions": 73,
+                "deletions": 0
+              },
+              {
+                "sha": "528845d663a1c6c29eccce998d92a5b239f5deb5",
+                "date": "2026-04-08",
+                "insertions": 73,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 2,
+            "summary": "internal/contactutil/contactutil.go: 4 touches, 2 fix-subject commits in last 4 touches (latest 2026-06-15)"
+          }
+        ],
+        "snapshot": "cbbd8977e766a5c0b3d0ed7f9daf17002b00e472",
+        "summary": "internal/contactutil/contactutil.go: 4 touches, 2 fix-subject commits in last 4 touches (latest 2026-06-15)"
+      }
+    },
+    {
+      "patternId": "execution-time-revalidation-retry-split",
+      "title": "Revalidate State At Execution, Split Retry Errors",
+      "stage": "novelty_gate",
+      "reason": "Textbook execution-time revalidation plus permanent-vs-transient classification: all baselines reload state at job time, terminally skip cancelled/removed/opted-out work, defer paused work, and return errors only for retryable faults, adding atomic claims and DLQ handling beyond the candidate. The candidate's reload-and-nil-skip is a strict subset of standard practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "atomic-counters-guarded-completion",
+      "title": "Atomic Counters With Guarded Completion Transition",
+      "stage": "novelty_gate",
+      "reason": "Textbook atomic increment plus guarded terminal transition: all baselines use SET col=col+1 with RETURNING and a status-guarded UPDATE whose RowsAffected winner fires completion once, which is stronger than the candidate's pending-count check followed by a separate status read. The GORM Expr spelling adds no mechanism beyond standard practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.114,
+        "verdict": "pass"
+      }
+    },
+    {
+      "patternId": "prefix-namespaced-test-data-presweep",
+      "title": "Namespace test data by prefix, sweep before suite",
+      "stage": "novelty_gate",
+      "reason": "Textbook namespaced test fixtures plus prefix-scoped orphan sweeper: all baselines mint run-scoped prefixes, derive identifiers, delete child-first best-effort, and reap prefix-tagged orphans. The candidate only coarsens granularity to per-spec and schedules the same sweep before the suite — an operational variant, not a mechanism beyond standard practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "retry-safe-split-test-identity",
+      "title": "Randomize retry identity, keep readable labels",
+      "stage": "novelty_gate",
+      "reason": "Textbook unique test-data namespacing: all baselines mint a fresh suffix per setup attempt and derive constrained identifiers from it, and Baseline 1 already splits a readable label from the unique email. The candidate's per-call randomSuffix is the same routine fixture naming at a different granularity; no mechanism is absent from the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "blank-page-before-cookie-clear",
+      "title": "Leave app before clearing session cookies",
+      "stage": "novelty_gate",
+      "reason": "Textbook quiesce-before-mutate: all baselines navigate to about:blank to unmount the SPA before clearing cookies/storage, then log in and wait on an authenticated sentinel, with Baseline 3 adding mutex and generation guards. The candidate's goto-blank, clear, login sequence is a routine two-line application of standard Playwright practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "poll-async-audit-side-effect-with-diagnostics",
+      "title": "Poll for async audit entries, fail with last-seen state",
+      "stage": "novelty_gate",
+      "reason": "Textbook poll-until/Eventually assertion: Baseline 2 polls on a ticker to a deadline, matches full entry identity, fails with last-seen state, and adds a pre-action max-ID snapshot the candidate lacks; Baseline 3 names require.Eventually as the standard fallback. The candidate's tunable timeout and field-name subset check are routine parameterizations of the same mechanism.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "dual-native-combobox-select-normalized-labels",
+      "title": "One select API over native and combobox, normalized labels",
+      "stage": "novelty_gate",
+      "reason": "Textbook adapter over heterogeneous controls with normalized matching: all baselines locate by label, dispatch native select vs ARIA combobox, strip decorations and counts, and match exact-then-prefix with ambiguity handling the candidate lacks. The candidate's regex-plus-lowercase normalization is a routine subset of standard Playwright practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "bounded-snapshot-history-redo-truncation",
+      "title": "Bounded snapshot history with redo-branch truncation",
+      "stage": "novelty_gate",
+      "reason": "Textbook bounded Memento history: Baseline 2 implements the capped snapshot slice with cursor, redo-branch truncation, and oldest-first eviction verbatim, and Baselines 1 and 3 strengthen it with checkpoint-plus-patch storage. The candidate's slice-and-cap is the same mechanism with weaker shallow copies; nothing beyond standard practice remains.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.496,
+        "verdict": "pass"
+      }
+    },
+    {
+      "patternId": "bounded-yielding-graph-walker",
+      "title": "Bounded yielding graph walker with pre-step snapshots",
+      "stage": "novelty_gate",
+      "reason": "Textbook fuel-bounded interpreter loop plus Memento: baselines cap steps, detect non-progressing cycles, pause at input nodes, and keep serializable resumable state, so pushing a state copy before each step is the standard undo application. The candidate's 100-step constant and string sentinels are weaker variants of mechanisms the baselines cover more safely.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "deferred-route-guard-confirm",
+      "title": "Stash blocked route, confirm via guard teardown",
+      "stage": "novelty_gate",
+      "reason": "Textbook unsaved-changes navigation blocker: all baselines stash the target, cancel navigation, show the dialog, and replay once behind a one-shot bypass. The candidate's guard-unregister plus location.href replay is a coarser equivalent of the baselines' bypass flag, losing SPA state; no mechanism beyond standard router practice remains.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "websocket-single-flight-connect-guard",
+      "title": "Single-flight guard across async token fetch",
+      "stage": "novelty_gate",
+      "reason": "Textbook singleflight connection state machine: all baselines flip to a Connecting state before launching the sole dial, track in-flight status in connector state rather than socket state (covering the candidate's awaited token fetch), and handle dial failure centrally with one backoff timer independent of onclose. The candidate's isConnecting boolean is the direct translation of that standard state.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "attention-gated-read-receipts",
+      "title": "Gate read receipts on real user attention",
+      "stage": "novelty_gate",
+      "reason": "Textbook visibility/focus gating: all baselines fire the read receipt only when the chat is open, tab visible, and window focused, dedupe via monotonic watermarks, and re-check at send time, adding coalescing and idempotent retry the candidate lacks. The candidate's guard conjunction and SSR fallback are the routine form of this standard gate.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "two-phase-image-compression-never-worse",
+      "title": "Quality-then-dimensions compression, never worse",
+      "stage": "novelty_gate",
+      "reason": "Textbook transcoding ladder with monotone acceptance: baselines nest a quality ladder inside dimension rungs with quality reset, pass through already-fitting files, guard animation, and accept only results smaller than the input. The candidate's loop is the same mechanism with platform-level differences only.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "rtp-seq-continuity-across-source-switch",
+      "title": "Seed RTP seq/ts so source switches stay monotonic",
+      "stage": "novelty_gate",
+      "reason": "Textbook RTP sequence/timestamp translation: all baselines rebase per-source offsets at switches so the next outbound sequence is lastOutSeq+1 and the timestamp advances at least one frame, adding wall-clock gap clamping, marker-bit, and wraparound handling. The candidate's offset arithmetic and one-frame seed are the same idiom in weaker form.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.138,
+        "verdict": "pass"
+      }
+    },
+    {
+      "patternId": "waitgroup-slot-reservation-for-late-legs",
+      "title": "Reserve a WaitGroup slot for late-arriving goroutines",
+      "stage": "novelty_gate",
+      "reason": "Documented Go WaitGroup rule: all baselines Add slots for expected legs before Wait, park the late leg on a buffered handoff channel versus cancellation, and release exactly once via sync.Once. The candidate's mutex-gated cap-1 slot is the same pre-registration idiom with equivalent idempotence guards.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "barge-in-stop-wait-reset-before-reuse",
+      "title": "Barge-in: stop, wait for exit, then reset the player",
+      "stage": "novelty_gate",
+      "reason": "Textbook goroutine-join plus fresh-channel reuse: Baseline 3 implements the same cancel, wait-for-exit, fresh-context ordering inside Play, and Baselines 1 and 2 make it race-safe with generation guards. The candidate's external Stop-wait-Reset sequence exposes as a three-step API what the baselines do by construction.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "reuse-rtp-player-sequence-continuity",
+      "title": "Reuse RTP player to preserve sequence continuity",
+      "stage": "novelty_gate",
+      "reason": "Textbook RTP sequence continuity: all baselines keep the sequence-owning writer alive across phase changes and swap only the payload source, with marker-bit and gap handling the candidate lacks. Reusing the IVR player as the hold player is a routine, less-clean instance of that standard mechanism.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.516,
+        "verdict": "pass"
+      }
+    },
+    {
+      "patternId": "attach-late-track-to-live-bridge",
+      "title": "Attach late media tracks to the live bridge",
+      "stage": "novelty_gate",
+      "reason": "Textbook rendezvous with single-owner handoff: baselines store the first-arriving leg, wire when the second appears, drain pre-bridge media, and enforce sole-reader ownership via generation cancel, wired flags, or sync.Once. The candidate's arrival check and non-blocking yield are routine compositions of those primitives.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.262,
+        "verdict": "pass"
+      }
+    },
+    {
+      "patternId": "claim-before-slow-setup-defer-teardown",
+      "title": "Claim contested work before slow setup begins",
+      "stage": "novelty_gate",
+      "reason": "Textbook atomic claim-then-setup: all baselines CAS the transfer from waiting before WebRTC setup, notify losers immediately, and arm transfer-ending teardown only after the claim commits, adding lease fencing the candidate lacks. The candidate's mutex check-and-set plus delayed teardown registration is the same two-phase mechanism in weaker form.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "nil-nil-legacy-fallback-with-strict-graph-validation",
+      "title": "Return (nil, nil) for absent config, error for malformed",
+      "stage": "novelty_gate",
+      "reason": "Textbook absent-vs-invalid version-dispatch loader: baselines treat an absent graph as the legacy branch while erroring on unsupported versions and invalid structure. Deferring synthesis to the caller via a nil signal is an API-placement choice within that standard idiom, not a new mechanism.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "sequential-dispatch-order-sensitive-events",
+      "title": "Sequential dispatch only for order-sensitive events",
+      "stage": "novelty_gate",
+      "reason": "Textbook keyed ordering — parallel across keys, serial within a key: baselines group call events by ID for sequential processing while independent events run on bounded pools, adding dedupe, state-machine guards, and backpressure. The candidate's inline sequential loop for calls with goroutines for messages is a weaker subset of that standard pattern.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "synthesize-record-from-out-of-band-callback",
+      "title": "Synthesize missing record from out-of-band callback",
+      "stage": "novelty_gate",
+      "reason": "Textbook create-on-miss for orphan callbacks: Baseline 1 creates a synthetic out-of-band request row on no-match and applies the reply in one transaction, and all baselines separate not-found from real errors the same way. The candidate's synthesize-from-reply is that standard upsert applied verbatim.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "customer-anchored-sla-escalation",
+      "title": "Escalate on customer waiting, not agent silence",
+      "stage": "novelty_gate",
+      "reason": "Textbook episode state machine with fire-time revalidation: baselines anchor the wait on the customer's last message, claim only un-escalated episodes, and reset on agent reply, with CAS rechecks against stale reads. Deriving the anchor from the message log at tick time is read-time reconciliation of the same invariant, adding no escalation semantics beyond the baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "pre-auth-quarantine-late-registration",
+      "title": "Pre-Auth Quarantine: Deadline First Message, Register Late",
+      "stage": "novelty_gate",
+      "reason": "Textbook register-after-auth quarantine: all baselines hold the socket unregistered under a hard first-frame deadline and read limit, close on policy violation, and join the hub only after successful auth. The candidate's deadline-plus-deferred-Register is the standard application of that mechanism.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "split-send-channel-close-ownership",
+      "title": "Split Send-Channel Close Ownership by Auth State",
+      "stage": "novelty_gate",
+      "reason": "Textbook single-owner channel close: baselines guard close(send) with registry membership and sync.Once so both lifecycles converge on exactly-once close. Partitioning that guard by the authenticated bit — which merely mirrors membership — is a weaker re-derivation of the standard hub pattern.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "focus-scoped-broadcast-unset-passes",
+      "title": "Focus-Scoped Broadcast: Unset Focus Receives All",
+      "stage": "novelty_gate",
+      "reason": "Textbook null-as-wildcard pub-sub filtering: Baselines 2 and 3 deliver contact-scoped events when the agent views that contact or has no contact selected, with clearing the selection returning to wildcard. The candidate's three-part guard is the negated spelling of that standard optional-filter predicate.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "adaptive-interactive-format-by-count",
+      "title": "Switch interactive payload format by option count with hard bounds",
+      "stage": "novelty_gate",
+      "reason": "Every baseline implements the candidate identically: 1-3 choices as buttons, 4-10 as list rows, fail fast outside 1..10, with stable IDs and title truncation; Baseline 3 adds pagination and fallback beyond it. The excerpt only asserts the 3-option boundary the baselines already encode, so the candidate adds nothing.",
+      "noveltyScore": 1,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          1,
+          1,
+          1
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "gorm-zero-bool-explicit-update",
+      "title": "Persist false booleans past ORM zero-value skipping via explicit UPDATE",
+      "stage": "novelty_gate",
+      "reason": "All baselines solve the GORM zero-value trap with standard idioms (Select, map create, *bool) in one atomic INSERT; the candidate's corrective UPDATE is the approach Baseline 1 explicitly rejects, adds a round-trip and non-atomicity, and the excerpt confirms a routine test-helper workaround. Nothing beyond textbook practice is added.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    }
+  ],
+  "evidenceCounts": {
+    "source": 1,
+    "test": 1,
+    "corroborated": 0
+  },
+  "operatingConstraints": [
+    "Redis queues must survive worker crashes without losing or duplicating customer messages.",
+    "Multi-tenant rows with soft deletes; webhooks and workers race on the same records.",
+    "Outbound HTTP to tenant-supplied URLs runs inside the trust boundary (SSRF risk).",
+    "Campaign jobs execute long after enqueue; enqueue-time state is stale at execution."
+  ],
+  "transferableRules": [
+    {
+      "patternId": "ordered-locator-fallback-positional-invariant",
+      "rule": "For a control that renders in multiple shapes, try semantic locators in a fixed order with count-guarded early returns, end with a positional fallback that encodes the layout…"
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "rule": "When assertions depend on a lazy view's fetch, register waitForResponse for that exact method+URL+ok response before navigating, and await it instead of…"
+    }
+  ],
+  "costs": [
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 62562,
+      "outputTokens": 3997,
+      "costUsd": 0.19637500000000002,
+      "durationMs": 138
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 630,
+      "outputTokens": 97,
+      "costUsd": 0.002545,
+      "durationMs": 49
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1111,
+      "outputTokens": 111,
+      "costUsd": 0.0038875000000000003,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 615,
+      "outputTokens": 83,
+      "costUsd": 0.0023675,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1164,
+      "outputTokens": 103,
+      "costUsd": 0.00394,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 591,
+      "outputTokens": 70,
+      "costUsd": 0.0021774999999999997,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1140,
+      "outputTokens": 88,
+      "costUsd": 0.00373,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 598,
+      "outputTokens": 70,
+      "costUsd": 0.002195,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1379,
+      "outputTokens": 86,
+      "costUsd": 0.0043075000000000006,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 656,
+      "outputTokens": 91,
+      "costUsd": 0.00255,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1234,
+      "outputTokens": 98,
+      "costUsd": 0.004065,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 615,
+      "outputTokens": 73,
+      "costUsd": 0.0022675,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1407,
+      "outputTokens": 98,
+      "costUsd": 0.0044975,
+      "durationMs": 58
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 604,
+      "outputTokens": 87,
+      "costUsd": 0.00238,
+      "durationMs": 55
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1339,
+      "outputTokens": 87,
+      "costUsd": 0.0042175,
+      "durationMs": 47
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 577,
+      "outputTokens": 80,
+      "costUsd": 0.0022425,
+      "durationMs": 48
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 62872,
+      "outputTokens": 3846,
+      "costUsd": 0.19563999999999998,
+      "durationMs": 60
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 707,
+      "outputTokens": 105,
+      "costUsd": 0.0028175,
+      "durationMs": 48
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2154,
+      "outputTokens": 118,
+      "costUsd": 0.006565,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 691,
+      "outputTokens": 85,
+      "costUsd": 0.0025775,
+      "durationMs": 49
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1676,
+      "outputTokens": 93,
+      "costUsd": 0.00512,
+      "durationMs": 48
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 714,
+      "outputTokens": 99,
+      "costUsd": 0.002775,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1461,
+      "outputTokens": 83,
+      "costUsd": 0.0044825,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 743,
+      "outputTokens": 92,
+      "costUsd": 0.0027774999999999996,
+      "durationMs": 41
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1987,
+      "outputTokens": 108,
+      "costUsd": 0.0060475,
+      "durationMs": 47
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 769,
+      "outputTokens": 91,
+      "costUsd": 0.0028325,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2063,
+      "outputTokens": 98,
+      "costUsd": 0.006137500000000001,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 760,
+      "outputTokens": 106,
+      "costUsd": 0.00296,
+      "durationMs": 49
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2110,
+      "outputTokens": 92,
+      "costUsd": 0.006195,
+      "durationMs": 47
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 87710,
+      "outputTokens": 3964,
+      "costUsd": 0.258915,
+      "durationMs": 58
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 687,
+      "outputTokens": 108,
+      "costUsd": 0.0027975,
+      "durationMs": 49
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1703,
+      "outputTokens": 108,
+      "costUsd": 0.0053375,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 666,
+      "outputTokens": 92,
+      "costUsd": 0.002585,
+      "durationMs": 61
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1604,
+      "outputTokens": 96,
+      "costUsd": 0.00497,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 681,
+      "outputTokens": 89,
+      "costUsd": 0.0025925,
+      "durationMs": 52
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1989,
+      "outputTokens": 88,
+      "costUsd": 0.005852499999999999,
+      "durationMs": 52
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 655,
+      "outputTokens": 97,
+      "costUsd": 0.0026075,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1168,
+      "outputTokens": 91,
+      "costUsd": 0.00383,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 667,
+      "outputTokens": 110,
+      "costUsd": 0.0027675,
+      "durationMs": 48
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2136,
+      "outputTokens": 112,
+      "costUsd": 0.006459999999999999,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 608,
+      "outputTokens": 79,
+      "costUsd": 0.00231,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 690,
+      "outputTokens": 103,
+      "costUsd": 0.0027549999999999996,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1880,
+      "outputTokens": 86,
+      "costUsd": 0.005560000000000001,
+      "durationMs": 42
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 59181,
+      "outputTokens": 3619,
+      "costUsd": 0.1841425,
+      "durationMs": 55
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 656,
+      "outputTokens": 102,
+      "costUsd": 0.00266,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1773,
+      "outputTokens": 124,
+      "costUsd": 0.0056725,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 708,
+      "outputTokens": 101,
+      "costUsd": 0.00278,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2089,
+      "outputTokens": 113,
+      "costUsd": 0.0063525000000000005,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 677,
+      "outputTokens": 91,
+      "costUsd": 0.0026024999999999998,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1756,
+      "outputTokens": 102,
+      "costUsd": 0.00541,
+      "durationMs": 48
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 647,
+      "outputTokens": 97,
+      "costUsd": 0.0025875,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1102,
+      "outputTokens": 104,
+      "costUsd": 0.0037949999999999998,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 700,
+      "outputTokens": 88,
+      "costUsd": 0.00263,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1803,
+      "outputTokens": 106,
+      "costUsd": 0.0055674999999999995,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 739,
+      "outputTokens": 95,
+      "costUsd": 0.0027975,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2055,
+      "outputTokens": 110,
+      "costUsd": 0.0062375,
+      "durationMs": 50
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 77098,
+      "outputTokens": 4077,
+      "costUsd": 0.233515,
+      "durationMs": 54
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 617,
+      "outputTokens": 95,
+      "costUsd": 0.0024925,
+      "durationMs": 41
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1953,
+      "outputTokens": 107,
+      "costUsd": 0.0059525,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 638,
+      "outputTokens": 83,
+      "costUsd": 0.002425,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1155,
+      "outputTokens": 92,
+      "costUsd": 0.0038075,
+      "durationMs": 41
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 686,
+      "outputTokens": 93,
+      "costUsd": 0.0026449999999999998,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1630,
+      "outputTokens": 88,
+      "costUsd": 0.004954999999999999,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 633,
+      "outputTokens": 107,
+      "costUsd": 0.0026525,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1990,
+      "outputTokens": 104,
+      "costUsd": 0.006015,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 695,
+      "outputTokens": 105,
+      "costUsd": 0.0027875,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2367,
+      "outputTokens": 109,
+      "costUsd": 0.007007500000000001,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 713,
+      "outputTokens": 91,
+      "costUsd": 0.0026925,
+      "durationMs": 41
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2130,
+      "outputTokens": 99,
+      "costUsd": 0.006314999999999999,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 694,
+      "outputTokens": 116,
+      "costUsd": 0.002895,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2159,
+      "outputTokens": 115,
+      "costUsd": 0.0065474999999999995,
+      "durationMs": 42
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 44666,
+      "outputTokens": 1820,
+      "costUsd": 0.12986499999999998,
+      "durationMs": 62
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 665,
+      "outputTokens": 101,
+      "costUsd": 0.0026725,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1689,
+      "outputTokens": 97,
+      "costUsd": 0.005192499999999999,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 637,
+      "outputTokens": 107,
+      "costUsd": 0.0026625,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 659,
+      "outputTokens": 93,
+      "costUsd": 0.0025775,
+      "durationMs": 46
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1491,
+      "outputTokens": 99,
+      "costUsd": 0.0047174999999999995,
+      "durationMs": 44
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 47802,
+      "outputTokens": 3710,
+      "costUsd": 0.156605,
+      "durationMs": 55
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 48025,
+      "outputTokens": 3710,
+      "costUsd": 0.15716249999999998,
+      "durationMs": 58
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 48317,
+      "outputTokens": 3710,
+      "costUsd": 0.1578925,
+      "durationMs": 48
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 48508,
+      "outputTokens": 3698,
+      "costUsd": 0.15825,
+      "durationMs": 50
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 417,
+      "outputTokens": 93,
+      "costUsd": 0.0019725,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1051,
+      "outputTokens": 97,
+      "costUsd": 0.0035975,
+      "durationMs": 47
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 412,
+      "outputTokens": 80,
+      "costUsd": 0.00183,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1041,
+      "outputTokens": 88,
+      "costUsd": 0.0034825000000000004,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 433,
+      "outputTokens": 74,
+      "costUsd": 0.0018225000000000001,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 959,
+      "outputTokens": 83,
+      "costUsd": 0.0032275,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 433,
+      "outputTokens": 66,
+      "costUsd": 0.0017425000000000001,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 863,
+      "outputTokens": 84,
+      "costUsd": 0.0029975,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 437,
+      "outputTokens": 80,
+      "costUsd": 0.0018925,
+      "durationMs": 45
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 428,
+      "outputTokens": 72,
+      "costUsd": 0.00179,
+      "durationMs": 43
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1193,
+      "outputTokens": 89,
+      "costUsd": 0.0038725,
+      "durationMs": 44
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 427,
+      "outputTokens": 77,
+      "costUsd": 0.0018375000000000002,
+      "durationMs": 42
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 957,
+      "outputTokens": 88,
+      "costUsd": 0.0032724999999999994,
+      "durationMs": 49
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 255,
+      "outputTokens": 813,
+      "costUsd": 0.008767500000000001,
+      "durationMs": 120
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 253,
+      "outputTokens": 837,
+      "costUsd": 0.009002499999999998,
+      "durationMs": 127
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 1129,
+      "costUsd": 0.011925,
+      "durationMs": 149
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 252,
+      "outputTokens": 969,
+      "costUsd": 0.010320000000000001,
+      "durationMs": 185
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 544,
+      "costUsd": 0.006240000000000001,
+      "durationMs": 113
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 702,
+      "costUsd": 0.0078175,
+      "durationMs": 173
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 1080,
+      "costUsd": 0.0115975,
+      "durationMs": 175
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 318,
+      "outputTokens": 1091,
+      "costUsd": 0.011705,
+      "durationMs": 118
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 333,
+      "outputTokens": 987,
+      "costUsd": 0.0107025,
+      "durationMs": 117
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 335,
+      "outputTokens": 955,
+      "costUsd": 0.0103875,
+      "durationMs": 283
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 332,
+      "outputTokens": 1124,
+      "costUsd": 0.01207,
+      "durationMs": 218
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 1078,
+      "costUsd": 0.011615,
+      "durationMs": 301
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3242,
+      "outputTokens": 326,
+      "costUsd": 0.011365,
+      "durationMs": 191
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2997,
+      "outputTokens": 380,
+      "costUsd": 0.0112925,
+      "durationMs": 183
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3868,
+      "outputTokens": 389,
+      "costUsd": 0.01356,
+      "durationMs": 188
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4010,
+      "outputTokens": 366,
+      "costUsd": 0.013685,
+      "durationMs": 128
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3825,
+      "outputTokens": 120,
+      "costUsd": 0.0107625,
+      "durationMs": 147
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4015,
+      "outputTokens": 119,
+      "costUsd": 0.011227500000000001,
+      "durationMs": 290
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3954,
+      "outputTokens": 362,
+      "costUsd": 0.013505,
+      "durationMs": 203
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4646,
+      "outputTokens": 132,
+      "costUsd": 0.012935,
+      "durationMs": 168
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3825,
+      "outputTokens": 120,
+      "costUsd": 0.0107625,
+      "durationMs": 190
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4015,
+      "outputTokens": 119,
+      "costUsd": 0.011227500000000001,
+      "durationMs": 189
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4552,
+      "outputTokens": 112,
+      "costUsd": 0.012499999999999999,
+      "durationMs": 125
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4646,
+      "outputTokens": 132,
+      "costUsd": 0.012935,
+      "durationMs": 123
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3825,
+      "outputTokens": 120,
+      "costUsd": 0.0107625,
+      "durationMs": 180
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4015,
+      "outputTokens": 119,
+      "costUsd": 0.011227500000000001,
+      "durationMs": 190
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4552,
+      "outputTokens": 112,
+      "costUsd": 0.012499999999999999,
+      "durationMs": 118
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 691,
+      "costUsd": 0.007545,
+      "durationMs": 115
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4646,
+      "outputTokens": 132,
+      "costUsd": 0.012935,
+      "durationMs": 126
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 255,
+      "outputTokens": 1047,
+      "costUsd": 0.0111075,
+      "durationMs": 183
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4552,
+      "outputTokens": 112,
+      "costUsd": 0.012499999999999999,
+      "durationMs": 112
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 876,
+      "costUsd": 0.00956,
+      "durationMs": 179
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 798,
+      "costUsd": 0.008615,
+      "durationMs": 180
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 871,
+      "costUsd": 0.009510000000000001,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 259,
+      "outputTokens": 884,
+      "costUsd": 0.009487500000000001,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 918,
+      "costUsd": 0.010015000000000001,
+      "durationMs": 111
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 858,
+      "costUsd": 0.009380000000000001,
+      "durationMs": 128
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 335,
+      "outputTokens": 950,
+      "costUsd": 0.0103375,
+      "durationMs": 182
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 655,
+      "costUsd": 0.0073625,
+      "durationMs": 134
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 970,
+      "costUsd": 0.010535000000000001,
+      "durationMs": 171
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3227,
+      "outputTokens": 291,
+      "costUsd": 0.010977500000000001,
+      "durationMs": 280
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 880,
+      "costUsd": 0.0096475,
+      "durationMs": 285
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3556,
+      "outputTokens": 307,
+      "costUsd": 0.01196,
+      "durationMs": 382
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3301,
+      "outputTokens": 339,
+      "costUsd": 0.0116425,
+      "durationMs": 224
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3202,
+      "outputTokens": 318,
+      "costUsd": 0.011185,
+      "durationMs": 158
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4133,
+      "outputTokens": 120,
+      "costUsd": 0.011532500000000001,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3961,
+      "outputTokens": 114,
+      "costUsd": 0.0110425,
+      "durationMs": 148
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3789,
+      "outputTokens": 117,
+      "costUsd": 0.0106425,
+      "durationMs": 102
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4133,
+      "outputTokens": 120,
+      "costUsd": 0.011532500000000001,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3961,
+      "outputTokens": 114,
+      "costUsd": 0.0110425,
+      "durationMs": 102
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3789,
+      "outputTokens": 117,
+      "costUsd": 0.0106425,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4133,
+      "outputTokens": 120,
+      "costUsd": 0.011532500000000001,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3961,
+      "outputTokens": 114,
+      "costUsd": 0.0110425,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3789,
+      "outputTokens": 117,
+      "costUsd": 0.0106425,
+      "durationMs": 41
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 259,
+      "outputTokens": 684,
+      "costUsd": 0.007487500000000001,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 259,
+      "outputTokens": 973,
+      "costUsd": 0.010377500000000001,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 260,
+      "outputTokens": 717,
+      "costUsd": 0.007819999999999999,
+      "durationMs": 46
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 601,
+      "costUsd": 0.0068225,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 721,
+      "costUsd": 0.0080225,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 668,
+      "costUsd": 0.0074925,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 834,
+      "costUsd": 0.0091875,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 1094,
+      "costUsd": 0.011787499999999998,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 340,
+      "outputTokens": 1097,
+      "costUsd": 0.01182,
+      "durationMs": 110
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2882,
+      "outputTokens": 340,
+      "costUsd": 0.010605,
+      "durationMs": 90
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3570,
+      "outputTokens": 274,
+      "costUsd": 0.011664999999999998,
+      "durationMs": 154
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3318,
+      "outputTokens": 313,
+      "costUsd": 0.011425000000000001,
+      "durationMs": 116
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3492,
+      "outputTokens": 114,
+      "costUsd": 0.00987,
+      "durationMs": 111
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3901,
+      "outputTokens": 121,
+      "costUsd": 0.0109625,
+      "durationMs": 87
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4114,
+      "outputTokens": 113,
+      "costUsd": 0.011414999999999998,
+      "durationMs": 123
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3492,
+      "outputTokens": 114,
+      "costUsd": 0.00987,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3901,
+      "outputTokens": 121,
+      "costUsd": 0.0109625,
+      "durationMs": 92
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4114,
+      "outputTokens": 113,
+      "costUsd": 0.011414999999999998,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3492,
+      "outputTokens": 114,
+      "costUsd": 0.00987,
+      "durationMs": 109
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3901,
+      "outputTokens": 121,
+      "costUsd": 0.0109625,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4114,
+      "outputTokens": 113,
+      "costUsd": 0.011414999999999998,
+      "durationMs": 89
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 259,
+      "outputTokens": 903,
+      "costUsd": 0.0096775,
+      "durationMs": 164
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 259,
+      "outputTokens": 1083,
+      "costUsd": 0.0114775,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 1095,
+      "costUsd": 0.011572500000000001,
+      "durationMs": 110
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 325,
+      "outputTokens": 1039,
+      "costUsd": 0.0112025,
+      "durationMs": 49
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 324,
+      "outputTokens": 942,
+      "costUsd": 0.01023,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 1094,
+      "costUsd": 0.011787499999999998,
+      "durationMs": 47
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 868,
+      "costUsd": 0.0094675,
+      "durationMs": 175
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 1006,
+      "costUsd": 0.010907499999999999,
+      "durationMs": 100
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3902,
+      "outputTokens": 297,
+      "costUsd": 0.012725,
+      "durationMs": 41
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 1096,
+      "costUsd": 0.0117825,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3885,
+      "outputTokens": 283,
+      "costUsd": 0.012542500000000002,
+      "durationMs": 165
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4469,
+      "outputTokens": 137,
+      "costUsd": 0.0125425,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3807,
+      "outputTokens": 246,
+      "costUsd": 0.0119775,
+      "durationMs": 51
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4438,
+      "outputTokens": 115,
+      "costUsd": 0.012245,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4469,
+      "outputTokens": 137,
+      "costUsd": 0.0125425,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4375,
+      "outputTokens": 114,
+      "costUsd": 0.012077500000000001,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4438,
+      "outputTokens": 115,
+      "costUsd": 0.012245,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4469,
+      "outputTokens": 137,
+      "costUsd": 0.0125425,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4375,
+      "outputTokens": 114,
+      "costUsd": 0.012077500000000001,
+      "durationMs": 87
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4438,
+      "outputTokens": 115,
+      "costUsd": 0.012245,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 1053,
+      "costUsd": 0.0111525,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4375,
+      "outputTokens": 114,
+      "costUsd": 0.012077500000000001,
+      "durationMs": 88
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 248,
+      "outputTokens": 716,
+      "costUsd": 0.00778,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 886,
+      "costUsd": 0.0096475,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 250,
+      "outputTokens": 758,
+      "costUsd": 0.008205,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 313,
+      "outputTokens": 755,
+      "costUsd": 0.0083325,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 1046,
+      "costUsd": 0.0112825,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 768,
+      "costUsd": 0.0084675,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 328,
+      "outputTokens": 729,
+      "costUsd": 0.008110000000000001,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3745,
+      "outputTokens": 325,
+      "costUsd": 0.012612499999999999,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 330,
+      "outputTokens": 796,
+      "costUsd": 0.008785,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2933,
+      "outputTokens": 251,
+      "costUsd": 0.009842499999999999,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4340,
+      "outputTokens": 118,
+      "costUsd": 0.01203,
+      "durationMs": 92
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3073,
+      "outputTokens": 327,
+      "costUsd": 0.0109525,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3454,
+      "outputTokens": 112,
+      "costUsd": 0.009755,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4340,
+      "outputTokens": 118,
+      "costUsd": 0.01203,
+      "durationMs": 89
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3670,
+      "outputTokens": 128,
+      "costUsd": 0.010455,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3454,
+      "outputTokens": 112,
+      "costUsd": 0.009755,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4340,
+      "outputTokens": 118,
+      "costUsd": 0.01203,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3670,
+      "outputTokens": 128,
+      "costUsd": 0.010455,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3454,
+      "outputTokens": 112,
+      "costUsd": 0.009755,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 781,
+      "costUsd": 0.0084325,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3670,
+      "outputTokens": 128,
+      "costUsd": 0.010455,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 249,
+      "outputTokens": 1096,
+      "costUsd": 0.011582499999999999,
+      "durationMs": 111
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 314,
+      "outputTokens": 859,
+      "costUsd": 0.009375,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 253,
+      "outputTokens": 917,
+      "costUsd": 0.009802499999999999,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 315,
+      "outputTokens": 924,
+      "costUsd": 0.0100275,
+      "durationMs": 113
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 782,
+      "costUsd": 0.008642500000000001,
+      "durationMs": 112
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 785,
+      "costUsd": 0.008647499999999999,
+      "durationMs": 165
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 329,
+      "outputTokens": 1096,
+      "costUsd": 0.0117825,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3118,
+      "outputTokens": 323,
+      "costUsd": 0.011025,
+      "durationMs": 112
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 333,
+      "outputTokens": 876,
+      "costUsd": 0.0095925,
+      "durationMs": 123
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3884,
+      "outputTokens": 366,
+      "costUsd": 0.01337,
+      "durationMs": 92
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3710,
+      "outputTokens": 114,
+      "costUsd": 0.010415,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3321,
+      "outputTokens": 329,
+      "costUsd": 0.0115925,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4520,
+      "outputTokens": 105,
+      "costUsd": 0.01235,
+      "durationMs": 102
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3710,
+      "outputTokens": 114,
+      "costUsd": 0.010415,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3971,
+      "outputTokens": 114,
+      "costUsd": 0.0110675,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4520,
+      "outputTokens": 105,
+      "costUsd": 0.01235,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3710,
+      "outputTokens": 114,
+      "costUsd": 0.010415,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 253,
+      "outputTokens": 707,
+      "costUsd": 0.0077025,
+      "durationMs": 93
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3971,
+      "outputTokens": 114,
+      "costUsd": 0.0110675,
+      "durationMs": 172
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4520,
+      "outputTokens": 105,
+      "costUsd": 0.01235,
+      "durationMs": 135
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 568,
+      "costUsd": 0.006477500000000001,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3971,
+      "outputTokens": 114,
+      "costUsd": 0.0110675,
+      "durationMs": 89
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 656,
+      "costUsd": 0.007195,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 333,
+      "outputTokens": 777,
+      "costUsd": 0.0086025,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 654,
+      "costUsd": 0.00734,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 722,
+      "costUsd": 0.007855,
+      "durationMs": 110
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2840,
+      "outputTokens": 304,
+      "costUsd": 0.01014,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 668,
+      "costUsd": 0.007515,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 612,
+      "costUsd": 0.0069175,
+      "durationMs": 161
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3414,
+      "outputTokens": 103,
+      "costUsd": 0.009564999999999999,
+      "durationMs": 91
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 755,
+      "costUsd": 0.008385,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2735,
+      "outputTokens": 309,
+      "costUsd": 0.009927499999999999,
+      "durationMs": 113
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3414,
+      "outputTokens": 103,
+      "costUsd": 0.009564999999999999,
+      "durationMs": 152
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2823,
+      "outputTokens": 301,
+      "costUsd": 0.0100675,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3314,
+      "outputTokens": 107,
+      "costUsd": 0.009355,
+      "durationMs": 106
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3414,
+      "outputTokens": 103,
+      "costUsd": 0.009564999999999999,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3445,
+      "outputTokens": 102,
+      "costUsd": 0.0096325,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3314,
+      "outputTokens": 107,
+      "costUsd": 0.009355,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 1060,
+      "costUsd": 0.011235,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3445,
+      "outputTokens": 102,
+      "costUsd": 0.0096325,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3314,
+      "outputTokens": 107,
+      "costUsd": 0.009355,
+      "durationMs": 100
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 760,
+      "costUsd": 0.008400000000000001,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3445,
+      "outputTokens": 102,
+      "costUsd": 0.0096325,
+      "durationMs": 85
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 253,
+      "outputTokens": 759,
+      "costUsd": 0.0082225,
+      "durationMs": 88
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 855,
+      "costUsd": 0.009385000000000001,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 639,
+      "costUsd": 0.0071874999999999994,
+      "durationMs": 105
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 251,
+      "outputTokens": 1074,
+      "costUsd": 0.011367500000000001,
+      "durationMs": 113
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 333,
+      "outputTokens": 774,
+      "costUsd": 0.0085725,
+      "durationMs": 104
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3464,
+      "outputTokens": 319,
+      "costUsd": 0.011850000000000001,
+      "durationMs": 132
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 317,
+      "outputTokens": 929,
+      "costUsd": 0.0100825,
+      "durationMs": 137
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3003,
+      "outputTokens": 291,
+      "costUsd": 0.0104175,
+      "durationMs": 83
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 331,
+      "outputTokens": 802,
+      "costUsd": 0.0088475,
+      "durationMs": 77
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4104,
+      "outputTokens": 108,
+      "costUsd": 0.01134,
+      "durationMs": 148
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3563,
+      "outputTokens": 115,
+      "costUsd": 0.0100575,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3573,
+      "outputTokens": 322,
+      "costUsd": 0.0121525,
+      "durationMs": 47
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4104,
+      "outputTokens": 108,
+      "costUsd": 0.01134,
+      "durationMs": 100
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3563,
+      "outputTokens": 115,
+      "costUsd": 0.0100575,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4165,
+      "outputTokens": 101,
+      "costUsd": 0.011422500000000002,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4104,
+      "outputTokens": 108,
+      "costUsd": 0.01134,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3563,
+      "outputTokens": 115,
+      "costUsd": 0.0100575,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4165,
+      "outputTokens": 101,
+      "costUsd": 0.011422500000000002,
+      "durationMs": 92
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 251,
+      "outputTokens": 964,
+      "costUsd": 0.010267499999999999,
+      "durationMs": 162
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 251,
+      "outputTokens": 828,
+      "costUsd": 0.008907499999999999,
+      "durationMs": 114
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4165,
+      "outputTokens": 101,
+      "costUsd": 0.011422500000000002,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 317,
+      "outputTokens": 881,
+      "costUsd": 0.0096025,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 317,
+      "outputTokens": 963,
+      "costUsd": 0.0104225,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 251,
+      "outputTokens": 946,
+      "costUsd": 0.0100875,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 331,
+      "outputTokens": 767,
+      "costUsd": 0.0084975,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 331,
+      "outputTokens": 912,
+      "costUsd": 0.0099475,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 317,
+      "outputTokens": 969,
+      "costUsd": 0.0104825,
+      "durationMs": 160
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3328,
+      "outputTokens": 218,
+      "costUsd": 0.010499999999999999,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3512,
+      "outputTokens": 330,
+      "costUsd": 0.01208,
+      "durationMs": 108
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3816,
+      "outputTokens": 116,
+      "costUsd": 0.0107,
+      "durationMs": 111
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 331,
+      "outputTokens": 949,
+      "costUsd": 0.0103175,
+      "durationMs": 141
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4112,
+      "outputTokens": 103,
+      "costUsd": 0.01131,
+      "durationMs": 78
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3816,
+      "outputTokens": 116,
+      "costUsd": 0.0107,
+      "durationMs": 84
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3655,
+      "outputTokens": 309,
+      "costUsd": 0.012227499999999999,
+      "durationMs": 81
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4112,
+      "outputTokens": 103,
+      "costUsd": 0.01131,
+      "durationMs": 107
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3816,
+      "outputTokens": 116,
+      "costUsd": 0.0107,
+      "durationMs": 158
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4234,
+      "outputTokens": 121,
+      "costUsd": 0.011795,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4112,
+      "outputTokens": 103,
+      "costUsd": 0.01131,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 253,
+      "outputTokens": 836,
+      "costUsd": 0.0089925,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4234,
+      "outputTokens": 121,
+      "costUsd": 0.011795,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 254,
+      "outputTokens": 844,
+      "costUsd": 0.009075,
+      "durationMs": 156
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 319,
+      "outputTokens": 705,
+      "costUsd": 0.0078475,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 4234,
+      "outputTokens": 121,
+      "costUsd": 0.011795,
+      "durationMs": 95
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 648,
+      "costUsd": 0.007280000000000001,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 333,
+      "outputTokens": 1000,
+      "costUsd": 0.0108325,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 334,
+      "outputTokens": 866,
+      "costUsd": 0.009495000000000002,
+      "durationMs": 44
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 255,
+      "outputTokens": 911,
+      "costUsd": 0.0097475,
+      "durationMs": 174
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3304,
+      "outputTokens": 246,
+      "costUsd": 0.01072,
+      "durationMs": 103
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3092,
+      "outputTokens": 295,
+      "costUsd": 0.010680000000000002,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 320,
+      "outputTokens": 597,
+      "costUsd": 0.00677,
+      "durationMs": 106
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3819,
+      "outputTokens": 102,
+      "costUsd": 0.0105675,
+      "durationMs": 94
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 335,
+      "outputTokens": 868,
+      "costUsd": 0.0095175,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3657,
+      "outputTokens": 101,
+      "costUsd": 0.0101525,
+      "durationMs": 124
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3819,
+      "outputTokens": 102,
+      "costUsd": 0.0105675,
+      "durationMs": 100
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3129,
+      "outputTokens": 329,
+      "costUsd": 0.011112499999999999,
+      "durationMs": 92
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3657,
+      "outputTokens": 101,
+      "costUsd": 0.0101525,
+      "durationMs": 97
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3819,
+      "outputTokens": 102,
+      "costUsd": 0.0105675,
+      "durationMs": 98
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3724,
+      "outputTokens": 104,
+      "costUsd": 0.010349999999999998,
+      "durationMs": 111
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3657,
+      "outputTokens": 101,
+      "costUsd": 0.0101525,
+      "durationMs": 118
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3724,
+      "outputTokens": 104,
+      "costUsd": 0.010349999999999998,
+      "durationMs": 99
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3724,
+      "outputTokens": 104,
+      "costUsd": 0.010349999999999998,
+      "durationMs": 46
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 252,
+      "outputTokens": 439,
+      "costUsd": 0.00502,
+      "durationMs": 170150
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 252,
+      "outputTokens": 393,
+      "costUsd": 0.004560000000000001,
+      "durationMs": 170128
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 252,
+      "outputTokens": 457,
+      "costUsd": 0.005200000000000001,
+      "durationMs": 170064
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3935,
+      "outputTokens": 86,
+      "costUsd": 0.0106975,
+      "durationMs": 178142
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3935,
+      "outputTokens": 86,
+      "costUsd": 0.0106975,
+      "durationMs": 44
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 3935,
+      "outputTokens": 86,
+      "costUsd": 0.0106975,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 318,
+      "outputTokens": 262,
+      "costUsd": 0.0034150000000000005,
+      "durationMs": 42089
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 317,
+      "outputTokens": 196,
+      "costUsd": 0.0027524999999999997,
+      "durationMs": 42060
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 317,
+      "outputTokens": 253,
+      "costUsd": 0.0033225,
+      "durationMs": 42050
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 332,
+      "outputTokens": 746,
+      "costUsd": 0.00829,
+      "durationMs": 110168
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 332,
+      "outputTokens": 667,
+      "costUsd": 0.0075,
+      "durationMs": 148164
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 332,
+      "outputTokens": 800,
+      "costUsd": 0.008830000000000001,
+      "durationMs": 212218
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2179,
+      "outputTokens": 283,
+      "costUsd": 0.0082775,
+      "durationMs": 130085
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1984,
+      "outputTokens": 317,
+      "costUsd": 0.00813,
+      "durationMs": 118077
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2224,
+      "outputTokens": 251,
+      "costUsd": 0.008069999999999999,
+      "durationMs": 68054
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2571,
+      "outputTokens": 111,
+      "costUsd": 0.0075375,
+      "durationMs": 32063
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2571,
+      "outputTokens": 111,
+      "costUsd": 0.0075375,
+      "durationMs": 49
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2571,
+      "outputTokens": 111,
+      "costUsd": 0.0075375,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2732,
+      "outputTokens": 131,
+      "costUsd": 0.00814,
+      "durationMs": 74062
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2732,
+      "outputTokens": 131,
+      "costUsd": 0.00814,
+      "durationMs": 42
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2732,
+      "outputTokens": 131,
+      "costUsd": 0.00814,
+      "durationMs": 43
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2745,
+      "outputTokens": 106,
+      "costUsd": 0.0079225,
+      "durationMs": 44065
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2745,
+      "outputTokens": 106,
+      "costUsd": 0.0079225,
+      "durationMs": 45
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2745,
+      "outputTokens": 106,
+      "costUsd": 0.0079225,
+      "durationMs": 42
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 7242,
+      "outputTokens": 348,
+      "costUsd": 0.021585,
+      "durationMs": 52053
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5520,
+      "outputTokens": 428,
+      "costUsd": 0.01808,
+      "durationMs": 100064
+    }
+  ],
+  "totalCostUsd": 4.663623,
+  "skillIndexTokens": 537,
+  "partialOverlapPatterns": [
+    {
+      "patternId": "ordered-locator-fallback-positional-invariant",
+      "title": "Ordered locator fallback ending in positional invariant",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "title": "Register waitForResponse before goto, not networkidle",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    }
+  ],
+  "routingIndex": {
+    "version": 1,
+    "antiTriggers": [
+      "The relevant data arrives over a websocket or polling loop with no single discrete…",
+      "Column/button order is user-configurable, so the positional invariant does not hold",
+      "The page state is rendered server-side or synchronously from the initial document,…",
+      "Markup is uniform — one semantic selector suffices"
+    ],
+    "antiTriggerSummary": "Pattern exclusions (review per pattern): The relevant data arrives over a websocket or polling loop with no single discrete…; when Column/button order is user-configurable, so the positional invariant does not hold; when The page state is rendered server-side or synchronously from the initial document,…; when Markup is uniform — one semantic selector suffices",
+    "patterns": [
+      {
+        "patternId": "ordered-locator-fallback-positional-invariant",
+        "title": "Ordered locator fallback ending in positional invariant",
+        "reference": "references/patterns/01-ordered-locator-fallback-positional-invariant.md",
+        "routes": [
+          {
+            "antiTrigger": "Markup is uniform — one semantic selector suffices",
+            "clause": "Markup is uniform — one semantic selector suffices",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Column/button order is user-configurable, so the positional invariant does not hold",
+            "clause": "Column/button order is user-configurable, so the positional invariant does not hold",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      },
+      {
+        "patternId": "wait-on-response-not-networkidle",
+        "title": "Register waitForResponse before goto, not networkidle",
+        "reference": "references/patterns/02-wait-on-response-not-networkidle.md",
+        "routes": [
+          {
+            "antiTrigger": "The page state is rendered server-side or synchronously from the initial document,…",
+            "clause": "The page state is rendered server-side or synchronously from the initial document,…",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "The relevant data arrives over a websocket or polling loop with no single discrete…",
+            "clause": "The relevant data arrives over a websocket or polling loop with no single discrete…",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "name": "./misc",
+      "files": 17,
+      "candidates": 8,
+      "grounded": 7,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "frontend/e2e",
+      "files": 21,
+      "candidates": 6,
+      "grounded": 6,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "frontend/src",
+      "files": 36,
+      "candidates": 7,
+      "grounded": 6,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "internal/calling",
+      "files": 8,
+      "candidates": 6,
+      "grounded": 6,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "internal/handlers",
+      "files": 13,
+      "candidates": 7,
+      "grounded": 4,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "internal/websocket",
+      "files": 3,
+      "candidates": 3,
+      "grounded": 3,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "pkg/whatsapp",
+      "files": 3,
+      "candidates": 21,
+      "grounded": 0,
+      "dropped": 12,
+      "gapPass": {
+        "attempted": true,
+        "newCandidates": 7,
+        "newGrounded": 0,
+        "stillZero": true
+      }
+    }
+  ],
+  "graveyardScannedDepth": 150,
+  "corridors": [
+    {
+      "entrypoint": "internal/handlers/widgets.go:360 UpdateWidget",
+      "via": "integration_test",
+      "hops": 3,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:360 UpdateWidget",
+      "via": "integration_test",
+      "hops": 2,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:726 GetAllWidgetsData",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:690 GetWidgetData",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:726 GetAllWidgetsData",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:690 GetWidgetData",
+      "via": "integration_test",
+      "hops": 5,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:202 CreateWidget",
+      "via": "integration_test",
+      "hops": 3,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:726 GetAllWidgetsData",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:690 GetWidgetData",
+      "via": "integration_test",
+      "hops": 4,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:202 CreateWidget",
+      "via": "integration_test",
+      "hops": 2,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:726 GetAllWidgetsData",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    },
+    {
+      "entrypoint": "internal/handlers/widgets.go:690 GetWidgetData",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "internal/handlers/widgets.go"
+      ]
+    }
+  ],
+  "keptNoveltyAudits": [
+    {
+      "patternId": "ordered-locator-fallback-positional-invariant",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 3,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "The ordered semantic locator chain is standard, but the final fallback is not: when every semantic signal fails, the candidate relies on this app's positional invariant — edit is always the second-to-last action button, delete the last — instead of erroring on ambiguity as all baselines do. That layout invariant is a project-specific fact an agent would not derive unaided, and it transfers to any UI with a stable row-action ordering.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "A table row's last cell contains three unlabeled icon buttons in layout order [duplicate, edit, delete]: bare SVG buttons with no accessible name, no aria-label/title/data-icon/data-action, and no href containing /edit (Edit is a button, not a link), and no aria-haspopup menu. The test calls clickRowAction(row, 'edit'). Baseline 1's chain (data-action, accessible-name synonyms, role+href, icon title/data-icon, structural delete form) matches nothing and returns ErrNotFound after its deadline; Baseline 2 likewise exhausts name, href, dropdown, and icon-signature strategies and errors 'not found in any shape'. The repo mechanism reaches Strategy 3, computes editIndex = buttonCount-2 = 1 for 3 buttons, and clicks the Edit button, so the edit flow proceeds.",
+          "violatedInvariant": "clickRowAction must actuate the requested logical action (Edit) on the target row when that action is present in the row; the baseline leaves a present action unreachable.",
+          "corroboration": "none"
+        }
+      }
+    },
+    {
+      "patternId": "wait-on-response-not-networkidle",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "Baselines await the response or poll conditions, but Baseline 1 registers WaitForResponse after Goto and none names the networkidle trap: a lazy view can fire its GET after the network looks idle. The candidate's before-navigation registration ordering plus method+URL+ok predicate is the non-obvious boundary rule an agent otherwise breaks; the excerpt confirms the failure mode. Standard primitives, so capped at 3.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "Seeded queue holds 3 transfers; the test asserts the loaded state (counter 3, pick button enabled) and, in the empty-queue variant, counter 0 with the button disabled. Interleaving: the cached SPA shell mounts the lazy transfers view during navigation and fires GET /api/chatbot/transfers, which the local seeded backend answers in ~15ms, before the load event resolves page.goto(). Baseline 1 then registers WaitForResponse after Goto and misses the already-completed response, timing out at 5s on a healthy app. Polling baselines read the initial empty store (counter 0, button disabled) on their first poll: a waitFor(counter==0) condition is satisfied immediately, so the empty-queue assertions pass against pre-load state even though the GET returns 3 transfers 15ms later — a false green. The repo mechanism registers waitForResponse (URL contains /api/chatbot/transfers, GET, ok) before goto, captures that fast response, and only then asserts, so both variants are judged against loaded state.",
+          "violatedInvariant": "Assertions on counters and button-enabled state must be evaluated against the post-GET loaded state, never against the initially empty store or a missed response event.",
+          "corroboratingTest": "frontend/e2e/tests/chatbot/queue-pickup.spec.ts",
+          "corroboration": "reference_found"
+        }
+      }
+    }
+  ]
+}
