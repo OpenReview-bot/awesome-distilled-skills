@@ -108,7 +108,7 @@
   },
   "costs": [],
   "totalCostUsd": 0,
-  "skillIndexTokens": 603,
+  "skillIndexTokens": 456,
   "pilotAudit": {
     "costNote": "Provider token and cost metering is not available for this executor: no codex CLI and no metered model API was used. totalCostUsd is zero because nothing was billed to a provider, not because the work was free; input and output token counts for each stage are recorded in tokenUsage.",
     "executor": "A single Instinct task sub-agent performed the two model stages (pattern mining and the novelty audit) itself. Stages 1-2 (ingest, deterministic signal extraction), the disk grounder and the Stage 5 compiler are distill-anything's own code, unmodified except for the pattern-table column fix noted below.",
