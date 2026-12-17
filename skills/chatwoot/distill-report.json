@@ -1,0 +1,1646 @@
+{
+  "version": "1.0",
+  "tool": "distill-anything",
+  "provider": "codex",
+  "profile": {
+    "source": "https://github.com/chatwoot/chatwoot",
+    "sourceKey": "9c81aec0c5c2ca62176ed42ce0ceb0b39f5e06a900100b2fc7c810d451c9a44f",
+    "repoName": "chatwoot",
+    "skillSlug": "chatwoot",
+    "commitSha": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+    "worktreeStatus": "clean",
+    "worktreeDirty": false,
+    "dirtyFiles": [],
+    "subpath": ".",
+    "analyzedAt": "2026-12-17T07:53:16.064Z",
+    "primaryLanguage": "javascript",
+    "languages": [
+      {
+        "language": "javascript",
+        "fileCount": 1301,
+        "loc": 162710,
+        "sharePercent": 99.2
+      },
+      {
+        "language": "typescript",
+        "fileCount": 21,
+        "loc": 1051,
+        "sharePercent": 0.6
+      },
+      {
+        "language": "python",
+        "fileCount": 1,
+        "loc": 217,
+        "sharePercent": 0.1
+      }
+    ],
+    "totalFilesScanned": 1339,
+    "skippedOversizedFiles": [],
+    "maturity": {
+      "classification": "production",
+      "hasCiWorkflows": true,
+      "hasBenchmarks": false,
+      "hasStrictTyping": false,
+      "testToSourceRatio": 0.89,
+      "experimentalMarkersPerKloc": 0.04
+    }
+  },
+  "outputPath": "/home/hatch/workspace/projects/distill-program/runs/2026-12-17/out-chatwoot/chatwoot",
+  "groundingMode": "verified_disk",
+  "signalBudgets": {
+    "total": 240000,
+    "commits": 60000,
+    "tests": 40000,
+    "docs": 20000,
+    "maxFiles": 160
+  },
+  "gitHistory": {
+    "depth": 148,
+    "hotspotFiles": [
+      {
+        "path": "app/javascript/shared/helpers/MessageFormatter.js",
+        "churn": 3,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/dashboard/api/integrations.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/dashboard/store/modules/conversations/actions.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/dashboard/store/modules/conversations/helpers.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/dashboard/store/modules/conversationWatchers.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/dashboard/store/modules/integrations.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/sdk/IFrameHelper.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": "app/javascript/widget/helpers/urlParamsHelper.js",
+        "churn": 2,
+        "complexity": 0
+      },
+      {
+        "path": ".github/scripts/ghsa_linear_sync.py",
+        "churn": 1,
+        "complexity": 14.746543778801843
+      },
+      {
+        "path": "app/javascript/dashboard/composables/useAbortableRequest.js",
+        "churn": 1,
+        "complexity": 1.5873015873015872
+      }
+    ]
+  },
+  "minNovelty": 3,
+  "noveltyGateSkipped": false,
+  "semanticGroundingSkipped": false,
+  "breakageProofSkipped": false,
+  "semanticGroundingNotes": [
+    {
+      "patternId": "natural-key-existence-check-idempotent-sync",
+      "title": "Idempotent cross-system sync via natural-key existence probe before create",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The excerpts show the full claimed mechanism: linear_issue_exists probes Linear for a title containing the GHSA id, main skips creation when it matches, creates issues titled '[ghsa_id] summary' otherwise, wraps each advisory in its own try/except, and returns exit code 1 when the failed counter is non-zero."
+    },
+    {
+      "patternId": "best-effort-notification-isolation",
+      "title": "Best-effort notification side effects isolated from core-write failure accounting",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: Both post_slack and post_discord wrap their webhook POST in try/except requests.RequestException: pass with timeout=10, while main's per-advisory handler increments the failed counter on core errors and returns 1 when failed > 0, exactly the claimed isolation between advisory notifications and core failure accounting."
+    },
+    {
+      "patternId": "sparse-payload-fallback-chain-normalization",
+      "title": "Ordered fallback chains normalize sparse third-party payloads at the boundary",
+      "justification": "The excerpt shows reporter_login's reporter-first fallback chain to 'unknown', cvss_score returning 'n/a', and build_description substituting 'n/a' and 'No description provided.', matching most of the claim. The SEVERITY_PRIORITY.get(severity, 3) mapping is not within lines 43-138, so that one element is unevidenced here."
+    },
+    {
+      "patternId": "shared-vite-alias-map-single-source",
+      "title": "Single shared Vite alias map imported by every app entry config",
+      "justification": "The full vite.shared.ts excerpt confirms one exported aliases object resolving all shared roots with path.resolve and pinning vue to the esm-bundler build. It contains no importing app config, so the claim that every entry config imports this single map remains unevidenced by the cited code."
+    },
+    {
+      "patternId": "server-cache-key-validated-indexeddb-cache",
+      "title": "Server cache-key validation gates an IndexedDB read-through cache",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The excerpt shows the complete mechanism: /cache_keys is fetched, validateCacheKey gates serving IndexedDB rows via marshallData, mismatch or empty store triggers refetchAndCommit which replaces rows and stores the new key, and IDB init failure falls back to getFromNetwork."
+    },
+    {
+      "patternId": "route-derived-tenant-resolution-for-singleton-clients",
+      "title": "Tenant resolved from the route at read time for module-singleton API clients",
+      "justification": "The excerpt shows the dataManager getter resolving this.accountIdFromRoute at read time and recreating the DataManager on account change, plus account-scoped cache_keys URLs built from the same getter. The pathname parsing inside accountIdFromRoute, baseUrl composition, and DataManager's cw-store-${accountId} naming are in ApiClient.js/DataManager.js, which are not part of this excerpt."
+    },
+    {
+      "patternId": "latest-wins-abortable-request-ownership",
+      "title": "Latest-wins request cancellation with ownership-guarded shared state",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The full composable shows run() aborting the previous controller before starting, abort-shaped errors resolving to onAbort while real errors rethrow, the finally block clearing shared state only for the latest controller, and onScopeDispose cancelling in-flight work — the complete claimed mechanism."
+    },
+    {
+      "patternId": "websocket-reconnect-polling-with-presence-heartbeat",
+      "title": "Reconnect polling loop with presence heartbeat over a realtime socket",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The excerpt shows the recursive presence heartbeat, the disconnected callback setting the static isDisconnected flag and starting the reconnect timer, checkConnection verifying isOpen() before firing onReconnect, and the isAValidEvent gate on incoming events — the full claimed mechanism."
+    },
+    {
+      "patternId": "dual-framework-store-factory-from-one-crud-spec",
+      "title": "One CRUD spec generating both Vuex and Pinia stores for gradual migration",
+      "justification": "The excerpts show the shared createInitialState/createGetters, generateMutationTypes, Vuex mutations, Pinia CRUD actions, and createStore dispatching on type with a vuex default. The createVuexStore/createPiniaStore bodies that assemble these shared pieces into each framework's store are largely outside the cited ranges, so the 'shared verbatim' assembly is only partly evidenced."
+    },
+    {
+      "patternId": "sla-status-reconciles-live-timers-with-recorded-miss-events",
+      "title": "SLA status reconciles live timers with recorded miss events",
+      "justification": "These tests evidence the core reconciliation: a recorded NRT miss keeps isSlaMissed true after a response and with a new active timer, with the threshold derived from the recorded event time (30m). The claim's due-time threshold case, ISO-string normalization, at-due-time boundary, and null handling are tested outside lines 169-263."
+    },
+    {
+      "patternId": "two-channel-signup-rendezvous-either-order",
+      "title": "Two-channel signup rendezvous resolving in either arrival order",
+      "justification": "Lines 52-153 evidence both arrival orders resolving to combined credentials, coexistence completion, phone_number_id defaulting, and login cancellation resolving null. The cancel-with-error rejection, invalid-FINISH rejection, non-terminal pending behavior, in-flight guard, and listener cleanup are tested after line 153."
+    },
+    {
+      "patternId": "polymorphic-assignee-filter-semantics",
+      "title": "Filter semantics for polymorphic assignees: presence vs identity",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The tests evidence the full semantics: is_present matches AgentBot-owned conversations, equal_to and not_equal_to against a human id both exclude AgentBot/Captain-owned conversations, and a null assignee fails equal_to but matches not_equal_to — exactly the presence-vs-identity split claimed."
+    },
+    {
+      "patternId": "allowlist-validated-image-sizing-params",
+      "title": "Allowlist-validated image sizing from untrusted URL parameters",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The tests evidence the full allowlist: 1px and 2000px bounds are accepted, out-of-range/unitless/wrong-unit/encoded-injection values emit no style attribute, width is preferred over height with fallback to a valid height, and relative image URLs are sized — matching the claim."
+    },
+    {
+      "patternId": "structure-preserving-sanitized-html-to-text",
+      "title": "Structure-preserving sanitized HTML-to-text for quoted email",
+      "justification": "Partial on the cited excerpt; kept after widened-context pass: The tests evidence every claimed behavior: block and br elements become line breaks, style/script content and onerror/onclick handlers are dropped, links become markdown with encoded URLs (label-only when matching, javascript: neutralized), blockquote nesting becomes '> ' markers, and null input returns an empty string."
+    }
+  ],
+  "totalCandidatesExtracted": 16,
+  "groundingFailures": 0,
+  "patternsKept": 1,
+  "patternsDropped": [
+    {
+      "patternId": "sparse-payload-fallback-chain-normalization",
+      "title": "Ordered fallback chains normalize sparse third-party payloads at the boundary",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The excerpt shows reporter_login's reporter-first fallback chain to 'unknown', cvss_score returning 'n/a', and build_description substituting 'n/a' and 'No description provided.', matching most of the claim. The SEVERITY_PRIORITY.get(severity, 3) mapping is not within lines 43-138, so that one element is unevidenced here."
+    },
+    {
+      "patternId": "shared-vite-alias-map-single-source",
+      "title": "Single shared Vite alias map imported by every app entry config",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The full vite.shared.ts excerpt confirms one exported aliases object resolving all shared roots with path.resolve and pinning vue to the esm-bundler build. It contains no importing app config, so the claim that every entry config imports this single map remains unevidenced by the cited code."
+    },
+    {
+      "patternId": "route-derived-tenant-resolution-for-singleton-clients",
+      "title": "Tenant resolved from the route at read time for module-singleton API clients",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The excerpt shows the dataManager getter resolving this.accountIdFromRoute at read time and recreating the DataManager on account change, plus account-scoped cache_keys URLs built from the same getter. The pathname parsing inside accountIdFromRoute, baseUrl composition, and DataManager's cw-store-${accountId} naming are in ApiClient.js/DataManager.js, which are not part of this excerpt."
+    },
+    {
+      "patternId": "dual-framework-store-factory-from-one-crud-spec",
+      "title": "One CRUD spec generating both Vuex and Pinia stores for gradual migration",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): The excerpts show the shared createInitialState/createGetters, generateMutationTypes, Vuex mutations, Pinia CRUD actions, and createStore dispatching on type with a vuex default. The createVuexStore/createPiniaStore bodies that assemble these shared pieces into each framework's store are largely outside the cited ranges, so the 'shared verbatim' assembly is only partly evidenced."
+    },
+    {
+      "patternId": "sla-status-reconciles-live-timers-with-recorded-miss-events",
+      "title": "SLA status reconciles live timers with recorded miss events",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): These tests evidence the core reconciliation: a recorded NRT miss keeps isSlaMissed true after a response and with a new active timer, with the threshold derived from the recorded event time (30m). The claim's due-time threshold case, ISO-string normalization, at-due-time boundary, and null handling are tested outside lines 169-263."
+    },
+    {
+      "patternId": "two-channel-signup-rendezvous-either-order",
+      "title": "Two-channel signup rendezvous resolving in either arrival order",
+      "stage": "semantic_grounding",
+      "reason": "Cited code only partially supports the claimed mechanism (widened-context pass also partial): Lines 52-153 evidence both arrival orders resolving to combined credentials, coexistence completion, phone_number_id defaulting, and login cancellation resolving null. The cancel-with-error rejection, invalid-FINISH rejection, non-terminal pending behavior, in-flight guard, and listener cleanup are tested after line 153."
+    },
+    {
+      "patternId": "natural-key-existence-check-idempotent-sync",
+      "title": "Idempotent cross-system sync via natural-key existence probe before create",
+      "stage": "novelty_gate",
+      "reason": "Probe-before-create on a natural key is the standard upsert-emulation idiom for search-only APIs. All baselines implement title-embedded GHSA probing, per-item isolation, counters, and exit-code signaling; the hardened baseline adds race defenses the candidate lacks.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": ".github/scripts/ghsa_linear_sync.py",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 216,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": ".github/scripts/ghsa_linear_sync.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": ".github/scripts/ghsa_linear_sync.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "link-header-pagination-params-reset",
+      "title": "Link-header pagination that clears initial query params after the first page",
+      "stage": "novelty_gate",
+      "reason": "All three baselines already implement RFC 5988 Link pagination with params sent only on the first request and next URLs used verbatim, including Baseline 1's explicit params=null move. The excerpt (ghsa_linear_sync.py:32-48) is a plain while loop simpler than the baselines, so the candidate adds nothing beyond standard practice.",
+      "noveltyScore": 1,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          1,
+          1,
+          1
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": ".github/scripts/ghsa_linear_sync.py",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 216,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": ".github/scripts/ghsa_linear_sync.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": ".github/scripts/ghsa_linear_sync.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "best-effort-notification-isolation",
+      "title": "Best-effort notification side effects isolated from core-write failure accounting",
+      "stage": "novelty_gate",
+      "reason": "Isolating best-effort notifications from core-write failure accounting is standard failure-domain practice. Every baseline implements swallowed webhook errors with short timeouts plus counter/exit-code accounting for core failures, leaving no delta for the candidate.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": ".github/scripts/ghsa_linear_sync.py",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 216,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": ".github/scripts/ghsa_linear_sync.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": ".github/scripts/ghsa_linear_sync.py: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "server-cache-key-validated-indexeddb-cache",
+      "title": "Server cache-key validation gates an IndexedDB read-through cache",
+      "stage": "novelty_gate",
+      "reason": "Baselines 1 and 3 independently implement the identical mechanism: per-account IndexedDB gated by a /cache_keys per-model token, envelope reshaping, refetch-replace on mismatch, network fallback on IDB failure. The excerpt (CacheEnabledApiClient.js:53-65) adds no mechanism beyond this textbook validated read-through cache, so the adversarial case (5/5) holds.",
+      "noveltyScore": 1,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 5,
+        "judgeScores": [
+          1,
+          1,
+          1
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 112,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "app/javascript/dashboard/api/CacheEnabledApiClient.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": "app/javascript/dashboard/api/CacheEnabledApiClient.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "latest-wins-abortable-request-ownership",
+      "title": "Latest-wins request cancellation with ownership-guarded shared state",
+      "stage": "novelty_gate",
+      "reason": "AbortController latest-wins with an ownership-guarded finally is the standard replace-semantics idiom (switchMap analogue). The direct and hardened baselines implement the full mechanism including the controller-identity guard, so the candidate adds nothing beyond an idiomatic senior baseline.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/javascript/dashboard/composables/useAbortableRequest.js",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 62,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "app/javascript/dashboard/composables/useAbortableRequest.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": "app/javascript/dashboard/composables/useAbortableRequest.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "websocket-reconnect-polling-with-presence-heartbeat",
+      "title": "Reconnect polling loop with presence heartbeat over a realtime socket",
+      "stage": "novelty_gate",
+      "reason": "Baseline 1 implements the candidate's exact mechanisms — 20s presence heartbeat, disconnected flag, 1s isOpen() polling, reconnect only on verified reopen — and Baseline 3 exceeds it with backoff, resync, and dedupe. The excerpt (BaseActionCableConnector.js:50-61) is a routine instance of standard realtime-client practice, so the adversarial case (4/5) holds.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.538,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/javascript/shared/helpers/BaseActionCableConnector.js",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 96,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "app/javascript/shared/helpers/BaseActionCableConnector.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": "app/javascript/shared/helpers/BaseActionCableConnector.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "version-gated-selective-cache-invalidation-on-upgrade",
+      "title": "Version-gated selective invalidation inside an IndexedDB upgrade",
+      "stage": "novelty_gate",
+      "reason": "Version-gated per-model clearing with paired cache-key deletion is the standard IndexedDB migration technique, and all baselines implement it including the key-pairing invariant. The candidate contributes no mechanism beyond the senior baselines.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.576,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/javascript/dashboard/helper/CacheHelper/DataManager.js",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 94,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "app/javascript/dashboard/helper/CacheHelper/DataManager.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": "app/javascript/dashboard/helper/CacheHelper/DataManager.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    },
+    {
+      "patternId": "allowlist-validated-image-sizing-params",
+      "title": "Allowlist-validated image sizing from untrusted URL parameters",
+      "stage": "novelty_gate",
+      "reason": "Strict allowlist validation (integer-px shape, 1-2000 range, ignore-don't-sanitize, per-field fallback) is standard injection defense. All baselines implement it including encoded-payload rejection and width/height fallback, leaving no delta beyond senior practice.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      }
+    },
+    {
+      "patternId": "structure-preserving-sanitized-html-to-text",
+      "title": "Structure-preserving sanitized HTML-to-text for quoted email",
+      "stage": "novelty_gate",
+      "reason": "Allowlist-sanitize then structurally walk the DOM (blocks to newlines, links to markdown, blockquote depth markers, dangerous schemes dropped) is the standard untrusted-HTML pipeline. The direct baseline reproduces every convention the candidate claims, including label-collapse and mailto handling.",
+      "noveltyScore": 2,
+      "noveltyDetail": {
+        "baselineCount": 3,
+        "adversaryStrength": 4,
+        "judgeScores": [
+          2,
+          2,
+          2
+        ],
+        "aggregation": "median"
+      },
+      "structuralPrefilter": {
+        "similarity": 0.558,
+        "verdict": "pass"
+      },
+      "evolution": {
+        "files": [
+          {
+            "filePath": "app/javascript/dashboard/helper/specs/quotedEmailHelper.spec.js",
+            "commits": [
+              {
+                "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+                "date": "2026-11-26",
+                "insertions": 517,
+                "deletions": 0
+              }
+            ],
+            "fixSubjectCount": 1,
+            "summary": "app/javascript/dashboard/helper/specs/quotedEmailHelper.spec.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+          }
+        ],
+        "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+        "summary": "app/javascript/dashboard/helper/specs/quotedEmailHelper.spec.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+      }
+    }
+  ],
+  "evidenceCounts": {
+    "source": 0,
+    "test": 1,
+    "corroborated": 0
+  },
+  "operatingConstraints": [
+    "Multi-surface frontend (dashboard, widget, survey, v3) built with Vite from one app/javascript tree",
+    "Security triage automation runs unattended on a schedule against GitHub, Linear, Discord, and Slack APIs",
+    "Advisory payloads from GitHub are sparse and inconsistently populated across records",
+    "Multi-tenant: requests and caches are scoped to the account id in the /app/accounts/:id route",
+    "Reference lists (inboxes, labels, teams) are read constantly but change rarely"
+  ],
+  "transferableRules": [
+    {
+      "patternId": "polymorphic-assignee-filter-semantics",
+      "rule": "For polymorphic owners, gate identity comparisons on owner type: presence checks span all types, but equal/not-equal against a specific identity excludes other types entirely."
+    }
+  ],
+  "costs": [
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 43408,
+      "outputTokens": 4046,
+      "costUsd": 0.14898,
+      "durationMs": 106
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 855,
+      "outputTokens": 102,
+      "costUsd": 0.0031575,
+      "durationMs": 24049
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2064,
+      "outputTokens": 89,
+      "costUsd": 0.00605,
+      "durationMs": 42049
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 811,
+      "outputTokens": 78,
+      "costUsd": 0.0028074999999999997,
+      "durationMs": 42049
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 866,
+      "outputTokens": 97,
+      "costUsd": 0.003135,
+      "durationMs": 40053
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1897,
+      "outputTokens": 92,
+      "costUsd": 0.0056625,
+      "durationMs": 50089
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 860,
+      "outputTokens": 95,
+      "costUsd": 0.0031000000000000003,
+      "durationMs": 40134
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1564,
+      "outputTokens": 92,
+      "costUsd": 0.00483,
+      "durationMs": 40084
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 775,
+      "outputTokens": 88,
+      "costUsd": 0.0028174999999999997,
+      "durationMs": 52068
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 775,
+      "outputTokens": 84,
+      "costUsd": 0.0027775,
+      "durationMs": 56056
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 160315,
+      "outputTokens": 3704,
+      "costUsd": 0.43782750000000004,
+      "durationMs": 344141
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 729,
+      "outputTokens": 89,
+      "costUsd": 0.0027125,
+      "durationMs": 46060
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1218,
+      "outputTokens": 80,
+      "costUsd": 0.003845,
+      "durationMs": 38049
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 776,
+      "outputTokens": 95,
+      "costUsd": 0.00289,
+      "durationMs": 42066
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1094,
+      "outputTokens": 108,
+      "costUsd": 0.003815,
+      "durationMs": 46096
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 718,
+      "outputTokens": 94,
+      "costUsd": 0.002735,
+      "durationMs": 40062
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1103,
+      "outputTokens": 88,
+      "costUsd": 0.0036375,
+      "durationMs": 42052
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 691,
+      "outputTokens": 94,
+      "costUsd": 0.0026674999999999997,
+      "durationMs": 36049
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1172,
+      "outputTokens": 85,
+      "costUsd": 0.0037800000000000004,
+      "durationMs": 40050
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 752,
+      "outputTokens": 94,
+      "costUsd": 0.00282,
+      "durationMs": 40051
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1468,
+      "outputTokens": 107,
+      "costUsd": 0.004739999999999999,
+      "durationMs": 48050
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 651,
+      "outputTokens": 74,
+      "costUsd": 0.0023675,
+      "durationMs": 44061
+    },
+    {
+      "stage": "miner",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 51591,
+      "outputTokens": 3551,
+      "costUsd": 0.1644875,
+      "durationMs": 210147
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 589,
+      "outputTokens": 93,
+      "costUsd": 0.0024025,
+      "durationMs": 48146
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1259,
+      "outputTokens": 95,
+      "costUsd": 0.0040975,
+      "durationMs": 40161
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 615,
+      "outputTokens": 87,
+      "costUsd": 0.0024075,
+      "durationMs": 46065
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1207,
+      "outputTokens": 92,
+      "costUsd": 0.0039375,
+      "durationMs": 40100
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 570,
+      "outputTokens": 89,
+      "costUsd": 0.0023150000000000002,
+      "durationMs": 46121
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1211,
+      "outputTokens": 86,
+      "costUsd": 0.0038875000000000003,
+      "durationMs": 42158
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 582,
+      "outputTokens": 89,
+      "costUsd": 0.002345,
+      "durationMs": 42138
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1929,
+      "outputTokens": 82,
+      "costUsd": 0.0056425,
+      "durationMs": 56123
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 640,
+      "outputTokens": 94,
+      "costUsd": 0.00254,
+      "durationMs": 46080
+    },
+    {
+      "stage": "semantic_grounder",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2101,
+      "outputTokens": 92,
+      "costUsd": 0.0061725,
+      "durationMs": 36082
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 298,
+      "outputTokens": 459,
+      "costUsd": 0.005335,
+      "durationMs": 100155
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 300,
+      "outputTokens": 457,
+      "costUsd": 0.00532,
+      "durationMs": 100202
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 284,
+      "outputTokens": 467,
+      "costUsd": 0.00538,
+      "durationMs": 100203
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 294,
+      "outputTokens": 498,
+      "costUsd": 0.005715,
+      "durationMs": 100210
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 363,
+      "outputTokens": 220,
+      "costUsd": 0.0031075,
+      "durationMs": 82154
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 350,
+      "outputTokens": 183,
+      "costUsd": 0.002705,
+      "durationMs": 82189
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 359,
+      "outputTokens": 216,
+      "costUsd": 0.0030575,
+      "durationMs": 82188
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 366,
+      "outputTokens": 195,
+      "costUsd": 0.002865,
+      "durationMs": 82198
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 364,
+      "outputTokens": 486,
+      "costUsd": 0.00577,
+      "durationMs": 76132
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 374,
+      "outputTokens": 372,
+      "costUsd": 0.004654999999999999,
+      "durationMs": 76170
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 380,
+      "outputTokens": 465,
+      "costUsd": 0.005600000000000001,
+      "durationMs": 76196
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 378,
+      "outputTokens": 496,
+      "costUsd": 0.0059050000000000005,
+      "durationMs": 76262
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1963,
+      "outputTokens": 228,
+      "costUsd": 0.0071874999999999994,
+      "durationMs": 92115
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2054,
+      "outputTokens": 259,
+      "costUsd": 0.007725,
+      "durationMs": 128118
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2221,
+      "outputTokens": 221,
+      "costUsd": 0.0077625,
+      "durationMs": 148117
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2120,
+      "outputTokens": 276,
+      "costUsd": 0.00806,
+      "durationMs": 158135
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2567,
+      "outputTokens": 120,
+      "costUsd": 0.007617499999999999,
+      "durationMs": 128144
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2678,
+      "outputTokens": 112,
+      "costUsd": 0.007814999999999999,
+      "durationMs": 92167
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2567,
+      "outputTokens": 120,
+      "costUsd": 0.007617499999999999,
+      "durationMs": 85
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2678,
+      "outputTokens": 112,
+      "costUsd": 0.007814999999999999,
+      "durationMs": 75
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2567,
+      "outputTokens": 120,
+      "costUsd": 0.007617499999999999,
+      "durationMs": 65
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2678,
+      "outputTokens": 112,
+      "costUsd": 0.007814999999999999,
+      "durationMs": 101
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2760,
+      "outputTokens": 96,
+      "costUsd": 0.00786,
+      "durationMs": 70090
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2808,
+      "outputTokens": 96,
+      "costUsd": 0.007980000000000001,
+      "durationMs": 80103
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2760,
+      "outputTokens": 96,
+      "costUsd": 0.00786,
+      "durationMs": 60
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2808,
+      "outputTokens": 96,
+      "costUsd": 0.007980000000000001,
+      "durationMs": 53
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2760,
+      "outputTokens": 96,
+      "costUsd": 0.00786,
+      "durationMs": 72
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2808,
+      "outputTokens": 96,
+      "costUsd": 0.007980000000000001,
+      "durationMs": 88
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 285,
+      "outputTokens": 322,
+      "costUsd": 0.0039325,
+      "durationMs": 60103
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 280,
+      "outputTokens": 396,
+      "costUsd": 0.00466,
+      "durationMs": 68110
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 274,
+      "outputTokens": 362,
+      "costUsd": 0.004305,
+      "durationMs": 68120
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 290,
+      "outputTokens": 329,
+      "costUsd": 0.0040149999999999995,
+      "durationMs": 60134
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 351,
+      "outputTokens": 165,
+      "costUsd": 0.0025275000000000002,
+      "durationMs": 50060
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 345,
+      "outputTokens": 153,
+      "costUsd": 0.0023925,
+      "durationMs": 50055
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 339,
+      "outputTokens": 149,
+      "costUsd": 0.0023375,
+      "durationMs": 50066
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 356,
+      "outputTokens": 195,
+      "costUsd": 0.0028399999999999996,
+      "durationMs": 50065
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 360,
+      "outputTokens": 436,
+      "costUsd": 0.00526,
+      "durationMs": 60089
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 365,
+      "outputTokens": 362,
+      "costUsd": 0.0045325,
+      "durationMs": 60130
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 370,
+      "outputTokens": 346,
+      "costUsd": 0.004385,
+      "durationMs": 60129
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 354,
+      "outputTokens": 378,
+      "costUsd": 0.004665000000000001,
+      "durationMs": 60157
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1763,
+      "outputTokens": 199,
+      "costUsd": 0.0063975,
+      "durationMs": 58102
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1724,
+      "outputTokens": 211,
+      "costUsd": 0.00642,
+      "durationMs": 58091
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1594,
+      "outputTokens": 179,
+      "costUsd": 0.005775,
+      "durationMs": 58128
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1703,
+      "outputTokens": 209,
+      "costUsd": 0.006347500000000001,
+      "durationMs": 58109
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2389,
+      "outputTokens": 122,
+      "costUsd": 0.0071925,
+      "durationMs": 52244
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2327,
+      "outputTokens": 129,
+      "costUsd": 0.007107499999999999,
+      "durationMs": 52291
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2389,
+      "outputTokens": 94,
+      "costUsd": 0.0069125,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2327,
+      "outputTokens": 118,
+      "costUsd": 0.0069975,
+      "durationMs": 96
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2389,
+      "outputTokens": 94,
+      "costUsd": 0.0069125,
+      "durationMs": 57
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2327,
+      "outputTokens": 118,
+      "costUsd": 0.0069975,
+      "durationMs": 61
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2204,
+      "outputTokens": 91,
+      "costUsd": 0.0064199999999999995,
+      "durationMs": 54112
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2291,
+      "outputTokens": 103,
+      "costUsd": 0.0067575,
+      "durationMs": 54109
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2204,
+      "outputTokens": 91,
+      "costUsd": 0.0064199999999999995,
+      "durationMs": 61
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2291,
+      "outputTokens": 103,
+      "costUsd": 0.0067575,
+      "durationMs": 59
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2204,
+      "outputTokens": 91,
+      "costUsd": 0.0064199999999999995,
+      "durationMs": 79
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2291,
+      "outputTokens": 103,
+      "costUsd": 0.0067575,
+      "durationMs": 78
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 286,
+      "outputTokens": 453,
+      "costUsd": 0.0052450000000000005,
+      "durationMs": 44106
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 286,
+      "outputTokens": 335,
+      "costUsd": 0.004065,
+      "durationMs": 44148
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 352,
+      "outputTokens": 190,
+      "costUsd": 0.0027800000000000004,
+      "durationMs": 40122
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 352,
+      "outputTokens": 176,
+      "costUsd": 0.00264,
+      "durationMs": 40127
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 366,
+      "outputTokens": 558,
+      "costUsd": 0.006495,
+      "durationMs": 48067
+    },
+    {
+      "stage": "novelty_baseline",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 366,
+      "outputTokens": 384,
+      "costUsd": 0.0047550000000000005,
+      "durationMs": 48101
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2124,
+      "outputTokens": 195,
+      "costUsd": 0.007260000000000001,
+      "durationMs": 40078
+    },
+    {
+      "stage": "novelty_adversary",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 1764,
+      "outputTokens": 217,
+      "costUsd": 0.00658,
+      "durationMs": 40089
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2753,
+      "outputTokens": 104,
+      "costUsd": 0.007922499999999999,
+      "durationMs": 44049
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2248,
+      "outputTokens": 96,
+      "costUsd": 0.00658,
+      "durationMs": 44056
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2753,
+      "outputTokens": 104,
+      "costUsd": 0.007922499999999999,
+      "durationMs": 44
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2248,
+      "outputTokens": 96,
+      "costUsd": 0.00658,
+      "durationMs": 75
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2753,
+      "outputTokens": 104,
+      "costUsd": 0.007922499999999999,
+      "durationMs": 67
+    },
+    {
+      "stage": "novelty_judge",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 2248,
+      "outputTokens": 96,
+      "costUsd": 0.00658,
+      "durationMs": 44
+    },
+    {
+      "stage": "breakage_prover",
+      "model": "codex:gpt-6.2-sol",
+      "inputTokens": 5159,
+      "outputTokens": 370,
+      "costUsd": 0.0165975,
+      "durationMs": 60065
+    }
+  ],
+  "totalCostUsd": 1.289728,
+  "skillIndexTokens": 453,
+  "partialOverlapPatterns": [
+    {
+      "patternId": "polymorphic-assignee-filter-semantics",
+      "title": "Filter semantics for polymorphic assignees: presence vs identity",
+      "noveltyScore": 3,
+      "note": "Partial Baseline Overlap (3/5) — retained under min-novelty=3; verify value against your target model"
+    }
+  ],
+  "routingIndex": {
+    "version": 1,
+    "antiTriggers": [
+      "All assignees are one type with globally unique ids",
+      "Filters never compare identity, only presence"
+    ],
+    "antiTriggerSummary": "Pattern exclusions (review per pattern): All assignees are one type with globally unique ids; when Filters never compare identity, only presence",
+    "patterns": [
+      {
+        "patternId": "polymorphic-assignee-filter-semantics",
+        "title": "Filter semantics for polymorphic assignees: presence vs identity",
+        "reference": "references/patterns/01-polymorphic-assignee-filter-semantics.md",
+        "routes": [
+          {
+            "antiTrigger": "All assignees are one type with globally unique ids",
+            "clause": "All assignees are one type with globally unique ids",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          },
+          {
+            "antiTrigger": "Filters never compare identity, only presence",
+            "clause": "Filters never compare identity, only presence",
+            "insteadUsePatternId": null,
+            "insteadUseTitle": null,
+            "insteadUseReference": null,
+            "score": null,
+            "reason": "unlinked"
+          }
+        ]
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "name": "./misc",
+      "files": 2,
+      "candidates": 5,
+      "grounded": 3,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    },
+    {
+      "name": "app/javascript",
+      "files": 102,
+      "candidates": 6,
+      "grounded": 4,
+      "dropped": 0,
+      "gapPass": {
+        "attempted": false,
+        "newCandidates": 0,
+        "newGrounded": 0,
+        "stillZero": false
+      }
+    }
+  ],
+  "graveyardScannedDepth": 150,
+  "corridors": [
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:14 getCampaigns",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:36 getMessageTemplates",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:14 getCampaigns",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:36 getMessageTemplates",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:14 getCampaigns",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:36 getMessageTemplates",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:14 getCampaigns",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:36 getMessageTemplates",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:14 getCampaigns",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:36 getMessageTemplates",
+      "via": "integration_test",
+      "hops": 6,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:14 getCampaigns",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    },
+    {
+      "entrypoint": "app/javascript/dashboard/api/inboxes.js:36 getMessageTemplates",
+      "via": "integration_test",
+      "hops": 7,
+      "filesTouched": [
+        "app/javascript/dashboard/api/inboxes.js",
+        "app/javascript/dashboard/api/CacheEnabledApiClient.js",
+        "app/javascript/dashboard/helper/CacheHelper/DataManager.js"
+      ]
+    }
+  ],
+  "keptNoveltyAudits": [
+    {
+      "patternId": "polymorphic-assignee-filter-semantics",
+      "audit": {
+        "noveltyScore": 3,
+        "transferabilityScore": 4,
+        "antiTriggerQuality": "adequate",
+        "verdict": "keep",
+        "reasoning": "The three-valued semantics — bot-owned conversations match neither equal_to nor not_equal_to against a human id, while presence spans types — is a non-obvious domain invariant. A straightforward id comparison leaks bots into 'not John' views; the type gate preventing that is exactly the kind of rule an external agent breaks without being told.",
+        "status": "evaluated",
+        "noveltyDetail": {
+          "baselineCount": 3,
+          "adversaryStrength": 3,
+          "judgeScores": [
+            3,
+            3,
+            3
+          ],
+          "aggregation": "median"
+        },
+        "breakageCase": {
+          "kind": "correctness",
+          "scenario": "An AgentBot with id 1 owns conversation C (meta.assignee={id:1}, assignee_type='AgentBot'), and human agent John Doe also has id 1. An agent opens the saved filter 'assignee_id equal_to {id:1, name: John Doe}'. Id-only comparison returns true, so the bot's conversation appears in John's personal queue and counts toward his workload; with a not_equal_to filter for John, id-only comparison (1 !== 1 is false, but for a Captain assistant with id 2 it returns true) likewise leaks bot conversations into 'not John' human views. The repo's type-gated matchesFilters returns false for both operators on bot/assistant-owned conversations, while is_present still matches them as assigned.",
+          "violatedInvariant": "A conversation owned by a non-human assignee must never match an identity filter naming a human agent, for either equal_to or not_equal_to; identity is (type, id), not id alone.",
+          "corroboratingTest": "should not match a AgentBot-owned conversation to a human assignee id (app/javascript/dashboard/store/modules/conversations/helpers/specs/filterHelpers.spec.js)",
+          "corroboration": "unverified"
+        }
+      }
+    }
+  ],
+  "patternEvolution": [
+    {
+      "patternId": "polymorphic-assignee-filter-semantics",
+      "files": [
+        {
+          "filePath": "app/javascript/dashboard/store/modules/conversations/helpers/specs/filterHelpers.spec.js",
+          "commits": [
+            {
+              "sha": "0d237e08f81bee85948e72937ea8536e50bff094",
+              "date": "2026-11-26",
+              "insertions": 1991,
+              "deletions": 0
+            }
+          ],
+          "fixSubjectCount": 1,
+          "summary": "app/javascript/dashboard/store/modules/conversations/helpers/specs/filterHelpers.spec.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+        }
+      ],
+      "snapshot": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+      "summary": "app/javascript/dashboard/store/modules/conversations/helpers/specs/filterHelpers.spec.js: 1 touches, 1 fix-subject commit in last 1 touches (latest 2026-11-26)"
+    }
+  ]
+}

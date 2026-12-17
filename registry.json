@@ -1,8 +1,42 @@
 {
   "version": "1.0",
-  "totalSkills": 3,
-  "totalPatterns": 5,
+  "totalSkills": 4,
+  "totalPatterns": 6,
   "skills": [
+    {
+      "slug": "chatwoot",
+      "repoName": "chatwoot",
+      "source": "https://github.com/chatwoot/chatwoot",
+      "commitSha": "228f932d8fdd7858b799195b3e60f0409e2a7a9b",
+      "primaryLanguage": "javascript",
+      "maturity": "production",
+      "groundingMode": "verified_disk",
+      "patternsKept": 1,
+      "skillIndexTokens": 453,
+      "analyzedAt": "2026-12-17T07:53:16.064Z",
+      "description": "Engineering playbook distilled from chatwoot (javascript, production). Use when designing or reviewing api_boundary where Multi-surface frontend (dashboard, widget, survey, v3) built with Vite from one app/javascript tree.",
+      "categories": [
+        "api_boundary"
+      ],
+      "patterns": [
+        {
+          "title": "Filter semantics for polymorphic assignees: presence vs identity",
+          "category": "api_boundary",
+          "reference": ""
+        }
+      ],
+      "relatedSkills": [
+        {
+          "slug": "cli-anything",
+          "sharedCategories": [
+            "api_boundary"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        }
+      ],
+      "path": "skills/chatwoot"
+    },
     {
       "slug": "cli-anything",
       "repoName": "CLI-Anything",
@@ -32,6 +66,14 @@
         }
       ],
       "relatedSkills": [
+        {
+          "slug": "chatwoot",
+          "sharedCategories": [
+            "api_boundary"
+          ],
+          "sameLanguage": false,
+          "score": 2
+        },
         {
           "slug": "rusket",
           "sharedCategories": [],
